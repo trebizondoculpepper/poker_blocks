@@ -59,6 +59,16 @@ export function rematerial(card: CardBlock, material: BlockMaterial): CardBlock 
 }
 
 /**
+ * The card after a permanent change to `material`: state scoped to its old material (doneness,
+ * countdown) is dropped, then the material is recomposed with `rematerial`.
+ */
+export function changedMaterial(card: CardBlock, material: BlockMaterial): CardBlock {
+  const traits = { ...card.traits } as Record<string, unknown>;
+  for (const name of materialScopedStates.names()) delete traits[name];
+  return rematerial({ ...card, traits: traits as CardBlock["traits"] }, material);
+}
+
+/**
  * Change one card's material wherever it is (hand, field, deck, discard pile; the bought-card
  * ledger too), and record it so a save keeps it. Null when no card has that id, or when it is
  * already made of `material`: such a change is refused rather than spending anything.
@@ -78,13 +88,7 @@ export function changeCardMaterial(
   // State that belongs to the old material (doneness, #372) goes with it: from the card and
   // from the saved ledger, so the inspector and later reactions agree.
   const scoped = materialScopedStates.names();
-  const forget = (card: CardBlock) => {
-    const traits = { ...card.traits } as Record<string, unknown>;
-    for (const name of scoped) delete traits[name];
-    return { ...card, traits: traits as CardBlock["traits"] };
-  };
-  const swap = (card: CardBlock) =>
-    card.id === cardId ? rematerial(forget(card), material) : card;
+  const swap = (card: CardBlock) => (card.id === cardId ? changedMaterial(card, material) : card);
   const entry = { ...state.cardStates?.[cardId] } as Record<string, unknown>;
   for (const name of scoped) delete entry[name];
   return {

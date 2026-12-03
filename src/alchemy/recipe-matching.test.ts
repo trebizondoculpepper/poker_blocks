@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
 import { standardDeck, pokerIdentity, type CardBlock } from "../cards";
 import { rematerial } from "../card-material";
+// Register the material-scoped states (countdown, doneness) as the game does.
+import "../cooking";
+import "../trigger-countdown";
 import type { PlacedBlock } from "../game-state";
 import { materialOf, type BlockMaterial } from "../materials";
 import { scoreFieldWithPassives } from "../passive-effects";
@@ -185,5 +188,19 @@ describe("Alchemy Poker contributors and recipe matching (#1507)", () => {
     const after = transformedField(field, choose(field));
     expect(after.map(({ block }) => materialOf(block))).toEqual(["steel", "steel"]);
     for (const { block } of after) expect(block.traits).toHaveProperty("resistant");
+  });
+
+  it("clears state scoped to the ingredient material", () => {
+    const field = row(card("7h", "wood"), card("7c", "wood")).map((placed) => ({
+      ...placed,
+      block: {
+        ...placed.block,
+        traits: { ...placed.block.traits, countdown: { left: 2 }, doneness: { step: 1 } },
+      } as CardBlock,
+    }));
+    for (const { block } of transformedField(field, choose(field))) {
+      expect(block.traits).not.toHaveProperty("countdown");
+      expect(block.traits).not.toHaveProperty("doneness");
+    }
   });
 });
