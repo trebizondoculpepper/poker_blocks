@@ -16,6 +16,31 @@ reviews:
     description:
       mode: warning
     custom_checks:
+      - name: "Consistent with documented decisions"
+        mode: error
+        instructions: |
+          Highest-priority review check. For every code change, read the applicable
+          sections of both current documents and verify alignment with both:
+          - doc/game-architecture.md decides HOW things are implemented (composition,
+            traits, scenes, modes, registries, events, saving, layering).
+          - doc/alchemy-poker.md decides WHAT the current game is: its playfield, scoring,
+            materials, recipes and progression. doc/game.md is the deprecated
+            Poker Blocks design and a compatibility reference for legacy modes.
+          Read the relevant sections of both before judging. FAIL if the change:
+          1. Implements something in a way that contradicts a decision in
+             doc/game-architecture.md (cite the section and quote the decision).
+          2. Changes game behaviour so it no longer matches doc/alchemy-poker.md: different
+             scoring, limits, prices, rewards, ordering, or a rule the document does not
+             describe (cite the section and quote the rule).
+          3. Changes a decision that the merged documents don't yet record. Documentation
+             first: a decision changes in its own documentation PR, merged before the
+             implementation. A behaviour-preserving fix that matches an accurate document
+             needs no document change; it should cite the section.
+          4. Adds a new mechanic or architectural concept that neither document mentions,
+             without adding it to the right document.
+          PASS when the code and both documents agree after the PR. When failing, list each
+          conflict as: the decision (file, section, quote), what the change does instead,
+          and whether the code or the document should change.
       - name: "No special-case branching"
         mode: error
         instructions: |
@@ -150,30 +175,6 @@ reviews:
           PASS otherwise. When failing, explain which principle is broken, cite the doc
           section, and propose the architecturally correct shape (which trait, service,
           registry or scene should own it).
-      - name: "Consistent with documented decisions"
-        mode: error
-        instructions: |
-          Pass/fail criteria. The project records its earlier decisions in two documents,
-          and every change must be checked against both:
-          - doc/game-architecture.md decides HOW things are implemented (composition,
-            traits, scenes, modes, registries, events, saving, layering).
-          - doc/game.md decides WHAT the game is: its rules (scoring, hands, lines, stages,
-            rounds, shop, passives, coins, materials, win and loss conditions).
-          Read the relevant sections of both before judging. FAIL if the change:
-          1. Implements something in a way that contradicts a decision in
-             doc/game-architecture.md (cite the section and quote the decision).
-          2. Changes game behaviour so it no longer matches doc/game.md: different
-             scoring, limits, prices, rewards, ordering, or a rule the document does not
-             describe (cite the section and quote the rule).
-          3. Changes a decision that the merged documents don't yet record. Documentation
-             first: a decision changes in its own documentation PR, merged before the
-             implementation. A behaviour-preserving fix that matches an accurate document
-             needs no document change; it should cite the section.
-          4. Adds a new mechanic or architectural concept that neither document mentions,
-             without adding it to the right document.
-          PASS when the code and both documents agree after the PR. When failing, list each
-          conflict as: the decision (file, section, quote), what the change does instead,
-          and whether the code or the document should change.
       - name: "Input ownership"
         mode: warning
         instructions: |
@@ -208,8 +209,9 @@ reviews:
         traits, a service or the run controller.
     - path: "src/**/*.ts"
       instructions: |
-        Review against the project's recorded decisions first, correctness second:
-        doc/game-architecture.md (how we implement) and doc/game.md (the game's rules).
+        The first review check for any code change is alignment with both
+        doc/alchemy-poker.md (current game design) and doc/game-architecture.md
+        (architectural principles). Use doc/game.md for legacy compatibility.
         Flag any conflict with an earlier decision, citing the section, and say whether
         the code or the document should change.
         Enforce AGENTS.md "No special cases": behaviour comes from composed traits, never
@@ -238,6 +240,7 @@ knowledge_base:
     filePatterns:
       - "AGENTS.md"
       - "doc/game-architecture.md"
+      - "doc/alchemy-poker.md"
       - "doc/game.md"
       - "doc/game-events.md"
       - "doc/passives.md"
