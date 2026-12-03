@@ -70,6 +70,18 @@ describe("raw Alchemy catalogue acquisition (#1497)", () => {
     expect(JSON.parse(readFileSync(result.provenance, "utf8")).sha256).toBe(source.sha256);
   });
 
+  it("repairs a record whose byte count or timestamp is wrong", async () => {
+    for (const broken of [{ bytes: 1 }, { retrievedAt: "" }]) {
+      const dir = tempDir();
+      const first = await acquireCatalogue(source, dir, async () => bytes, fixedNow);
+      const record = JSON.parse(readFileSync(first.provenance, "utf8"));
+      writeFileSync(first.provenance, JSON.stringify({ ...record, ...broken }));
+      const result = await acquireCatalogue(source, dir, async () => bytes, fixedNow);
+      expect(result.status).toBe("downloaded");
+      expect(JSON.parse(readFileSync(result.provenance, "utf8"))).toEqual(record);
+    }
+  });
+
   it("refuses a download whose checksum differs, writing nothing", async () => {
     const dir = tempDir();
     await expect(

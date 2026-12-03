@@ -43,7 +43,7 @@ export type Provenance = {
 };
 
 /** Whether a provenance file holds a complete record for exactly this source and its file. */
-function provenanceMatches(path: string, source: CatalogueSource): boolean {
+function provenanceMatches(path: string, source: CatalogueSource, fileBytes: number): boolean {
   try {
     const record = JSON.parse(readFileSync(path, "utf8")) as Partial<Provenance>;
     return (
@@ -52,8 +52,9 @@ function provenanceMatches(path: string, source: CatalogueSource): boolean {
       record.revision === source.revision &&
       record.path === source.path &&
       record.sha256 === source.sha256 &&
-      typeof record.bytes === "number" &&
-      typeof record.retrievedAt === "string"
+      record.bytes === fileBytes &&
+      typeof record.retrievedAt === "string" &&
+      !Number.isNaN(Date.parse(record.retrievedAt))
     );
   } catch {
     return false;
@@ -81,11 +82,12 @@ export async function acquireCatalogue(
   const provenance = join(dir, `${rawFileName(source)}.provenance.json`);
   // Only a matching file with a complete, matching provenance record is left alone; an
   // interrupted earlier write (an empty or partial record) is repaired by acquiring again.
+  const existing = existsSync(file) ? readFileSync(file) : null;
   if (
-    existsSync(file) &&
-    sha256(readFileSync(file)) === source.sha256 &&
+    existing &&
+    sha256(existing) === source.sha256 &&
     existsSync(provenance) &&
-    provenanceMatches(provenance, source)
+    provenanceMatches(provenance, source, existing.byteLength)
   )
     return { status: "unchanged", file, provenance };
   const url = sourceUrl(source);
