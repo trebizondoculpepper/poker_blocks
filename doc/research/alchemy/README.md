@@ -70,3 +70,17 @@ The normalized catalogue stays **Git-ignored and unshipped**. Dev tools read the
 - The raw edition contains third-party brand names.
 
 Shipping any catalogue needs an explicit owner decision about its source and licence. Options include an original catalogue written for Poker Blocks, which would also drop the branded elements, or the wiki's data under CC BY-SA.
+
+## Generations (#1501)
+
+```bash
+npm run alchemy:generations
+```
+
+`scripts/alchemy-generations.ts` projects the local normalized catalogue onto its recipe graph and computes every element's generation with `generationDepths` (`src/alchemy/generation.ts`). It then applies the configured cutoff (`defaultGenerationCutoff`, initially 6) with `withinCutoff`. It writes the observed counts, and a comparison with the wiki's tiers, to [generation-report.md](generation-report.md), which is committed and regenerates identically.
+
+At raw `fb7fbfa`:
+
+- Generations run from 0 to 13, and every element is reachable.
+- Cutoff 6 keeps 200 of 595 elements and 289 of 973 recipes.
+- All 569 elements that are also on the wiki have a computed generation equal to the wiki's tier. That independently confirms both the depth rule and the normalization.
