@@ -11,7 +11,7 @@ import {
   rawFileName,
 } from "./alchemy-catalogue.ts";
 import { parseWikiElements } from "./alchemy-normalize.ts";
-import type { Catalogue } from "../src/alchemy/records.ts";
+import { validateCatalogue } from "../src/alchemy/records.ts";
 import { buildRecipeGraph } from "../src/alchemy/graph.ts";
 import {
   defaultGenerationCutoff,
@@ -21,9 +21,15 @@ import {
 } from "../src/alchemy/generation.ts";
 
 const root = join(import.meta.dirname, "..");
-const catalogue = JSON.parse(
-  readFileSync(join(root, normalizedCatalogueDir, "little-alchemy-1.json"), "utf8"),
-) as Catalogue;
+// The same whole-catalogue validation the registered sources apply (doc/alchemy-explorer.md,
+// "Catalogue boundary"): a stale or edited file is refused with every reason, never reported on.
+// The source registry itself is resolved by Vite, so this plain Node script validates directly.
+const checked = validateCatalogue(
+  JSON.parse(readFileSync(join(root, normalizedCatalogueDir, "little-alchemy-1.json"), "utf8")),
+);
+if (!checked.valid)
+  throw new Error(`Alchemy catalogue "normalized" refused: ${checked.problems.join("; ")}`);
+const catalogue = checked.catalogue;
 const wiki = parseWikiElements(
   (
     JSON.parse(
