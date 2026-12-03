@@ -42,6 +42,24 @@ export type Provenance = {
   retrievedAt: string;
 };
 
+/** Whether a provenance file holds a complete record for exactly this source and its file. */
+function provenanceMatches(path: string, source: CatalogueSource): boolean {
+  try {
+    const record = JSON.parse(readFileSync(path, "utf8")) as Partial<Provenance>;
+    return (
+      record.url === sourceUrl(source) &&
+      record.repository === source.repository &&
+      record.revision === source.revision &&
+      record.path === source.path &&
+      record.sha256 === source.sha256 &&
+      typeof record.bytes === "number" &&
+      typeof record.retrievedAt === "string"
+    );
+  } catch {
+    return false;
+  }
+}
+
 export type AcquireResult = {
   status: "downloaded" | "unchanged";
   file: string;
@@ -50,7 +68,7 @@ export type AcquireResult = {
 
 /**
  * Saves the source's bytes into `dir` unchanged, with a provenance record beside them. A file
- * already there with the pinned checksum is left alone; any download whose checksum differs from
+ * already there with the pinned checksum and a valid provenance record is left alone; any download whose checksum differs from
  * the pinned one is refused and nothing is written.
  */
 export async function acquireCatalogue(
@@ -61,7 +79,14 @@ export async function acquireCatalogue(
 ): Promise<AcquireResult> {
   const file = join(dir, rawFileName(source));
   const provenance = join(dir, `${rawFileName(source)}.provenance.json`);
-  if (existsSync(file) && existsSync(provenance) && sha256(readFileSync(file)) === source.sha256)
+  // Only a matching file with a complete, matching provenance record is left alone; an
+  // interrupted earlier write (an empty or partial record) is repaired by acquiring again.
+  if (
+    existsSync(file) &&
+    sha256(readFileSync(file)) === source.sha256 &&
+    existsSync(provenance) &&
+    provenanceMatches(provenance, source)
+  )
     return { status: "unchanged", file, provenance };
   const url = sourceUrl(source);
   const bytes = await fetchBytes(url);

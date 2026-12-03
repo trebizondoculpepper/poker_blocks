@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -56,6 +56,18 @@ describe("raw Alchemy catalogue acquisition (#1497)", () => {
     const fetchBytes = vi.fn(async () => bytes);
     expect((await acquireCatalogue(source, dir, fetchBytes)).status).toBe("unchanged");
     expect(fetchBytes).not.toHaveBeenCalled();
+  });
+
+  it("repairs an incomplete provenance record instead of reporting unchanged", async () => {
+    const dir = tempDir();
+    const first = await acquireCatalogue(source, dir, async () => bytes, fixedNow);
+    // An interrupted write left the record empty.
+    writeFileSync(first.provenance, "");
+    const fetchBytes = vi.fn(async () => bytes);
+    const result = await acquireCatalogue(source, dir, fetchBytes, fixedNow);
+    expect(result.status).toBe("downloaded");
+    expect(fetchBytes).toHaveBeenCalledOnce();
+    expect(JSON.parse(readFileSync(result.provenance, "utf8")).sha256).toBe(source.sha256);
   });
 
   it("refuses a download whose checksum differs, writing nothing", async () => {
