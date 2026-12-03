@@ -2,26 +2,21 @@
 // doc/research/alchemy/README.md and doc/alchemy-explorer.md ("Catalogue boundary", "Element and
 // recipe records"). Everything here is pure: it reads parsed data and returns records and findings.
 
+import type {
+  Catalogue,
+  ElementId,
+  ElementRecord,
+  RecipeId,
+  RecipeRecord,
+} from "../src/alchemy/records.ts";
+
 /** The raw catalogue's shape: item names by numeric id, and recipes over those ids. */
 export type RawCatalogue = {
   names: Record<string, string>;
   recipes: readonly { ingredients: readonly number[]; results: readonly number[] }[];
 };
 
-export type ElementId = string;
-export type RecipeId = string;
-export type ElementRecord = { id: ElementId; name: string };
-export type RecipeRecord = {
-  id: RecipeId;
-  inputs: readonly [ElementId, ElementId];
-  output: ElementId;
-};
-/** The normalized catalogue, in the record shape of doc/alchemy-explorer.md. */
-export type Catalogue = {
-  elements: readonly ElementRecord[];
-  recipes: readonly RecipeRecord[];
-  starters: readonly ElementId[];
-};
+export type { Catalogue, ElementId, ElementRecord, RecipeId, RecipeRecord };
 
 /** What normalization found and how each case was handled. */
 export type Findings = {

@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vite-plus/test";
+import {
+  catalogueSources,
+  CatalogueRefused,
+  loadCatalogue,
+  localFileLoader,
+} from "./catalogue-sources";
+import { alchemyFixture } from "./fixture";
+import { buildRecipeGraph } from "./graph";
+
+/** Whether this checkout has produced the Git-ignored normalized catalogue (#1498). */
+const normalizedAvailable =
+  Object.keys(import.meta.glob("/doc/research/alchemy/normalized/little-alchemy-1.json")).length >
+  0;
+
+describe("Alchemy catalogue sources (#1500)", () => {
+  it("registers the fixture and the normalized catalogue by name", () => {
+    expect(catalogueSources.names()).toEqual(["fixture", "normalized"]);
+  });
+
+  it("loads and validates the fixture", async () => {
+    expect(await loadCatalogue("fixture")).toEqual(alchemyFixture);
+  });
+
+  it("refuses an unknown source", async () => {
+    await expect(loadCatalogue("nowhere")).rejects.toThrow(/Unknown alchemy catalogue source/);
+  });
+
+  it("explains how to produce a missing local file", async () => {
+    await expect(localFileLoader({}, "run the normalizer")()).rejects.toThrow(
+      "Alchemy catalogue not available locally: run the normalizer",
+    );
+    expect(await localFileLoader({ "/x.json": async () => 42 }, "")()).toBe(42);
+  });
+
+  it("refuses invalid data as a whole", async () => {
+    catalogueSources.register("test-invalid", async () => ({
+      ...alchemyFixture,
+      starters: ["aether"],
+    }));
+    const refusal = await loadCatalogue("test-invalid").catch((error: unknown) => error);
+    expect(refusal).toBeInstanceOf(CatalogueRefused);
+    expect((refusal as CatalogueRefused).problems).toEqual(["unknown starter aether"]);
+  });
+
+  // Runs only where `npm run alchemy:acquire && npm run alchemy:normalize` has been run: the
+  // normalized catalogue is Git-ignored and never in CI.
+  it.runIf(normalizedAvailable)(
+    "loads the local normalized catalogue and projects it",
+    async () => {
+      const catalogue = await loadCatalogue("normalized");
+      const graph = buildRecipeGraph(catalogue);
+      expect(graph.elements.length).toBeGreaterThan(500);
+      expect(graph.outputEdges).toHaveLength(catalogue.recipes.length);
+      expect(catalogue.starters).toEqual(["air", "earth", "fire", "water"]);
+    },
+  );
+});
