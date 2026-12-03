@@ -8,6 +8,7 @@ import {
   littleAlchemyOne,
   rawCatalogueDir,
   rawFileName,
+  rawSources,
   sha256,
   sourceUrl,
   type CatalogueSource,
@@ -15,6 +16,7 @@ import {
 
 const bytes = new TextEncoder().encode('{"names":["water"],"recipes":[]}');
 const source: CatalogueSource = {
+  url: "https://raw.githubusercontent.com/owner/repo/abc123/data/recipes.json",
   repository: "owner/repo",
   revision: "abc123",
   path: "data/recipes.json",
@@ -30,6 +32,11 @@ describe("raw Alchemy catalogue acquisition (#1497)", () => {
     );
     expect(sourceUrl(littleAlchemyOne)).toContain(`/${littleAlchemyOne.revision}/`);
     expect(littleAlchemyOne.sha256).toMatch(/^[0-9a-f]{64}$/);
+    for (const pinned of rawSources) {
+      expect(pinned.url).toContain(pinned.revision);
+      expect(pinned.sha256).toMatch(/^[0-9a-f]{64}$/);
+    }
+    expect(new Set(rawSources.map(rawFileName)).size).toBe(rawSources.length);
   });
 
   it("keeps the bytes unchanged and records URL, revision and checksum", async () => {

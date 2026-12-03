@@ -4,8 +4,13 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Where a raw catalogue comes from, pinned to one upstream revision and checksum. */
+/**
+ * Where a raw catalogue comes from, pinned to one upstream revision and checksum. `url` is the
+ * revision-addressed download; `path` names the upstream file, and its last segment is the
+ * name the raw copy is saved under.
+ */
 export type CatalogueSource = {
+  url: string;
   repository: string;
   revision: string;
   path: string;
@@ -14,17 +19,36 @@ export type CatalogueSource = {
 
 /** The chosen Little Alchemy 1 catalogue (assumption recorded on #1497). */
 export const littleAlchemyOne: CatalogueSource = {
+  url: "https://raw.githubusercontent.com/redfast00/element-alchemy-cheater/fb7fbfa24fa0b87dfb4c1bc904f95b222938bdca/JSONrecipes/com.sometimeswefly.littlealchemy.json",
   repository: "redfast00/element-alchemy-cheater",
   revision: "fb7fbfa24fa0b87dfb4c1bc904f95b222938bdca",
   path: "JSONrecipes/com.sometimeswefly.littlealchemy.json",
   sha256: "813931ec05164a104e4e4e6f890b633906c7a8c5c371e39cb4c8c223145fb612",
 };
 
+/**
+ * The Little Alchemy wiki's element list, the cross-check for normalization (#1498): page
+ * revision 44926 of "Elements (Little Alchemy 1)" as wikitext, through the MediaWiki API (the
+ * site's `index.php` raw view sits behind a browser challenge). Wiki text is CC BY-SA.
+ */
+export const littleAlchemyOneWiki: CatalogueSource = {
+  url: "https://little-alchemy.fandom.com/api.php?action=parse&oldid=44926&prop=wikitext&formatversion=2&format=json",
+  repository: "little-alchemy.fandom.com",
+  revision: "44926",
+  path: "wiki/little-alchemy-1-elements.json",
+  sha256: "b96a293544ebd6cebbf1a85c2e1cbb32e94e9dd0427986734401be22beb47ba1",
+};
+
+/** Every raw source `npm run alchemy:acquire` keeps, in acquisition order. */
+export const rawSources: readonly CatalogueSource[] = [littleAlchemyOne, littleAlchemyOneWiki];
+
 /** The Git-ignored folder, relative to the repository root, that holds raw catalogues. */
 export const rawCatalogueDir = "doc/research/alchemy/raw";
 
-export const sourceUrl = (source: CatalogueSource): string =>
-  `https://raw.githubusercontent.com/${source.repository}/${source.revision}/${source.path}`;
+/** The Git-ignored folder for the normalized catalogue (#1498): not shipped until decided. */
+export const normalizedCatalogueDir = "doc/research/alchemy/normalized";
+
+export const sourceUrl = (source: CatalogueSource): string => source.url;
 
 export const sha256 = (bytes: Uint8Array): string =>
   createHash("sha256").update(bytes).digest("hex");
