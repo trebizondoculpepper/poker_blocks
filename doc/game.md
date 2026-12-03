@@ -1,4 +1,6 @@
-# Poker Blocks: game rules
+# Poker Blocks: legacy game rules
+
+**Deprecated design.** [Alchemy Poker](alchemy-poker.md) is the current game design. This document records the original Poker Blocks rules for historical reference and for maintaining behavior that still runs in the legacy mode.
 
 Status: first draft, built from design interviews. Numbers marked _tune_ are placeholders to be set by playtesting. Undecided rules are listed under [Open questions](#open-questions).
 
