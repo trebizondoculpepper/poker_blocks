@@ -12,6 +12,7 @@
  * - Rows resolve highest finalized score first (ties in discovery order); an earlier row has
  *   first use of a shared block, and a later row may still use what is left.
  */
+import { rematerial } from "../card-material";
 import type { CardBlock } from "../cards";
 import type { PlacedBlock } from "../game-state";
 import { materialOf, type BlockMaterial } from "../materials";
@@ -103,7 +104,9 @@ export function chooseRecipes(
 
 /**
  * The field after the chosen recipes: each matched block's material replaced by its recipe's
- * product, keeping its rank, suit and cell; every other block unchanged.
+ * product, keeping its rank, suit and cell; every other block unchanged. The material is
+ * recomposed (doc/game-architecture.md, "Permanent material change"): the old material's traits
+ * leave and the product's arrive, so no ingredient behaviour lingers.
  */
 export function transformedField(
   field: readonly PlacedBlock[],
@@ -115,7 +118,6 @@ export function transformedField(
   return field.map((placed) => {
     const product = products.get(placed.block.id);
     if (!product) return placed;
-    const material = { ...placed.block.traits.material, kind: product };
-    return { ...placed, block: { ...placed.block, traits: { ...placed.block.traits, material } } };
+    return { ...placed, block: rematerial(placed.block, product) };
   });
 }

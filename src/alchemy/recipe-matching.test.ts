@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { standardDeck, pokerIdentity, type CardBlock } from "../cards";
+import { rematerial } from "../card-material";
 import type { PlacedBlock } from "../game-state";
 import { materialOf, type BlockMaterial } from "../materials";
 import { scoreFieldWithPassives } from "../passive-effects";
@@ -26,7 +27,8 @@ const card = (label: string, material: BlockMaterial): CardBlock => {
   const base = standardDeck.find(
     (block) => block.traits.identity!.rank === rank && block.traits.identity!.suit.name === suit,
   )!;
-  return { ...base, traits: { ...base.traits, material: { kind: material } } };
+  // Composed as a real card of that material, its material traits included.
+  return rematerial(base, material);
 };
 const row = (...blocks: CardBlock[]): PlacedBlock[] =>
   blocks.map((block, x) => ({ block, cell: { x, y: 0, z: 0 } }));
@@ -175,5 +177,13 @@ describe("Alchemy Poker contributors and recipe matching (#1507)", () => {
     expect(pairs(field)).toEqual(["9c+9d=magic", "4s+4h=cloud"]);
     const uses = choices.flatMap(({ blockIds }) => blockIds).filter((id) => id === nine.id);
     expect(uses).toHaveLength(1);
+  });
+
+  it("recomposes a transformed block's material traits", () => {
+    const field = row(card("7h", "wood"), card("7c", "wood"));
+    expect(field[0].block.traits).not.toHaveProperty("resistant");
+    const after = transformedField(field, choose(field));
+    expect(after.map(({ block }) => materialOf(block))).toEqual(["steel", "steel"]);
+    for (const { block } of after) expect(block.traits).toHaveProperty("resistant");
   });
 });
