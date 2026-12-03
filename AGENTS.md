@@ -1,12 +1,12 @@
 # Agent guide
 
-Instructions for coding agents working in this repository. Project documents live in `doc/`; the game rules are in [doc/game.md](doc/game.md).
+Instructions for coding agents working in this repository. Project documents live in `doc/`; the current game design is [Alchemy Poker](doc/alchemy-poker.md).
 
 ## Recorded decisions
 
-Two documents hold the project's decisions. [doc/game-architecture.md](doc/game-architecture.md) says **how** we implement things; [doc/game.md](doc/game.md) says **what** the game is (its rules). Before changing code, read the sections that apply. If your change conflicts with either, make the code match the documents.
+Two documents hold the project's decisions. [doc/game-architecture.md](doc/game-architecture.md) says **how** we implement things; [doc/alchemy-poker.md](doc/alchemy-poker.md) says **what** the current game is. [doc/game.md](doc/game.md) records the deprecated Poker Blocks design and remains a reference for legacy behavior. Before changing code, read the sections that apply. If your change conflicts with either, make the code match the documents.
 
-**Documentation first, always.** A new or changed rule or design is recorded in the documents, reviewed and **merged first**, in its own PR; the implementation follows in a later PR that makes the code match. Never change a decision silently, and don't bundle a design change into the PR that implements it. A fix that only brings code into line with an accurate document needs no document change: cite the section it now satisfies. Code review (CodeRabbit and Codex, advisory) checks every PR against both documents and this order.
+**Documentation first, always.** A new or changed rule or design is recorded in the documents, reviewed and **merged first**, in its own PR; the implementation follows in a later PR that makes the code match. Never change a decision silently, and don't bundle a design change into the PR that implements it. A fix that only brings code into line with an accurate document needs no document change: cite the section it now satisfies. Code review (CodeRabbit and Codex, advisory) checks every code change against both current documents as its highest priority and enforces the documentation-first order.
 
 ## Checks before committing
 
@@ -47,7 +47,7 @@ A trait that exists only for testing (a game feature no player should meet) has 
 
 ## Code Review Rules
 
-The primary review question is whether this PR moves the code toward the **target architecture** in [doc/game-architecture.md](doc/game-architecture.md), even where current code is still transitional. Review the changed behavior against that target, not merely against neighboring legacy code. Report a concrete inconsistency with the changed lines and the relevant rule or design decision; do not request speculative features or a complete migration in an unrelated PR.
+The primary review question is whether this code change aligns with both the [Alchemy Poker game design](doc/alchemy-poker.md) and the [architectural principles](doc/game-architecture.md), even where current code is still transitional. Review the changed behavior against that target, not merely against neighboring legacy code. Report a concrete inconsistency with the changed lines and the relevant rule or design decision; do not request speculative features or a complete migration in an unrelated PR.
 
 ### Composable architecture
 
@@ -59,7 +59,7 @@ The primary review question is whether this PR moves the code toward the **targe
 
 ### Game rules and intended behavior
 
-- Compare changed gameplay with the linked issue and the applicable rules in [doc/game.md](doc/game.md). Flag behavior that contradicts an agreed rule or misses a stated acceptance criterion. A rule or design change must already be in the merged documents (documentation first); flag an implementation PR that changes behaviour the documents don't yet describe, or that edits a decision alongside the code.
+- Compare changed gameplay with the linked issue and the applicable rules in [doc/alchemy-poker.md](doc/alchemy-poker.md). For maintenance of an existing Poker Blocks mode, use its [legacy rules](doc/game.md) to verify compatibility. Flag behavior that contradicts an agreed rule or misses a stated acceptance criterion. A rule or design change must already be in the merged documents (documentation first); flag an implementation PR that changes behaviour the documents don't yet describe, or that edits a decision alongside the code.
 
 ### Input ownership
 
@@ -91,7 +91,7 @@ The primary review question is whether this PR moves the code toward the **targe
 
 ## Design and implementation ownership
 
-The design agent owns initial design decisions with the user and the initial updates to `doc/game.md` and `doc/game-architecture.md`, including while creating implementation tickets. Research is a joint responsibility: either design or implementation agents may investigate a concrete uncertainty and contribute evidence. Initial design-document ownership is not exclusive research ownership.
+The design agent owns initial design decisions with the user and the initial updates to `doc/alchemy-poker.md` and `doc/game-architecture.md`, including while creating implementation tickets. Research is a joint responsibility: either design or implementation agents may investigate a concrete uncertainty and contribute evidence. Initial design-document ownership is not exclusive research ownership.
 
 The implementing agent normally builds against the agreed, already merged design rather than independently changing it. When implementation exposes a missing pattern, contradiction or costly unresolved decision, report the concrete finding on the ticket/PR for the design agent; do not silently invent a replacement architecture or bundle a new design with runtime changes. This does not require a new research mission for straightforward reuse or forbid evidence-backed implementation fixes that already match the docs. The user may explicitly assign a different role or authorize a design change. Documentation still merges in its own PR before the corresponding implementation begins.
 
