@@ -29,6 +29,7 @@ import { saveKey } from "./save";
 import type { Scene } from "./scenes";
 import type { DestroyCause } from "./traits/destructible";
 import { standardGameFlow } from "./standard-game-flow";
+import { defaultGenerationCutoff } from "./alchemy/generation";
 import type { DestructionExitsConfig } from "./scene-traits/destruction-exits";
 import type { StageScoreGraphConfig } from "./stage-score-graph";
 import type { MaterialTransitionsConfig } from "./scene-traits/material-transitions";
@@ -125,6 +126,11 @@ export type SceneTraits = {
   devShopBalanceEditor: { backTo: string };
   /** Developer tool: the object browser, every game object by category (dev9). */
   devObjectBrowser: { backTo: string };
+  /**
+   * Developer tool: the Alchemy Explorer (#1502; doc/alchemy-explorer.md), drawing the recipe
+   * graph of a registered catalogue source, cut at `cutoff` generations when one is configured.
+   */
+  devAlchemyExplorer: { catalogue: string; cutoff?: number; backTo: string };
   /** Developer tool: the block design room, auditioning letter-block materials and fonts (dev12). */
   devBlockDesigner: { backTo: string };
   /** Developer tool: the smoke and dust audition room's note (dev19, #466). */
@@ -689,6 +695,7 @@ export const sceneDefinitions = [
     ? ([
         { name: "balance-editor", traits: {} },
         { name: "object-browser", traits: {} },
+        { name: "alchemy-explorer", traits: {} },
         { name: "block-designer", traits: {} },
         { name: "contained-proof", traits: {} },
         { name: "profiler", traits: {} },
@@ -1645,6 +1652,34 @@ const gameModes: GameMode[] = [
             save: { key: "poker-blocks.dev22-run" },
             console: { name: "dev22" },
             restartable: { param: "restart" },
+            music: { style: "quiet" },
+          },
+        } satisfies GameMode,
+        {
+          // The Alchemy Explorer (#1502; doc/alchemy-explorer.md): the recipe graph of the local
+          // normalized catalogue (npm run alchemy:acquire && npm run alchemy:normalize), cut at
+          // the initial generation limit. Pan by dragging, zoom with the wheel or a pinch.
+          id: "dev23",
+          scenes: composeScenes("dev23", [
+            {
+              scenes: ["alchemy-explorer"],
+              traits: {
+                devAlchemyExplorer: {
+                  catalogue: "normalized",
+                  cutoff: defaultGenerationCutoff,
+                  backTo: "game",
+                },
+              },
+            },
+          ]),
+          startScene: "alchemy-explorer",
+          flow: standardGameFlow,
+          navigation: standardNavigation,
+          runSetup: [],
+          traits: {
+            onLoad: "scene",
+            save: { key: "poker-blocks.dev23-run" },
+            console: { name: "dev23" },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
