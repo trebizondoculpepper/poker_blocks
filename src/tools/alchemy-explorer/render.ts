@@ -19,11 +19,28 @@ const escape = (text: string) =>
   text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 const fixed = (value: number) => Number(value.toFixed(1));
 
+type Gap = (ux: number, uy: number) => number;
+
+/** The distance from an element's centre to its rectangle's edge along the unit ray (ux, uy). */
+export const elementEdge =
+  (extra = 0): Gap =>
+  (ux, uy) =>
+    Math.min(
+      Math.abs(ux) > 1e-9 ? shapes.elementWidth / 2 / Math.abs(ux) : Infinity,
+      Math.abs(uy) > 1e-9 ? shapes.elementHeight / 2 / Math.abs(uy) : Infinity,
+    ) + extra;
+const fixedGap =
+  (gap: number): Gap =>
+  () =>
+    gap;
+
 /** An arrow from one shape's edge to the other's, so its head stays visible. */
-function trimmed({ from, to }: Arrow, startGap: number, endGap: number) {
+function trimmed({ from, to }: Arrow, start: Gap, end: Gap) {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const length = Math.hypot(dx, dy) || 1;
+  const startGap = start(dx / length, dy / length);
+  const endGap = end(dx / length, dy / length);
   return {
     x1: fixed(from.x + (dx / length) * startGap),
     y1: fixed(from.y + (dy / length) * startGap),
@@ -43,11 +60,10 @@ const recipeShape = ({ id, x, y }: PlacedRecipe) => {
   return `<polygon class="alchemy-recipe" data-recipe="${escape(id)}" points="${fixed(x)},${fixed(y - r)} ${fixed(x + r)},${fixed(y)} ${fixed(x)},${fixed(y + r)} ${fixed(x - r)},${fixed(y)}"><title>${escape(id)}</title></polygon>`;
 };
 
-const elementGap = shapes.elementWidth / 2;
 const inputArrow = (arrow: InputArrow) =>
-  line(trimmed(arrow, elementGap, shapes.diamond + 2), "alchemy-input");
+  line(trimmed(arrow, elementEdge(), fixedGap(shapes.diamond + 2)), "alchemy-input");
 const outputArrow = (arrow: Arrow) =>
-  line(trimmed(arrow, shapes.diamond, elementGap + 2), "alchemy-output");
+  line(trimmed(arrow, fixedGap(shapes.diamond), elementEdge(2)), "alchemy-output");
 const repeatLabel = ({ from, to, multiplicity }: InputArrow) =>
   `<text class="alchemy-repeat" x="${fixed((from.x + to.x) / 2)}" y="${fixed((from.y + to.y) / 2 - 4)}">×${multiplicity}</text>`;
 
