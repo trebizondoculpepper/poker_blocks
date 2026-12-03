@@ -14,7 +14,7 @@ import type { Catalogue } from "../../alchemy/records";
 import { playSfx } from "../../audio/sfx";
 import { gameModeFor, modeLink, type SceneTraits } from "../../game-modes";
 import { renderRecipeGraph } from "./render";
-import { fitView, graphViewControls, type GraphView } from "./view";
+import { fitView, graphViewControls, viewportOf, type GraphView } from "./view";
 import "./alchemy-explorer.css";
 
 export type AlchemyExplorerConfig = SceneTraits["devAlchemyExplorer"];
@@ -68,7 +68,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
   };
   const gesture = new Gesture(
     viewport,
-    graphViewControls(view, apply, () => playSfx("view.zoom")),
+    graphViewControls(view, apply, () => playSfx("view.zoom"), viewportOf(viewport)),
     { drag: { pointer: { capture: true } }, wheel: { eventOptions: { passive: false } } },
   );
   const preventScroll = (event: WheelEvent) => event.preventDefault();

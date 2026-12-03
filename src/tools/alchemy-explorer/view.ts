@@ -32,7 +32,23 @@ export function fitView(width: number, viewWidth: number) {
 
 type Origin = { origin: [number, number] };
 
-export function graphViewControls(view: GraphView, changed: () => void, zoomSound: () => void) {
+/** Converts client (page) coordinates to the viewport's own, where the graph's translation applies. */
+export type ToViewport = (clientX: number, clientY: number) => [number, number];
+
+/** A `ToViewport` measured from an element's bounding rectangle at the moment of the gesture. */
+export const viewportOf =
+  (element: Element): ToViewport =>
+  (clientX, clientY) => {
+    const { left, top } = element.getBoundingClientRect();
+    return [clientX - left, clientY - top];
+  };
+
+export function graphViewControls(
+  view: GraphView,
+  changed: () => void,
+  zoomSound: () => void,
+  toViewport: ToViewport,
+) {
   let pinching = false;
   return {
     onDrag({ delta: [dx, dy] }: { delta: [number, number] }) {
@@ -48,24 +64,22 @@ export function graphViewControls(view: GraphView, changed: () => void, zoomSoun
     }: {
       first: boolean;
       last: boolean;
-      event: { deltaY: number; deltaMode: number; offsetX: number; offsetY: number };
+      event: { deltaY: number; deltaMode: number; clientX: number; clientY: number };
     }) {
       if (first) zoomSound();
       // The end callback carries the previous native event again, not new movement.
       if (last) return;
-      zoomAbout(
-        view,
-        view.scale * wheelZoom(1, event.deltaY, event.deltaMode),
-        event.offsetX,
-        event.offsetY,
-      );
+      // Client coordinates, not offsetX/Y: those are relative to the event's target, which can be
+      // the transformed SVG rather than the viewport.
+      const [px, py] = toViewport(event.clientX, event.clientY);
+      zoomAbout(view, view.scale * wheelZoom(1, event.deltaY, event.deltaMode), px, py);
       changed();
     },
     onPinch({
       first,
       last,
       da: [spacing],
-      origin: [px, py],
+      origin: [clientX, clientY],
       memo,
     }: Origin & { first: boolean; last: boolean; da: [number, number]; memo?: unknown }) {
       const start = (memo as { scale: number; spacing: number } | undefined) ?? {
@@ -74,6 +88,8 @@ export function graphViewControls(view: GraphView, changed: () => void, zoomSoun
       };
       if (first) zoomSound();
       pinching = !last;
+      // use-gesture's origin is in client coordinates.
+      const [px, py] = toViewport(clientX, clientY);
       zoomAbout(view, (start.scale * spacing) / Math.max(1, start.spacing), px, py);
       changed();
       return start;
