@@ -1,7 +1,7 @@
 // Download the raw Alchemy recipe catalogue into its Git-ignored folder (#1497).
 //   npm run alchemy:acquire
 import { join } from "node:path";
-import { acquireCatalogue, littleAlchemyOne, rawCatalogueDir } from "./alchemy-catalogue.ts";
+import { acquireCatalogue, rawCatalogueDir, rawSources } from "./alchemy-catalogue.ts";
 
 const fetchBytes = async (url: string): Promise<Uint8Array> => {
   const response = await fetch(url);
@@ -9,10 +9,12 @@ const fetchBytes = async (url: string): Promise<Uint8Array> => {
   return new Uint8Array(await response.arrayBuffer());
 };
 
-const result = await acquireCatalogue(
-  littleAlchemyOne,
-  join(import.meta.dirname, "..", rawCatalogueDir),
-  fetchBytes,
-);
-console.log(`${result.status}: ${result.file}`);
-console.log(`provenance: ${result.provenance}`);
+for (const source of rawSources) {
+  const result = await acquireCatalogue(
+    source,
+    join(import.meta.dirname, "..", rawCatalogueDir),
+    fetchBytes,
+  );
+  console.log(`${result.status}: ${result.file}`);
+  console.log(`provenance: ${result.provenance}`);
+}

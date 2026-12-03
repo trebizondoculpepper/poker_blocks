@@ -14,6 +14,7 @@
     "sfx": "node --env-file-if-exists=.env scripts/generate-sfx.ts",
     "sfx:usage": "node scripts/sfx-usage.ts",
     "alchemy:acquire": "node scripts/acquire-alchemy-catalogue.ts",
+    "alchemy:normalize": "node scripts/normalize-alchemy-catalogue.ts",
     "profile": "node scripts/profile.ts",
     "release": "node scripts/release.ts",
     "version-guard": "node scripts/version-guard.ts",

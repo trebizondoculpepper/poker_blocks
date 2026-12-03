@@ -1,6 +1,6 @@
-# Alchemy recipe catalogue: raw acquisition (#1497)
+# Alchemy recipe catalogue: acquisition (#1497) and normalization (#1498)
 
-This is the first stage of the [catalogue boundary](../../alchemy-explorer.md#catalogue-boundary): the raw recipe catalogue, kept byte for byte, outside Git and outside every build. Normalization and the decision about what, if anything, ships belong to #1498.
+This is the first stage of the [catalogue boundary](../../alchemy-explorer.md#catalogue-boundary): the raw recipe catalogue, kept byte for byte, outside Git and outside every build. It also covers the second stage, normalization (#1498): validated records in the shape of [Element and recipe records](../../alchemy-explorer.md#element-and-recipe-records), a cross-check against the Little Alchemy wiki, and the decision about what ships.
 
 ## Source
 
@@ -26,3 +26,47 @@ npm run alchemy:acquire
 `scripts/acquire-alchemy-catalogue.ts` downloads the file from the revision-pinned URL above. It refuses it unless its SHA-256 matches the pinned checksum, then writes it unchanged to `doc/research/alchemy/raw/` together with `<file>.provenance.json`, which records the URL, repository, revision, path, checksum, size and retrieval time. Running it again when the file is already there with the right checksum does nothing. The pinned source and checksum live in `scripts/alchemy-catalogue.ts`; changing the source means changing them there and recording why on the ticket.
 
 **Confirming the file stays out of Git.** `doc/research/alchemy/raw/` is listed in `.gitignore`. `git check-ignore doc/research/alchemy/raw/com.sometimeswefly.littlealchemy.json` prints the path. `scripts/alchemy-catalogue.test.ts` checks the same thing, along with the checksum refusal and the unchanged bytes.
+
+## Wiki cross-check source
+
+`npm run alchemy:acquire` also keeps a second raw source: revision `44926` (3 Dec 2026) of the wiki page "Elements (Little Alchemy 1)", as the MediaWiki API's JSON for that revision. That is <https://little-alchemy.fandom.com/api.php?action=parse&oldid=44926&prop=wikitext&formatversion=2&format=json>, SHA-256 `b96a293544ebd6cebbf1a85c2e1cbb32e94e9dd0427986734401be22beb47ba1`. The API is used because the site's `index.php` raw view sits behind a browser challenge. The page lists every element by tier with its recipes. Wiki text is CC BY-SA (fandom.com licensing). It is kept beside the raw catalogue, Git-ignored, and used only for comparison.
+
+## Normalization
+
+```bash
+npm run alchemy:normalize
+```
+
+`scripts/normalize-alchemy-catalogue.ts` reads the two raw files and writes two outputs:
+
+- the normalized catalogue, to the Git-ignored `doc/research/alchemy/normalized/little-alchemy-1.json`;
+- [normalization-report.md](normalization-report.md), which is committed. It lists the sources, counts, every finding and every wiki discrepancy, and it is deterministic, so rerunning gives the same file.
+
+The rules live in `scripts/alchemy-normalize.ts`. The tests use the tiny raw-format fixture `scripts/fixtures/alchemy-raw-catalogue.json`, which has a repeated ingredient, two recipes for one result, a reversed duplicate, a pair with two outputs, an unresolved reference and a malformed recipe.
+
+- **Element ids** are stable slugs of the element's name: lower case, hyphen-joined, punctuation dropped. For example `wild-animal`, `jack-o-lantern`. Raw numeric ids are not kept as ids. Two raw ids with the same name become one element and are reported.
+- **Recipes** have exactly two inputs in canonical (sorted) order, so a repeated ingredient keeps both slots, plus one output. A raw recipe with several results becomes one recipe per output. Exact duplicates are kept once. Recipe ids are `<input>+<input>><output>`.
+- **Dropped, never repaired:** recipes with unresolved references, and recipes without exactly two ingredients and at least one result. Every drop is listed in the report.
+- **Starters** are `air`, `earth`, `fire` and `water`. These are the wiki's starting elements, and the normalizer checks they exist.
+- The wiki is a cross-check only. The catalogue is not changed to match it.
+
+### What the report found (raw `fb7fbfa`, wiki `44926`)
+
+- The normalized catalogue has 595 elements and 973 recipes. It has no unresolved references and no malformed recipes.
+- `popsicle` appears under two raw ids (277, 436), so they were merged. Five exact duplicate recipes were removed: four `human + X → X` and `ice + juice → popsicle`.
+- 20 input pairs have several outputs, for example `fire + wood` gives campfire, charcoal and smoke. Each output is kept as its own recipe.
+- **The raw catalogue is a different edition from the wiki's.**
+  - It has 26 elements the wiki lacks, almost all branded candy and snack names (for example `skittles`, `twix`, `willy-wonka`) plus a few pop-culture ones.
+  - The wiki has 21 elements the raw file lacks, for example `window`, `library`, `saturn` and `x-ray`.
+  - 38 recipes appear only in the raw file and 40 only in the wiki, almost all involving those elements.
+  - The full lists are in the report.
+
+### Decision: nothing ships yet (assumption)
+
+The normalized catalogue stays **Git-ignored and unshipped**. Dev tools read the local file through the `normalized` catalogue source. Recorded as an assumption on #1498; the owner can reverse it there. The reasons:
+
+- The raw data was extracted from the decompiled commercial app, according to the upstream README, and no licence grants its use.
+- The wiki is CC BY-SA, which would carry attribution and share-alike obligations into anything derived from it.
+- The raw edition contains third-party brand names.
+
+Shipping any catalogue needs an explicit owner decision about its source and licence. Options include an original catalogue written for Poker Blocks, which would also drop the branded elements, or the wiki's data under CC BY-SA.
