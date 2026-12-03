@@ -50,3 +50,6 @@ music/auditions/
 __pycache__/
 # Profiler runs written by `npm run profile` (#734)
 profiles/
+
+# Raw Alchemy recipe catalogue (#1497): third-party data kept byte for byte, never committed.
+/doc/research/alchemy/raw/
