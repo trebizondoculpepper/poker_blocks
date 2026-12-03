@@ -41,3 +41,26 @@ export function buildRecipeGraph(catalogue: Catalogue): RecipeGraph {
     ),
   });
 }
+
+/**
+ * The part of a graph made of the given elements and recipes, with only the edges between them,
+ * in the graph's order (for example a cutoff's selection, #1502).
+ */
+export function subgraph(
+  graph: RecipeGraph,
+  elementIds: readonly ElementId[],
+  recipeIds: readonly RecipeId[],
+): RecipeGraph {
+  const elements = new Set(elementIds);
+  const recipes = new Set(recipeIds);
+  return Object.freeze({
+    elements: Object.freeze(graph.elements.filter(({ id }) => elements.has(id))),
+    recipes: Object.freeze(graph.recipes.filter(({ id }) => recipes.has(id))),
+    inputEdges: Object.freeze(
+      graph.inputEdges.filter(({ from, to }) => elements.has(from) && recipes.has(to)),
+    ),
+    outputEdges: Object.freeze(
+      graph.outputEdges.filter(({ from, to }) => recipes.has(from) && elements.has(to)),
+    ),
+  });
+}

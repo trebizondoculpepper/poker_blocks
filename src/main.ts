@@ -78,6 +78,7 @@ import { sceneBehaviours, type SceneHost } from "./scene-behaviours";
 import { bindScreenshotShortcut } from "./screenshot";
 import { createShopView, type ShopView } from "./shop-view";
 import type { ShopBalanceEditor } from "./tools/shop-balance-editor";
+import type { AlchemyExplorer } from "./tools/alchemy-explorer/room";
 import type { ProfilerRoom } from "./tools/profiler/room";
 import { createRenderGate } from "./render-gate";
 import type { CrystalComparisonRoom } from "./tools/crystal-comparison/room";
@@ -218,6 +219,7 @@ type TraitContext = {
     deckView: DeckView;
     devShopBalanceEditor: ShopBalanceEditor;
     devObjectBrowser: ShopBalanceEditor;
+    devAlchemyExplorer: AlchemyExplorer;
     devBlockDesigner: ShopBalanceEditor;
     devContainedProof: ShopBalanceEditor;
     devProfiler: ProfilerRoom;
@@ -298,6 +300,13 @@ const devDialogRoom: DialogRoom = import.meta.env.DEV
 const devObjectBrowser: ShopBalanceEditor = import.meta.env.DEV
   ? await import("./tools/object-browser").then(({ createObjectBrowser }) =>
       lazy!(() => createObjectBrowser(host, () => run.reducedMotion)),
+    )
+  : { show() {}, hide() {}, dispose() {} };
+// The Alchemy Explorer (#1502) is built on show and disposed on hide, its DOM, SVG and gestures
+// with it.
+const devAlchemyExplorer: AlchemyExplorer = import.meta.env.DEV
+  ? await import("./tools/alchemy-explorer/room").then(({ createAlchemyExplorer }) =>
+      lazy!(() => createAlchemyExplorer(host)),
     )
   : { show() {}, hide() {}, dispose() {} };
 const presentationClock = createPresentationClock();
@@ -424,6 +433,7 @@ const traitContext: TraitContext = {
     deckView,
     devShopBalanceEditor,
     devObjectBrowser,
+    devAlchemyExplorer,
     devBlockDesigner,
     devContainedProof,
     devProfiler,
@@ -823,6 +833,7 @@ if (import.meta.hot) {
     shopView.dispose();
     devShopBalanceEditor.dispose();
     devObjectBrowser.dispose();
+    devAlchemyExplorer.dispose();
     devBlockDesigner.dispose();
     devContainedProof.dispose();
     devProfiler.dispose();

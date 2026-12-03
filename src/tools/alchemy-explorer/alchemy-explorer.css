@@ -1,0 +1,80 @@
+/* The developer Alchemy Explorer (src/tools/alchemy-explorer/room.ts, #1502). */
+.alchemy-explorer {
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #101a24f5;
+  color: #f4f0e8;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+.alchemy-explorer[hidden] {
+  display: none;
+}
+.alchemy-explorer-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px 16px;
+  border-bottom: 1px solid #ffffff22;
+}
+.alchemy-explorer-header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+.alchemy-explorer-back {
+  color: #9fd3ff;
+  cursor: pointer;
+}
+.alchemy-explorer-summary {
+  margin: 0;
+  color: #c9c3b8;
+}
+.alchemy-explorer-viewport {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.alchemy-explorer-viewport svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.alchemy-element rect {
+  fill: #1f2f3f;
+  stroke: #9fd3ff;
+  stroke-width: 1.5;
+}
+.alchemy-element text {
+  fill: #f4f0e8;
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.alchemy-recipe {
+  fill: #f2c46d;
+  stroke: #10161d;
+}
+.alchemy-input,
+.alchemy-output {
+  stroke: #ffffff55;
+  stroke-width: 1.2;
+}
+.alchemy-output {
+  stroke: #f2c46d88;
+}
+#alchemy-arrow path {
+  fill: #ffffffaa;
+}
+.alchemy-repeat {
+  fill: #f2c46d;
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
