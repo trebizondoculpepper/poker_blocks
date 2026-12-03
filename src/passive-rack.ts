@@ -90,7 +90,7 @@ export type RackLabelServices = { passiveRack?: RackLabelAnchors };
 
 /** The rack as the visual-event service that shows installed items' activation pulses (#540). */
 export type RackPulseHost = {
-  presents(this: void, sourceId: string): boolean;
+  presentedOrder(this: void): readonly string[];
   pulse(sourceId: string, fromMs: number, nowMs: number): EffectHandle | null;
 };
 export type RackPulseHostServices = { rackPulses?: RackPulseHost };
@@ -193,11 +193,11 @@ export function createPassiveRack(
   preview(order: readonly string[] | null): void;
   frame(time: number, reducedMotion: boolean): void;
   /**
-   * Whether this rack shows a pulse for the committed source: true for an installed passive,
-   * false for anything else (a card's own rules, an item that has left the rack). The already
-   * decided activation is shown by `pulse` (#540); this only says whether there is one to show.
+   * The installed passives this rack shows pulses for, left to right in their slots. Anything
+   * else (a card's own rules, an item that has left the rack) is absent. The already decided
+   * activation is shown by `pulse` (#540); this only says which there are, and in what order.
    */
-  presents(this: void, sourceId: string): boolean;
+  presentedOrder(this: void): readonly string[];
   /**
    * Begin one installed item's activation pulse and sound, presented as of `fromMs` (its
    * scheduled start on the presentation clock) while that clock reads `nowMs`. Null when
@@ -425,8 +425,8 @@ export function createPassiveRack(
       }
       if (rendered.size) draw(reducedMotion);
     },
-    presents(sourceId) {
-      return rendered.has(sourceId);
+    presentedOrder() {
+      return order.filter((id) => rendered.has(id));
     },
     pulse(sourceId, fromMs, nowMs) {
       const entry = rendered.get(sourceId);

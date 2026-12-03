@@ -673,7 +673,7 @@ const presenter: PlayPresenter = createPlayPresenter({
   moved: () => run.showSelection(),
   rackChanged: () => run.rackChanged(),
   // Installed items pulse in captured rack order on the shared scheduler (#540).
-  presents: (sourceId) => passiveRackView.presents(sourceId),
+  presentedOrder: () => passiveRackView.presentedOrder(),
   alongside: (activation) => passiveRackView.labelFor(activation),
   lineAlongside: (line, settleUnits) => lineScoreLabel(line, settleUnits),
   drawReplacements: () => run.drawReplacements(),

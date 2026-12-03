@@ -75,7 +75,7 @@ async function presenter(
     changed: noop,
     moved: noop,
     rackChanged: () => void extra.order?.push("rackChanged"),
-    presents: () => false,
+    presentedOrder: () => [],
     alongside: extra.alongside as never,
     drawReplacements: drawReplacements as never,
     save: noop,
@@ -264,7 +264,7 @@ describe("a play's own committed identity survives its refill's commit (#1244 re
       changed: noop,
       moved: noop,
       rackChanged: noop,
-      presents: () => false,
+      presentedOrder: () => [],
       drawReplacements: () => {
         // The refill commits: it is now the latest committed action.
         latest = refillKey;
@@ -327,7 +327,7 @@ describe("a revealed payload lands through the handover (#1414)", () => {
       changed: noop,
       moved: noop,
       rackChanged: noop,
-      presents: () => false,
+      presentedOrder: () => [],
       drawReplacements: () => [],
       save: noop,
       decided: noop,

@@ -70,7 +70,7 @@ describe("rack activation labels (#919)", () => {
     const captured = capturedLine(
       line!,
       (activation) => rackActivationLabel(hosts.get(activation.sourceId)!, activation),
-      () => true,
+      ["passive.1", "passive.2"],
     );
     // The rack order the pulses are staggered in, and a label that starts with its own pulse.
     expect(captured.activationOrder).toEqual(["passive.1", "passive.2"]);
@@ -82,6 +82,40 @@ describe("rack activation labels (#919)", () => {
     );
     expect(unstaggered.activationOrder).toEqual([]);
     expect(unstaggered.alongside!.every(({ offsetUnits }) => offsetUnits === undefined)).toBe(true);
+  });
+
+  it("orders a line's pulses by rack position, not by the order its rules fired (#540 review)", () => {
+    const first = createPassiveBlock("d6", "passive.1");
+    const second = createPassiveBlock("d6", "passive.2");
+    const [line] = scoreFieldWithPassives(field, [first, second], undefined, () => 0.99);
+    const hosts = new Map([
+      [first.id, first],
+      [second.id, second],
+    ]);
+    // passive.2 sits left of passive.1 in the rack.
+    const captured = capturedLine(
+      line!,
+      (activation) => rackActivationLabel(hosts.get(activation.sourceId)!, activation),
+      ["passive.2", "passive.1"],
+    );
+    expect(captured.activationOrder).toEqual(["passive.2", "passive.1"]);
+    const offsetOf = (sourceId: string) =>
+      captured.alongside!.find((event) => JSON.stringify(event).includes(sourceId))?.offsetUnits ??
+      0;
+    expect(offsetOf("passive.2")).toBe(0);
+    expect(offsetOf("passive.1")).toBe(staggerSpacingUnits);
+  });
+
+  it("keeps only the line's own activations, so another line's item adds no slot (#540 review)", () => {
+    const first = createPassiveBlock("d6", "passive.1");
+    const [line] = scoreFieldWithPassives(field, [first], undefined, () => 0.99);
+    // passive.0 is installed and activated on some other line of the same play.
+    const captured = capturedLine(line!, (activation) => rackActivationLabel(first, activation), [
+      "passive.0",
+      "passive.1",
+    ]);
+    expect(captured.activationOrder).toEqual(["passive.1"]);
+    expect(captured.alongside!.every(({ offsetUnits }) => !offsetUnits)).toBe(true);
   });
 
   it("anchors to the rack service's live slot point, or to nothing without a rack", () => {

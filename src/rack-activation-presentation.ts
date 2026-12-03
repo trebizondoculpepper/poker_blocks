@@ -9,8 +9,9 @@
  * compresses the sequence. Pulses overlap freely and nothing waits for the one before it. This
  * module never reads the model, rerolls, spends a charge or holds input back.
  *
- * - **One captured order.** `captureActivationOrder` asks the host which committed sources it
- *   presents, once, when the play commits. That same order later schedules the pulses and places
+ * - **One captured order.** `captureActivationOrder` asks the host for the sources it presents in
+ *   its own left-to-right order, once, when the play commits, and keeps the committed ones in that
+ *   order: the rack's physical order, not the order the rules happened to fire in (#540 review). That same order later schedules the pulses and places
  *   each activation's label, so a later reorder or removal cannot move an old play's feedback and
  *   a label can never drift away from its own pulse.
  * - **The host decides what it shows.** A source that isn't an installed item (a card's own rules)
@@ -26,23 +27,25 @@ import { staggerEvents, staggerSpacingUnits, type StaggerStep } from "./visual-e
 import { unitMs, type ScopeHandle, type VisualScheduler } from "./visual-events/scheduler";
 
 /**
- * What a host that shows installed items' pulses offers this module: whether it presents a given
- * committed source. It never asks what kind of item the source is.
+ * What a host that shows installed items' pulses offers this module: the sources it presents, in
+ * its own left-to-right order. It never asks what kind of item a source is.
  */
 export type ActivationPresentationHost = {
-  /** Whether this host shows a pulse for the committed source. */
-  presents(this: void, sourceId: string): boolean;
+  /** The sources this host shows pulses for, left to right, each once. */
+  presentedOrder(this: void): readonly string[];
 };
 
-/** The committed sources this host presents, in order, each once (its first appearance wins). */
+/**
+ * The committed sources this host presents, in the host's left-to-right order, each once. The
+ * order the rules fired in plays no part: a left item pulses before a right one even when the
+ * right one's rule fired first (#540 review).
+ */
 export function captureActivationOrder(
   committedSourceIds: readonly string[],
   host: ActivationPresentationHost,
 ): string[] {
-  const order: string[] = [];
-  for (const sourceId of committedSourceIds)
-    if (host.presents(sourceId) && !order.includes(sourceId)) order.push(sourceId);
-  return order;
+  const committed = new Set(committedSourceIds);
+  return [...new Set(host.presentedOrder())].filter((sourceId) => committed.has(sourceId));
 }
 
 /**

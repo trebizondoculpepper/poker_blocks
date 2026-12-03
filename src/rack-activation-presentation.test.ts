@@ -56,11 +56,12 @@ function scheduling(pulses: ReturnType<typeof host>) {
 }
 
 describe("a line's activation order, captured at commit (#540)", () => {
-  it("keeps the committed order, drops sources the host doesn't show, and repeats none", () => {
+  it("keeps the host's left-to-right order, drops sources it doesn't show, and repeats none", () => {
+    // The rules fired right item first; the rack still pulses left to right (#540 review).
     const order = captureActivationOrder(["passive.2", "card-rule", "passive.1", "passive.2"], {
-      presents: (sourceId) => sourceId.startsWith("passive."),
+      presentedOrder: () => ["passive.1", "passive.3", "passive.2"],
     });
-    expect(order).toEqual(["passive.2", "passive.1"]);
+    expect(order).toEqual(["passive.1", "passive.2"]);
   });
 
   it("starts the first activation at once and each later one a spacing apart, in units", () => {
@@ -98,7 +99,9 @@ describe("a line's activation order, captured at commit (#540)", () => {
   it("captures the order before an item can leave, so a later sale cannot close the gaps", () => {
     // The order is captured while all three are installed...
     const installed = ["passive.1", "passive.2", "passive.3"];
-    expect(captureActivationOrder(installed, { presents: () => true })).toEqual(installed);
+    expect(captureActivationOrder(installed, { presentedOrder: () => installed })).toEqual(
+      installed,
+    );
     // ...and that captured order is what gets scheduled, even though only two remain.
     const pulses = host(["passive.1", "passive.3"]);
     const { scheduler, advance } = scheduling(pulses);

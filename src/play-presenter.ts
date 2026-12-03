@@ -151,11 +151,11 @@ type Playing = {
   /** The sounds its landing makes, decided from the field it committed to. */
   landingSounds: readonly SoundEffectId[];
   /**
-   * Its installed sources' activation order, captured when it committed (#540). Asked then, at
-   * commit, so an item sold while the play flies keeps its captured slot rather than the play's
-   * sequence closing up around it.
+   * The activation host's left-to-right order, captured when it committed (#540). Asked then, at
+   * commit, so an item sold or moved while the play flies keeps its captured slot rather than the
+   * play's sequence closing up around it. Each line takes its own activations from it.
    */
-  activationSources: readonly string[];
+  rackOrder: readonly string[];
 };
 
 /** A discard being shown. */
@@ -230,10 +230,11 @@ export function createPlayPresenter(options: {
   /** The passive rack may have changed (a discard can grant passives). */
   rackChanged(): void;
   /**
-   * Whether the activation host shows a pulse for this committed source (#540). Asked once, when
-   * the play commits, so a later reorder or removal cannot change an old play's feedback.
+   * The sources the activation host shows pulses for, in its left-to-right order (#540). Asked
+   * once, when the play commits, so a later reorder or removal cannot change an old play's
+   * feedback.
    */
-  presents(this: void, sourceId: string): boolean;
+  presentedOrder(this: void): readonly string[];
   /**
    * What the activation's host shows alongside it, captured as its action commits: beside its
    * scored line (#919), or as a discard's rules fire (#920). An item's activation label, or null
@@ -412,15 +413,16 @@ export function createPlayPresenter(options: {
     narration.release(action.slot, {
       scored: () => completion?.done(),
       lines: presentationOrder(action.lines).map((line) => {
+        // Each line keeps its own activations, in the rack order captured when the play
+        // committed, not now (#540 review): a source that has left the rack keeps its slot, so
+        // the later pulses keep their captured times, and its label and pulse share one order.
         const captured = capturedLine(
           line,
           (activation) => options.alongside?.(activation) ?? null,
-          // The order captured when the play committed, not now (#540 review): a source that has
-          // left the rack keeps its slot, so the later pulses keep their captured times.
-          (sourceId) => action.activationSources.includes(sourceId),
+          action.rackOrder,
         );
         return withLineAlongside(
-          { ...captured, activationOrder: action.activationSources },
+          captured,
           (withLine) => options.lineAlongside?.(withLine, narrationTiming.settle) ?? null,
         );
       }),
@@ -650,10 +652,7 @@ export function createPlayPresenter(options: {
           getMaterialDefinition(materialOf(block)),
         ),
         // Asked now, at commit, so an item sold while the play flies keeps its captured slot.
-        activationSources: captureActivationOrder(
-          lines.flatMap((line) => line.activations.map(({ sourceId }) => sourceId)),
-          { presents: options.presents },
-        ),
+        rackOrder: options.presentedOrder(),
       };
       playing.push(action);
       present(
@@ -680,7 +679,7 @@ export function createPlayPresenter(options: {
       // the rack redraws (a discard can grant or use up an item) (#920).
       const activations = session.lastDiscardActivations;
       const sourceIds = [...new Set(activations.map(({ sourceId }) => sourceId))];
-      const order = captureActivationOrder(sourceIds, { presents: options.presents });
+      const order = captureActivationOrder(sourceIds, { presentedOrder: options.presentedOrder });
       const alongside = activations.flatMap((activation) => {
         const event = options.alongside?.(activation) ?? null;
         if (!event) return [];
@@ -781,11 +780,14 @@ export function withLineAlongside(
 export function capturedLine(
   line: PassiveScoredLine,
   alongside: (activation: RuleActivation) => AlongsideEvent | null = () => null,
-  /** Whether the activation host presents a source (#540); absent, nothing is staggered. */
-  presents: (sourceId: string) => boolean = () => false,
+  /**
+   * The sources the activation host presents, left to right, as captured when the play
+   * committed (#540); absent, nothing is staggered.
+   */
+  rackOrder: readonly string[] = [],
 ): NarratedLine {
   const sourceIds = [...new Set(line.activations.map(({ sourceId }) => sourceId))];
-  const activationOrder = captureActivationOrder(sourceIds, { presents });
+  const activationOrder = captureActivationOrder(sourceIds, { presentedOrder: () => rackOrder });
   const label = (activation: RuleActivation): AlongsideEvent | null => {
     const event = alongside(activation);
     if (!event) return null;
