@@ -184,6 +184,10 @@ function recordingHost() {
         show: (backTo) => void calls.push(`browser:show:${backTo}`),
         hide: () => void calls.push("browser:hide"),
       },
+      devAlchemyExplorer: {
+        show: ({ catalogue, cutoff }) => void calls.push(`alchemy:show:${catalogue}:${cutoff}`),
+        hide: () => void calls.push("alchemy:hide"),
+      },
       rack: {
         viewEntered: (entered, capacity) => void calls.push(`rack:${entered}:${capacity}`),
       },
@@ -507,6 +511,22 @@ describe("scene traits own their behaviour", () => {
     expect(calls).toContain("browser:show:game");
     scenes.switchTo("table");
     expect(calls).toContain("browser:hide");
+  });
+
+  it("mounts the Alchemy Explorer only while its developer scene is active (dev23, #1502)", () => {
+    const { host, calls } = recordingHost();
+    const scenes = new SceneManager(sceneBehaviours(), host);
+    scenes.register(
+      scene("explorer", {
+        devAlchemyExplorer: { catalogue: "fixture", cutoff: 2, backTo: "game" },
+      }),
+    );
+    scenes.register(scene("table", {}));
+    scenes.switchTo("explorer");
+    expect(calls).toContain("alchemy:show:fixture:2");
+    expect(calls).not.toContain("alchemy:hide");
+    scenes.switchTo("table");
+    expect(calls).toContain("alchemy:hide");
   });
 
   it("mounts the contained-components proof only while its developer scene is active (dev15)", () => {

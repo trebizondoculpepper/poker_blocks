@@ -107,6 +107,10 @@ export type SceneHost = {
     deckView: Pick<DeckView, "show" | "hide">;
     devShopBalanceEditor: Pick<ShopBalanceEditor, "show" | "hide">;
     devObjectBrowser: Pick<ShopBalanceEditor, "show" | "hide">;
+    devAlchemyExplorer: {
+      show(config: SceneTraits["devAlchemyExplorer"]): void;
+      hide(): void;
+    };
     devBlockDesigner: Pick<ShopBalanceEditor, "show" | "hide">;
     devContainedProof: Pick<ShopBalanceEditor, "show" | "hide">;
     devProfiler: {
@@ -784,6 +788,10 @@ export function sceneBehaviours<Context extends SceneHost>(): SceneTraitRegistry
   behaviours.register("devObjectBrowser", {
     enter: ({ services }, { backTo }) => services.devObjectBrowser.show(backTo),
     exit: ({ services }) => services.devObjectBrowser.hide(),
+  });
+  behaviours.register("devAlchemyExplorer", {
+    enter: ({ services }, config) => services.devAlchemyExplorer.show(config),
+    exit: ({ services }) => services.devAlchemyExplorer.hide(),
   });
   behaviours.register("devDropInspector", devDropInspector<Context>());
   behaviours.register("devTrialReadouts", devTrialReadouts<Context>());

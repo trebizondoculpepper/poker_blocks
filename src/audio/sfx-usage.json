@@ -280,11 +280,12 @@
     }
   },
   "ui.back": {
-    "uses": 8,
+    "uses": 9,
     "files": {
       "audio/sfx-registry.ts (placeholder)": 1,
       "game-modes.ts": 4,
       "scene-behaviours.ts": 1,
+      "tools/alchemy-explorer/room.ts": 1,
       "tools/profiler/room.ts": 1,
       "tools/shop-balance-editor.ts": 1
     }
@@ -296,9 +297,10 @@
     }
   },
   "view.zoom": {
-    "uses": 3,
+    "uses": 4,
     "files": {
       "audio-service.ts": 2,
+      "tools/alchemy-explorer/room.ts": 1,
       "tools/crystal-comparison/room.ts": 1
     }
   },

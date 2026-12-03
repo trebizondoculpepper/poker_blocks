@@ -1,0 +1,83 @@
+/**
+ * Draws a recipe graph layout as SVG markup (#1502; doc/alchemy-explorer.md, "Layout and
+ * rendering"): a named square per element, an unnamed diamond per recipe, arrows from each input
+ * into its diamond and from the diamond to its output, and `×2` on a repeated ingredient's arrow.
+ * It draws only what the layout gives it and knows nothing about the catalogue.
+ */
+import type {
+  Arrow,
+  InputArrow,
+  PlacedElement,
+  PlacedRecipe,
+  RecipeGraphLayout,
+} from "../../alchemy/layout";
+
+/** Shape sizes in layout units. */
+export const shapes = { elementWidth: 132, elementHeight: 30, diamond: 9 };
+
+const escape = (text: string) =>
+  text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+const fixed = (value: number) => Number(value.toFixed(1));
+
+type Gap = (ux: number, uy: number) => number;
+
+/** The distance from an element's centre to its rectangle's edge along the unit ray (ux, uy). */
+export const elementEdge =
+  (extra = 0): Gap =>
+  (ux, uy) =>
+    Math.min(
+      Math.abs(ux) > 1e-9 ? shapes.elementWidth / 2 / Math.abs(ux) : Infinity,
+      Math.abs(uy) > 1e-9 ? shapes.elementHeight / 2 / Math.abs(uy) : Infinity,
+    ) + extra;
+const fixedGap =
+  (gap: number): Gap =>
+  () =>
+    gap;
+
+/** An arrow from one shape's edge to the other's, so its head stays visible. */
+function trimmed({ from, to }: Arrow, start: Gap, end: Gap) {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.hypot(dx, dy) || 1;
+  const startGap = start(dx / length, dy / length);
+  const endGap = end(dx / length, dy / length);
+  return {
+    x1: fixed(from.x + (dx / length) * startGap),
+    y1: fixed(from.y + (dy / length) * startGap),
+    x2: fixed(to.x - (dx / length) * endGap),
+    y2: fixed(to.y - (dy / length) * endGap),
+  };
+}
+
+const line = ({ x1, y1, x2, y2 }: ReturnType<typeof trimmed>, className: string) =>
+  `<line class="${className}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#alchemy-arrow)"/>`;
+
+const elementShape = ({ id, name, x, y }: PlacedElement) =>
+  `<g class="alchemy-element" data-element="${escape(id)}"><rect x="${fixed(x - shapes.elementWidth / 2)}" y="${fixed(y - shapes.elementHeight / 2)}" width="${shapes.elementWidth}" height="${shapes.elementHeight}"/><text x="${fixed(x)}" y="${fixed(y)}">${escape(name)}</text></g>`;
+
+const recipeShape = ({ id, x, y }: PlacedRecipe) => {
+  const r = shapes.diamond;
+  return `<polygon class="alchemy-recipe" data-recipe="${escape(id)}" points="${fixed(x)},${fixed(y - r)} ${fixed(x + r)},${fixed(y)} ${fixed(x)},${fixed(y + r)} ${fixed(x - r)},${fixed(y)}"><title>${escape(id)}</title></polygon>`;
+};
+
+const inputArrow = (arrow: InputArrow) =>
+  line(trimmed(arrow, elementEdge(), fixedGap(shapes.diamond + 2)), "alchemy-input");
+const outputArrow = (arrow: Arrow) =>
+  line(trimmed(arrow, fixedGap(shapes.diamond), elementEdge(2)), "alchemy-output");
+const repeatLabel = ({ from, to, multiplicity }: InputArrow) =>
+  `<text class="alchemy-repeat" x="${fixed((from.x + to.x) / 2)}" y="${fixed((from.y + to.y) / 2 - 4)}">×${multiplicity}</text>`;
+
+/** The whole graph as one `<svg>` element's markup, sized to the layout. */
+export function renderRecipeGraph(layout: RecipeGraphLayout): string {
+  return [
+    `<svg class="alchemy-graph" xmlns="http://www.w3.org/2000/svg" width="${fixed(layout.width)}" height="${fixed(layout.height)}" viewBox="0 0 ${fixed(layout.width)} ${fixed(layout.height)}">`,
+    `<defs><marker id="alchemy-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>`,
+    `<g data-explorer="content">`,
+    ...layout.inputArrows.map(inputArrow),
+    ...layout.outputArrows.map(outputArrow),
+    ...layout.inputArrows.filter(({ multiplicity }) => multiplicity > 1).map(repeatLabel),
+    ...layout.recipes.map(recipeShape),
+    ...layout.elements.map(elementShape),
+    `</g></svg>`,
+  ].join("");
+}

@@ -58,6 +58,7 @@ describe("game modes composed from traits", () => {
       "dev20",
       "dev21",
       "dev22",
+      "dev23",
     ]);
   });
 
