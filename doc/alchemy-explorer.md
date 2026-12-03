@@ -1,0 +1,131 @@
+# Alchemy Explorer: recipe graph architecture (#1503)
+
+The first Alchemy milestone is a developer tool, not gameplay: an HTML dev mode that draws the element-and-recipe catalogue as a directed graph. This page is the architecture that the implementation tickets cite. It covers the catalogue boundary, the element and recipe records, the pure graph projection, generation depth and its cutoff, layout and rendering, and the lifecycle-owned scene trait that mounts the panel. Every part follows "No special cases" in [AGENTS.md](../AGENTS.md) and the scene/trait model in [game-architecture.md](game-architecture.md#modes-scenes-and-traits).
+
+| Ticket | Delivers                                                       | Section                                                                                                     |
+| ------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| #1497  | Raw catalogue acquisition (Git-ignored, provenance recorded)   | [Catalogue boundary](#catalogue-boundary)                                                                   |
+| #1498  | Validation, normalization and the shipping decision            | [Catalogue boundary](#catalogue-boundary), [Records](#element-and-recipe-records)                           |
+| #1500  | Records and the pure graph projection, verified on the fixture | [Records](#element-and-recipe-records), [Graph projection](#graph-projection), [Fixture](#the-fixture)      |
+| #1501  | Generation depth and the configurable cutoff                   | [Generation depth and cutoff](#generation-depth-and-cutoff)                                                 |
+| #1502  | The Explorer dev mode: layout, renderer, panel, pan and zoom   | [Layout and rendering](#layout-and-rendering), [Scene trait and lifecycle](#scene-trait-lifecycle-and-mode) |
+
+**Out of scope for this milestone:** gameplay, base-score calculation and display, element sprites (#1499) and any production build. These need their own design and documentation before implementation.
+
+## Evidence
+
+A source audit of `main` at **1e70121** (3 Dec 2026). The patterns this design reuses, and where they live:
+
+- **Dev scenes are plain scene definitions with no traits of their own.** `sceneDefinitions` in `src/game-modes.ts` adds `balance-editor`, `object-browser`, `profiler` and other tool scenes only under `import.meta.env.DEV`, each as `{ name, traits: {} }`. A dev mode then adds the tool's trait to that scene through `composeScenes` (for example `dev9`: `{ scenes: ["object-browser"], traits: { devObjectBrowser: { backTo: "game" } } }`, with `startScene: "object-browser"` and `traits.onLoad: "scene"`, so a page load opens the tool without creating a run).
+- **A tool's scene trait only shows and hides a service.** `src/scene-behaviours.ts` registers `devObjectBrowser` and `devShopBalanceEditor` as `enter: services.<tool>.show(config)` and `exit: services.<tool>.hide()`. The trait types live on `SceneTraits` in `src/game-modes.ts`, and the service types on the scene-trait context in `src/scene-behaviours.ts` (`Pick<ShopBalanceEditor, "show" | "hide">`).
+- **`main.ts` only wires the tool, behind the dev build boundary.** `src/main.ts` builds each tool with a dynamic `import()` under `import.meta.env.DEV`, gives production a no-op `{ show() {}, hide() {}, dispose() {} }`, passes it into the scene-trait services and disposes it on teardown. It holds no tool logic.
+- **A tool built only while shown.** `lazyRoom` in `src/tools/lazy-room.ts` (#1365) builds a room on its first `show`, then on `hide` hides and disposes it and drops the instance. It knows nothing about which room it wraps. `main.ts` already uses it for the object browser, block designer and other rooms.
+- **Leaving a start-scene tool.** The object browser and balance editor are their mode's start scene, so there is no scene below to pop to. They leave through a header link to another mode, built with `modeLink(gameModeFor(backTo), …)` (`src/tools/object-browser.ts`, `src/tools/shop-balance-editor.ts`), and play `ui.back`. The scene stack's navigation actions (`back`, `resume` in `standardNavigation`, `src/game-modes.ts`) pop a pushed scene. `keyAction { key, action, sfx }` (`src/scene-behaviours.ts`) dispatches a configured action for a key.
+- **Pan and zoom go through use-gesture.** `@use-gesture/vanilla` 10.3.1 is a dependency (`package.json`). `src/tools/crystal-comparison/view-controls.ts` uses it for drag, wheel and pinch on a tool's own element, with `wheelZoom` from `src/view-zoom.ts` and the `view.zoom` sound. "Input" in [game-architecture.md](game-architecture.md#input-284-epic-271) requires use-gesture for pinch, wheel and board drag rather than hand-written handlers.
+- **Registries are keyed by name.** `Registry<T>` (`src/core/registry.ts`) refuses duplicate names and unknown lookups, which is how configuration names select behavior.
+
+**Why these cover the Explorer.** The Explorer has the same shape as the object browser: a developer-only HTML surface that owns no run state, opens as its mode's start scene and is left through a link. So it reuses that composition unchanged: a dev scene definition, a dev mode, a `dev`-prefixed scene trait that shows and hides a service, a `lazyRoom`-wrapped service wired in `main.ts`, and use-gesture for input. It needs no new lifecycle hook, no new service kind and no new navigation action. The one new thing is the pure model (records, graph, depth and layout), which has no runtime dependencies and lives in its own module.
+
+**Not verified.** The real catalogue's size and shape are unknown until #1497 and #1498 land, so the layout's readability at full size is a proposal (see [Layout](#layout-and-rendering)). No performance measurement has been made.
+
+## Catalogue boundary
+
+Three stages, each with one owner:
+
+1. **Raw (#1497).** The acquired file is kept byte for byte, outside Git and outside every build, with its source URL, upstream revision and SHA-256 recorded. #1497 fixes its location and the acquisition procedure. No code under `src/` imports it.
+2. **Normalized (#1498).** A pure normalizer reads the raw file and writes a normalized catalogue in the record shape below. It also writes a report of duplicates, conflicts, unresolved references, wiki discrepancies, licensing and provenance. Whether the normalized catalogue is committed, and where, is #1498's decision, made with the owner from that report. Until then it is a local, Git-ignored file.
+3. **Loaded (#1500 onward).** Code reads a catalogue only through a **catalogue source**: a registry of loaders keyed by source name (`fixture`, and `normalized` once #1498 decides). Every loader returns the same validated records. The Explorer's trait configuration names its source, so moving from the fixture to the real catalogue is a configuration change. Nothing checks which source it got.
+
+Validation happens at load. A catalogue with an unknown element reference, a recipe without exactly two inputs and one output, or a duplicate id is refused as a whole, with a report. It is never silently repaired. Normalization (#1498) is where problems are resolved.
+
+## Element and recipe records
+
+```ts
+type ElementId = string; // opaque, stable, assigned by normalization
+type RecipeId = string;
+
+type ElementRecord = { id: ElementId; name: string };
+type RecipeRecord = { id: RecipeId; inputs: readonly [ElementId, ElementId]; output: ElementId };
+type Catalogue = {
+  elements: readonly ElementRecord[];
+  recipes: readonly RecipeRecord[];
+  starters: readonly ElementId[]; // the four generation-zero elements
+};
+```
+
+- **Ids are opaque handles.** Code uses them to look records up, link graph vertices and display names. No code chooses behavior by an element's id or name.
+- **Two unordered input slots, one output.** `inputs` is stored in a canonical order (sorted by id), so `a + b` and `b + a` are the same recipe and normalization can detect duplicates. The order carries no meaning.
+- **Repeated ingredients are kept.** `air + air` is `inputs: ["air", "air"]`. The second slot is never dropped.
+- **Separate recipes for one output stay separate.** Two records with the same `output` are two recipes, two routes. They are never merged.
+- **Starters are catalogue data**, a list on the catalogue. An element has no "is a starter" flag.
+- Base score, sprites and any gameplay value are **not** fields here. They belong to later designs and must not be added to these records in this milestone.
+
+## Graph projection
+
+`buildRecipeGraph(catalogue)` is a pure function from a validated catalogue to a directed bipartite graph:
+
+- one **element vertex** per element, carrying its id and name;
+- one **recipe junction** per recipe, carrying its id and no name;
+- an **input edge** from each distinct input element to the recipe, with `multiplicity: 1 | 2` (2 for a repeated ingredient: one edge, drawn `×2`, rather than two parallel edges);
+- one **output edge** from the recipe to its output element.
+
+The graph is immutable and holds no DOM, layout or rendering state. Consumers (depth, layout, tests) read it through plain functions. It is deterministic: the same catalogue gives the same vertex and edge order (catalogue order), so layouts and tests are stable.
+
+## Generation depth and cutoff
+
+`generationDepths(graph, starters)` is a pure derived query (#1501):
+
+- each starter has generation **0**, even if some recipe also produces it;
+- a recipe's generation is **max(generation of its two inputs) + 1**, so a repeated ingredient counts once;
+- a non-starter element's generation is the **minimum** over the recipes that produce it.
+
+It is computed as a least fixed point: start from the starters and lower generations until nothing changes. A worklist ordered by generation (Knuth's generalization of Dijkstra's algorithm to max-plus rules) does this in one pass. Because only finite generations ever propagate, **cycles** need no special handling: a cycle that some recipe reaches from outside gets its generation through that recipe, and a closed cycle never gets one. An element that never receives a generation is **unreachable**. It is reported explicitly as unreachable, never as infinity, zero or a missing key.
+
+The **cutoff** is configuration (initially 6), not a constant in code. `withinCutoff(graph, depths, cutoff)` keeps every element and recipe whose generation is at most the cutoff. A recipe within the cutoff therefore always produces an output within it. Unreachable elements are outside every cutoff. The query also returns the observed counts that #1501 must report: elements per generation, recipes kept and dropped, and unreachable elements.
+
+Generation is not score. Score is a later design; per #1501 its eventual default is the sum of the ingredients' scores plus one. It is neither computed nor shown here.
+
+## Layout and rendering
+
+**Layout (proposal).** `layoutRecipeGraph(graph, depths)` is pure and deterministic. It assigns each element vertex a column by generation (unreachable elements in a final column), places each recipe junction between its inputs' column and its output's, and orders vertices within a column by the barycentre of their neighbours to reduce crossings. It adds no dependency. Whether this stays readable at the full catalogue's size is unverified until #1498 lands. If it does not, #1502 records the evidence on its ticket, and a library such as ELK or dagre is proposed in its own documentation PR before it is adopted.
+
+**Renderer.** `renderRecipeGraph(layout)` builds one SVG element. Each element is a named square, each recipe an unnamed diamond. Arrows (one shared SVG marker) run from each input into the diamond and from the diamond to its output, and a `×2` label sits on a repeated ingredient's edge. It draws only what the layout gives it. It holds no catalogue knowledge and does not branch on element names.
+
+## Scene trait, lifecycle and mode
+
+| Piece                                                                                                   | Where                                                                     | Owns                                                              |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Records, catalogue sources, `buildRecipeGraph`, `generationDepths`, `withinCutoff`, `layoutRecipeGraph` | `src/alchemy/` (pure, no DOM)                                             | the model and derived queries                                     |
+| `renderRecipeGraph`, the panel, pan and zoom                                                            | `src/tools/alchemy-explorer/` (dev-only)                                  | the panel's DOM, the SVG and the gesture binding                  |
+| Service `devAlchemyExplorer: { show(config), hide(), dispose() }`                                       | built in `src/main.ts` under `import.meta.env.DEV`, wrapped in `lazyRoom` | the panel's lifetime                                              |
+| Scene trait `devAlchemyExplorer`                                                                        | registered in `src/scene-behaviours.ts`; config type on `SceneTraits`     | when the panel shows: `enter` → `show(config)`, `exit` → `hide()` |
+| Dev scene `alchemy-explorer` and a new dev mode                                                         | `src/game-modes.ts` (the only place a mode is named)                      | composition and configuration                                     |
+
+- **Configuration** on the trait: `{ catalogue: <source name>, cutoff?: number, backTo: <mode> }`. With no `cutoff` the whole graph is drawn. With one, the panel draws `withinCutoff`'s subset and shows its counts.
+- **Lifecycle.** `enter` mounts the panel through the service. Because `lazyRoom` builds the panel on `show` and disposes it on `hide`, leaving the scene removes its DOM, its SVG and its gesture binding, and returning builds it afresh. Nothing survives `exit`, and the trait needs no `update` hook.
+- **Pan and zoom.** `@use-gesture/vanilla` is bound to the panel's own element: drag pans, wheel and pinch zoom about the pointer, as in the crystal-comparison view controls, reusing `wheelZoom` and playing `view.zoom` as a gesture begins. The binding is created by the panel and destroyed with it.
+- **Navigation reuses what exists.** The mode is composed like `dev9`: `startScene: "alchemy-explorer"`, `onLoad: "scene"`, `runSetup: []`, `console: { name }` so the developer console lists it, `music: { style: "quiet" }` and its own `save` key. Like the object browser, the panel's header link leaves to the `backTo` mode with `modeLink(gameModeFor(backTo), …)` and plays `ui.back`. Because the Explorer is its mode's start scene, there is nothing beneath it for the `back` navigation action to pop to, so it adds no navigation action and no new sound.
+- **Dev only.** The trait name starts with `dev`, only the new dev mode composes it, and production never imports `src/tools/alchemy-explorer/`. The pure `src/alchemy/` model has no dev dependency, so a later gameplay design can reuse it.
+
+## The fixture
+
+A small hand-written catalogue, committed beside the model tests, covers every case before the real catalogue is loaded:
+
+| Recipe                                         | Covers                                                                     |
+| ---------------------------------------------- | -------------------------------------------------------------------------- |
+| water + fire → steam                           | an ordinary recipe (generation 1)                                          |
+| earth + fire → lava                            | a second generation-1 element                                              |
+| lava + water → steam                           | **multiple routes to one result**: steam's generation stays 1, the minimum |
+| air + air → pressure                           | **a repeated ingredient** (`multiplicity: 2`, drawn `×2`)                  |
+| pressure + earth → stone                       | a generation-2 element                                                     |
+| stone + steam → spring, spring + water → stone | **a reachable cycle**: stone keeps generation 2, spring gets 3             |
+| ghost + water → ghost                          | **an unreachable element**: a closed cycle never reached from the starters |
+
+The starters are water, fire, earth and air. These are generic elemental ideas chosen for the tests, not taken from any catalogue. Every query has a fixture test, and so do the graph shape (vertex and edge counts, the `×2` edge, two recipes into steam), the renderer's element counts and the trait's mount and unmount.
+
+## Verifying the first slice
+
+1. `npm run check` passes, including `src/guardrails.test.ts` with no new baseline entries.
+2. Model tests on the fixture: validation refuses a dangling reference, a three-input recipe and a duplicate id; the graph has 10 element vertices, 8 recipe junctions (the cycle row is two recipes) and one `×2` edge; generations are water, fire, earth and air 0, steam, lava and pressure 1, stone 2, spring 3, and ghost unreachable; a cutoff of 2 keeps 8 elements and 5 recipes, dropping spring, ghost and the three recipes of generation 3 or more or unreachable, and reports those counts.
+3. Renderer and trait tests: one square per element and one diamond per recipe in the SVG, and after `exit` the host has no Explorer DOM left.
+4. Manual: open the dev mode with `?mode=<id>` and check the fixture graph draws, pans and zooms, the cutoff counts show, and the back link leaves to the configured mode. Then switch the trait's `catalogue` to `normalized` (once #1498 provides it) and check the full graph loads.
