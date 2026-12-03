@@ -1666,6 +1666,10 @@ The developer-only action briefing tool is owned by the standalone [github_triag
 
 Reproducible experiment briefs and measured outcomes live in [experiments](experiments/README.md). Their provisional parameters are not production rules. The [spatial-modifier brief](experiments/spatial-modifiers.md) separates packing, material mass and topology, and records the planned bench and evidence limits. Promote decisions into canonical rules and architecture before implementation.
 
+## Alchemy Explorer recipe graph (#1503)
+
+[The Alchemy Explorer architecture](alchemy-explorer.md) records the first Alchemy milestone: an HTML dev mode that draws the element-and-recipe catalogue as a directed graph. It has named element squares and unnamed recipe diamonds, with arrows from two unordered ingredient slots into each recipe and from the recipe to its one output, and a `×2` on a repeated ingredient. The raw catalogue stays Git-ignored (#1497). Normalization (#1498) decides what is shipped. Code loads catalogues only through registered catalogue sources. Element and recipe records feed a pure graph projection (#1500) and a pure generation-depth query with a configured cutoff (#1501); cycles need no special case, and unreachable elements are reported explicitly. The Explorer (#1502) reuses the object browser's composition: a dev scene, a dev mode, a `devAlchemyExplorer` scene trait whose `enter`/`exit` show and hide a `lazyRoom`-wrapped service wired in `main.ts`, use-gesture pan and zoom, and a `backTo` mode link. Gameplay, score and sprites are outside this milestone.
+
 ## Experimental pivot policies
 
 [The pivot-comparison experiment](experiments/pivot-comparison.md) specifies registered centroid and mass-weighted queries plus a Dev controller for switching on the same layout. This does not change the production centroid or couple pivot selection to rocking speed. Query data, configured policy and numeric presentation mechanics have separate owners.
