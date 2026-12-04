@@ -2,6 +2,14 @@
 
 The user and several coding agents work on this project at once. This page describes how work moves from a ticket to `main`. The architecture rules are in [AGENTS.md](../AGENTS.md); this page covers process only.
 
+## Why we prototype in dev modes
+
+The design goal is to find gameplay that emerges when reusable behaviors combine. We build small traits because they can work in different contexts and produce outcomes we did not have to script individually. During exploration, treat each prototype as a way to find out which combinations lead to interesting choices. Playtest before deciding which ones belong in the game.
+
+Give each dev mode a narrow purpose. Use it to expose a single gameplay principle or utility early, while we can still inspect and change the underlying system cheaply. A developer view is useful even when players will never see it. If the view reads the same data and invokes the same rules as the playable mode, it tests whether those systems exist and can be used. A convincing screen with hard-coded results exercises only its presentation.
+
+For example, the Alchemy Explorer should derive its view from the catalogue and recipe logic the playable mode will use. Change a recipe and check that its relationships and derived values respond. A small fixture can make the check reproducible when it passes through the same path. Use the dev mode to establish that the system behaves as intended, then playtest to see whether that behavior is fun.
+
 ## Design, research and implementation roles
 
 The design agent works with the user on initial decisions and updates the canonical design/architecture documents when preparing tickets. Research is shared: either agent may investigate relevant code, libraries or behavior and report evidence. Initial design-document responsibility does not reserve all research to the design agent.
