@@ -24,6 +24,8 @@ Use a shared TypeScript catalogue with one definition per material. Each definit
 
 Every material uses the same TypeScript definition type. A group of materials can compose reusable trait configurations for any behavior they share. For example, Gold, Steel and Lead could share a metal trait configuration and each attach or tune other traits independently. Registered trait handlers provide the behavior. Material IDs identify catalogue entries and recipe ingredients.
 
+The definition type, its identity and artwork capabilities, and the default of one image on all six faces are specified in [the Explorer architecture](alchemy-explorer.md#material-definitions-and-artwork) (#1520).
+
 Each recipe has a stable ID, exactly two unordered ingredient material IDs, and one output material ID. Both ingredient slots may use the same material. A successful recipe applies its single output material to both matched cards in place. Each card retains its own rank and suit. For example, if Earth plus Fire produces Lava, an Earth seven of hearts and a Fire seven of clubs become a Lava seven of hearts and a Lava seven of clubs.
 
 ## Shop, money and Presents
