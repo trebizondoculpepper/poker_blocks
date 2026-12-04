@@ -94,6 +94,25 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
   const body = part("inspector-body");
   let model: InspectorModel | undefined;
   let selected: Element | undefined;
+  let panel: [number, number] = [0, 0];
+  const placePanel = (offset: [number, number]) => {
+    panel = offset;
+    inspector.style.transform = `translate(${offset[0]}px, ${offset[1]}px)`;
+  };
+  /**
+   * Moves the panel to `offset`, clamped to the free space around its resting place (bottom
+   * left) inside the Explorer. Measured each time, since the panel's height changes with what it
+   * shows and its resting place is anchored at the bottom.
+   */
+  const keepPanel = (offset: [number, number]) =>
+    placePanel(
+      clampOffset(offset, {
+        left: inspector.offsetLeft,
+        right: root.clientWidth - inspector.offsetLeft - inspector.offsetWidth,
+        up: inspector.offsetTop,
+        down: root.clientHeight - inspector.offsetTop - inspector.offsetHeight,
+      }),
+    );
   const clearSelection = () => {
     selected?.classList.remove("selected");
     selected = undefined;
@@ -119,26 +138,16 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
         Object.assign(document.createElement("dd"), { textContent: value }),
       );
     body.replaceChildren(title, list);
+    // New contents change the panel's height: keep it inside the Explorer (Codex, #1537).
+    keepPanel(panel);
     playSfx("ui.click");
     return true;
-  };
-  let panel: [number, number] = [0, 0];
-  const placePanel = (offset: [number, number]) => {
-    panel = offset;
-    inspector.style.transform = `translate(${offset[0]}px, ${offset[1]}px)`;
   };
   const panelGesture = new Gesture(
     part("inspector-header"),
     {
       onDrag({ offset }: { offset: [number, number] }) {
-        // The free space around the panel's resting place (bottom left) inside the Explorer.
-        const free = {
-          left: inspector.offsetLeft,
-          right: root.clientWidth - inspector.offsetLeft - inspector.offsetWidth,
-          up: inspector.offsetTop,
-          down: root.clientHeight - inspector.offsetTop - inspector.offsetHeight,
-        };
-        placePanel(clampOffset(offset, free));
+        keepPanel(offset);
       },
     },
     { drag: { from: () => panel, pointer: { capture: true } } },
