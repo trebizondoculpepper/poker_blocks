@@ -15,7 +15,7 @@ import type {
 /** Shape sizes in layout units. */
 export const shapes = { elementWidth: 132, elementHeight: 30, diamond: 9 };
 
-const escape = (text: string) =>
+export const escape = (text: string) =>
   text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 const fixed = (value: number) => Number(value.toFixed(1));
 
