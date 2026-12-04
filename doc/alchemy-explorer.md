@@ -2,15 +2,16 @@
 
 The first Alchemy milestone is a developer tool, not gameplay: an HTML dev mode that draws the element-and-recipe catalogue as a directed graph. This page is the architecture that the implementation tickets cite. It covers the catalogue boundary, the element and recipe records, the pure graph projection, generation depth and its cutoff, layout and rendering, and the lifecycle-owned scene trait that mounts the panel. Every part follows "No special cases" in [AGENTS.md](../AGENTS.md) and the scene/trait model in [game-architecture.md](game-architecture.md#modes-scenes-and-traits).
 
-| Ticket | Delivers                                                       | Section                                                                                                     |
-| ------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| #1497  | Raw catalogue acquisition (Git-ignored, provenance recorded)   | [Catalogue boundary](#catalogue-boundary)                                                                   |
-| #1498  | Validation, normalization and the shipping decision            | [Catalogue boundary](#catalogue-boundary), [Records](#element-and-recipe-records)                           |
-| #1500  | Records and the pure graph projection, verified on the fixture | [Records](#element-and-recipe-records), [Graph projection](#graph-projection), [Fixture](#the-fixture)      |
-| #1501  | Generation depth and the configurable cutoff                   | [Generation depth and cutoff](#generation-depth-and-cutoff)                                                 |
-| #1502  | The Explorer dev mode: layout, renderer, panel, pan and zoom   | [Layout and rendering](#layout-and-rendering), [Scene trait and lifecycle](#scene-trait-lifecycle-and-mode) |
+| Ticket | Delivers                                                       | Section                                                                                                          |
+| ------ | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| #1497  | Raw catalogue acquisition (Git-ignored, provenance recorded)   | [Catalogue boundary](#catalogue-boundary)                                                                        |
+| #1498  | Validation, normalization and the shipping decision            | [Catalogue boundary](#catalogue-boundary), [Records](#element-and-recipe-records)                                |
+| #1500  | Records and the pure graph projection, verified on the fixture | [Records](#element-and-recipe-records), [Graph projection](#graph-projection), [Fixture](#the-fixture)           |
+| #1501  | Generation depth and the configurable cutoff                   | [Generation depth and cutoff](#generation-depth-and-cutoff)                                                      |
+| #1502  | The Explorer dev mode: layout, renderer, panel, pan and zoom   | [Layout and rendering](#layout-and-rendering), [Scene trait and lifecycle](#scene-trait-lifecycle-and-mode)      |
+| #1518  | Derived base score, primary recipe and the node inspector      | [Material metadata](#derived-material-metadata-base-score-and-primary-recipe), [Node inspector](#node-inspector) |
 
-**Out of scope for this milestone:** gameplay, base-score calculation and display, element sprites (#1499) and any production build. These need their own design and documentation before implementation.
+**Out of scope for this milestone:** gameplay, element sprites (#1499) and any production build. Base score and the node inspector were added by #1518; base score's effect on game scoring is still outside this page. These need their own design and documentation before implementation.
 
 ## Evidence
 
@@ -58,7 +59,7 @@ type Catalogue = {
 - **Repeated ingredients are kept.** `air + air` is `inputs: ["air", "air"]`. The second slot is never dropped.
 - **Separate recipes for one output stay separate.** Two records with the same `output` are two recipes, two routes. They are never merged.
 - **Starters are catalogue data**, a list on the catalogue. An element has no "is a starter" flag.
-- Base score, sprites and any gameplay value are **not** fields here. They belong to later designs and must not be added to these records in this milestone.
+- Base score, sprites and any gameplay value are **not** fields here. Base score is derived from the records (see [Material metadata](#derived-material-metadata-base-score-and-primary-recipe)), never stored on them.
 
 ## Graph projection
 
@@ -83,7 +84,50 @@ It is computed as a least fixed point: start from the starters and lower generat
 
 The **cutoff** is configuration (initially 6), not a constant in code. `withinCutoff(graph, depths, cutoff)` keeps every element and recipe whose generation is at most the cutoff. A recipe within the cutoff therefore always produces an output within it. Unreachable elements are outside every cutoff. The query also returns the observed counts that #1501 must report: elements per generation, recipes kept and dropped, and unreachable elements.
 
-Generation is not score. Score is a later design; per #1501 its eventual default is the sum of the ingredients' scores plus one. It is neither computed nor shown here.
+Generation is not score. Base score is a separate derived value, defined in the next section.
+
+## Derived material metadata: base score and primary recipe
+
+#1518 adds one more pure derived query. Materials and recipes stay source records. `materialMetadata(graph, starters, depths)` returns a single lookup keyed by element (material) ID:
+
+```ts
+type MaterialMetadata =
+  | {
+      readonly reachable: true;
+      readonly generation: number;
+      readonly baseScore: number;
+      readonly primaryRecipe: RecipeId | undefined; // undefined for a starter
+    }
+  | { readonly reachable: false };
+```
+
+It reuses `generationDepths` for the generation rather than recomputing it, and it lives beside it in `src/alchemy/` with no DOM.
+
+**The agreed rule (owner, on #1518).**
+
+- Each starter (the catalogue's `starters`; Earth, Air, Fire and Water in the real catalogue) has **base score 1** and no primary recipe, even if some recipe also produces it, as with generation.
+- For every other reachable material, the **candidate recipes** are those that produce it _and_ attain its minimum generation. A recipe's score is **the sum of its two ingredients' base scores plus one**, counting a repeated ingredient twice (`air + air` scores `1 + 1 + 1 = 3`).
+- The **primary recipe** is the candidate with the lowest score. If several candidates tie on score, the one with the lowest recipe ID in ascending code-unit order (`<` on strings) wins. The material's base score is its primary recipe's score.
+- **Unreachable** materials have no generation, base score or primary recipe. They are reported as `{ reachable: false }`, never as zero, infinity or a missing key.
+
+**Why this needs no recursion through cycles.** A candidate recipe attains its output's minimum generation _g_, and a recipe's generation is the larger of its inputs' plus one, so both of its ingredients have generation below _g_. Every primary-recipe dependency therefore points strictly down a generation. Evaluating materials in ascending generation order (the order `generationDepths` already discovers them in) means every ingredient's base score is final before any recipe that uses it is scored. A cycle can only add recipes of higher generation, which are never candidates, so cycles need no special case and nothing recurses. On the fixture, `stone + steam → spring, spring + water → stone` does not change stone: its candidate is `pressure + earth` (generation 2), and `spring + water` has generation 4.
+
+**Independent values.** Generation and base score are separate. Neither is derived from the other, and a material with a higher generation can have a lower base score than another. The lookup is computed over the whole graph, not the cutoff subset, so a material's values do not change with the cutoff. Because a primary recipe always attains its output's generation, a material within the cutoff always has its primary recipe within the cutoff too.
+
+**Scope.** This defines the value and how the Explorer shows it. How base score affects game scoring, and which recipe wins when several match on the board (see [Alchemy Poker](alchemy-poker.md)), are outside this change.
+
+**Fixture values.** water, fire, earth and air 1; steam 3 (water + fire; lava + water would score 5 and has generation 2, so it is not a candidate); lava 3; pressure 3 (air + air); stone 5 (pressure + earth); spring 9 (stone + steam); ghost unreachable.
+
+## Node inspector
+
+The Explorer shows a selected node's details in one **inspector** panel.
+
+- **Selection.** Clicking a material square or a recipe diamond selects it. Each node is focusable (`tabindex="0"`, with an accessible label naming the material, or the recipe's ingredients and output), and Enter or Space on a focused node selects it. Selection plays `ui.click`. A drag that pans the graph never selects: a press is a selection only when use-gesture reports it as a tap (`filterTaps`), so a pan that starts on a node only pans. The selected node is highlighted; selecting another node moves the highlight.
+- **Material details.** Display name, ID, generation, base score and the primary recipe (its two ingredients, with `×2` for a repeated one). A starter shows "starter" in place of a primary recipe. An unreachable material shows "unreachable" explicitly for generation and base score. Nothing is left blank.
+- **Recipe details.** The recipe ID, both ingredients (a repeated ingredient shown as `×2`, never dropped), its output and its generation.
+- **Position and dragging.** The inspector starts at the bottom-left corner of the Explorer. Dragging its header moves it, clamped inside the Explorer. It is a sibling of the graph viewport, not inside it, with its own use-gesture binding on the header, so dragging it does not pan the graph and panning or zooming the graph does not move it.
+- **Ownership and lifecycle.** The inspector is part of the panel in `src/tools/alchemy-explorer/`. The panel creates it, holds the selection, and builds its own gesture binding and listeners. They are destroyed with the panel, so after `exit` (`hide` disposes the `lazyRoom` instance) nothing remains, and the next `show` starts with nothing selected and the inspector back at bottom left. The inspector reads only the derived metadata lookup and the graph. It computes nothing itself, and the renderer stays free of scoring. The trait's configuration is unchanged.
+- **Verification.** Select a starter, a material with several recipes, a repeated-ingredient product, a material on a cycle and a recipe, through the normal dev-room entry point; check the inspector drags without panning, a pan on a node does not select it, and the values match the fixture values above.
 
 ## Layout and rendering
 
