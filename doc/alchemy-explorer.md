@@ -12,6 +12,7 @@ The first Alchemy milestone is a developer tool, not gameplay: an HTML dev mode 
 | #1518  | Derived base score, primary recipe and the node inspector          | [Material metadata](#derived-material-metadata-base-score-and-primary-recipe), [Node inspector](#node-inspector) |
 | #1520  | Material definitions: identity and default block artwork           | [Material definitions and artwork](#material-definitions-and-artwork)                                            |
 | #1527  | The shared Explorable capability, traversal and detail-page routes | [Explorable objects and detail pages](#explorable-objects-and-detail-pages)                                      |
+| #1540  | Shared icon resolution and catalogue-scoped artwork configuration  | [Shared icon resolution](#shared-icon-resolution-and-catalogue-scoped-artwork)                                   |
 
 **Out of scope for this milestone:** gameplay, element sprites (#1499) and any production build. Base score and the node inspector were added by #1518; base score's effect on game scoring is still outside this page. These need their own design and documentation before implementation.
 
@@ -175,7 +176,86 @@ type AlchemyMaterialDefinition = {
 
 Decoded images are shared, immutable inputs. Each block still builds its own face textures from its art, as the block-faces section requires, so nothing is cached by material.
 
+**Extended by #1540.** The provider interface, the shared asset lookup, icons and per-catalogue configuration are in [Shared icon resolution and catalogue-scoped artwork](#shared-icon-resolution-and-catalogue-scoped-artwork).
+
 **Out of scope.** Per-face images, animated artwork, how a card's rank and suit are printed alongside the material image in the playable mode (#1506), and any change to the existing Poker Blocks `MaterialDefinition`. Earth and Mud refinements stay with #1499.
+
+## Shared icon resolution and catalogue-scoped artwork
+
+#1540 extends [Material definitions and artwork](#material-definitions-and-artwork) (#1520) and [Explorable objects and detail pages](#explorable-objects-and-detail-pages) (#1527). It answers the design-review questions on #1524 and #1536. #1541 implements it. The graph squares (#1524), the inspector (#1521) and the detail pages (#1536) each render through it in their own tickets.
+
+**Evidence (source audit of `main` at d09e779).**
+
+- Bundled files are resolved to browser URLs with one eager `import.meta.glob(..., { query: "?url", import: "default" })` keyed by file name: sound samples (`urlByFile`, `src/audio/sfx-providers.ts`) and music loops (`src/audio/music-catalog.ts`). Vite fingerprints and serves those URLs in development and in the build. An HTML `<img src>` and an SVG `<image href>` both accept such a URL.
+- `FaceArt.paint` is synchronous (`src/visual/face-art.ts`). Anything it draws must already be decoded, which is why #1520 decodes a definition set's images at load.
+- Catalogues are only reached through `catalogueSources`, by source name, and validated whole (`loadCatalogue`, `src/alchemy/catalogue-sources.ts`). The `fixture` source is what tests and CI load. The `normalized` source is a Git-ignored local file (#1498). Both are registered in the same file, and nothing checks which source is loaded.
+- The Explorer's SVG renderer (`src/tools/alchemy-explorer/render.ts`) and the detail page renderer (`renderExplored`, `src/tools/alchemy-explorer/explorable.ts`, #1528) produce escaped markup from data they are given. Neither knows the catalogue or the materials.
+- No code yet implements `AlchemyMaterialDefinition`, material configuration, `materialArtworkProviders` or `src/assets/alchemy/` (#1541 does).
+
+**Icon is the artwork capability.** For now a material's icon is its #1520 `artwork`, and no separate Icon trait exists. A consumer that shows a small picture of a material asks the material's artwork for its icon. If recipes or other records later need icons of their own, that is a new capability with its own design.
+
+**One asset lookup.** `src/alchemy/assets.ts` owns the only glob of `src/assets/alchemy/`, eager and with `?url`, keyed by asset key (the file name without extension). It offers:
+
+```ts
+type AlchemyAsset = { readonly key: string; readonly url: string }; // url: browser-consumable
+function alchemyAsset(key: string): AlchemyAsset | undefined; // undefined: no such file
+function decodeAlchemyAssets(
+  keys: readonly string[],
+): Promise<ReadonlyMap<string, CanvasImageSource>>;
+```
+
+- **SVG and HTML** consumers use `url` directly. The graph uses `<image href>`, and the inspector and detail pages use `<img src>`.
+- **Cube faces** use the `FaceArt` that the `image` provider builds from the decoded image. `decodeAlchemyAssets` decodes each key once per load, from the same URL, and the decoded images are shared read-only as #1520 requires. No consumer resolves an asset key any other way.
+
+**What a provider exposes.** A registered artwork provider in `materialArtworkProviders` offers two things, both read from its own configuration and never from a material's id:
+
+```ts
+type MaterialArtworkProvider = {
+  assets(config: unknown): readonly string[]; // the asset keys it uses: validated and decoded at load
+  icon(config: unknown): string | undefined; // the asset key that stands for the material in 2D
+  faceArt(config: unknown, images: ReadonlyMap<string, CanvasImageSource>, seed: string): FaceArt;
+};
+```
+
+The `image` provider (`{ asset }`) returns `[asset]`, `asset` and its one-image `FaceArt`. A shared query, `materialIcon(definition)`, gives a definition's icon as an `AlchemyAsset`, or `undefined` when the material has no artwork or its provider offers no icon. Every 2D consumer reads that query, so none of them knows which provider drew the art.
+
+**Explorable icons.** `ExplorableEntry` gains one optional field:
+
+```ts
+type ExplorableEntry = {
+  // title, fields, links as before
+  readonly icon?: { readonly url: string; readonly alt: string };
+};
+```
+
+The provider that describes the object sets it. The material provider (#1525, with icons from #1536) sets it from `materialIcon`. The recipe provider sets none. The generic renderer draws an icon, with its `alt`, next to the title when one is present. It never asks what kind of object the entry is.
+
+**Absent, failed and invalid artwork are different cases.**
+
+- **No artwork, or no icon:** a valid definition. Every consumer keeps its text label (the labelled graph square, the inspector's "no artwork" line, the detail page title).
+- **A browser load failure** (a network error or a corrupt file at a valid key): the consumer removes the broken image when it fails to load and keeps the text label. This happens at render time, in each consumer's own markup, and is never an error.
+- **An invalid configured asset key** (no file with that key): a load error, as #1520 requires. Loading checks every key a provider's `assets` returns against `alchemyAsset`. A definition set with an unknown key is refused as a whole, listing each problem with the rest of the validation. An invalid key never reaches a page. A test for it belongs to load validation, not to a renderer.
+
+**Configuration is scoped to the loaded catalogue.** Material configuration (#1520's `{ id, artwork }` entries) is registered per catalogue source:
+
+- A source's registration may name its material configuration: `catalogueSources.register(name, { load, materials })`. A source without one has identity-only definitions.
+- Loading a source composes its own records with its own configuration, and #1520's strict validation runs on that pair alone. An entry for an id that catalogue lacks, two entries for one id, or an unknown asset key is still a load error.
+- So the committed `fixture` source carries a small configuration of its own (test assets mapped to fixture ids, or none) and stays valid without the real catalogue. The `normalized` source carries the configuration for real-catalogue ids, which is committed even though the catalogue itself is Git-ignored. That configuration is checked only when that catalogue is loaded.
+- Configuration is data on the source's registration, keyed by material id inside it. Nothing looks it up by source name to choose behaviour.
+
+**Assets from the audition.** The generation-three audition (#1523) produces samples for review, not game assets. Approved files are committed under `src/assets/alchemy/` and mapped in the `normalized` configuration by a later ticket, separately from the audition. Until then, consumers are verified with fixture or test assets.
+
+**Ownership.**
+
+| Piece                                                            | Where                                            | Owns                                                 |
+| ---------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------- |
+| `alchemyAsset`, `decodeAlchemyAssets` and the asset glob         | `src/alchemy/assets.ts`                          | key to URL, and decoding once per load               |
+| `materialArtworkProviders`, the `image` provider, `materialIcon` | `src/visual/` (provider), `src/alchemy/` (query) | turning configuration into asset keys and `FaceArt`  |
+| Per-source material configuration and its validation             | each source's registration, `src/alchemy/`       | composing and validating one catalogue's definitions |
+| `ExplorableEntry.icon`                                           | the providers that describe objects              | whether an object shows an icon                      |
+| Showing an icon and handling a load failure                      | each consumer's renderer                         | its own markup and text fallback                     |
+
+**Out of scope.** Rendering in the graph, inspector or detail page (#1524, #1521, #1536), committing approved audition assets, per-face or animated artwork, and icons for recipes.
 
 ## Explorable objects and detail pages
 
@@ -225,6 +305,8 @@ The traversal reads providers only, so it is tested with fixture providers and n
 - **Return to the graph** pushes the URL without the Explorer's parameters. The detail page is an overlay on the panel: the graph's SVG and its pan and zoom state are kept while a page is open, so the viewport is unchanged on return.
 - **Selection.** The inspector (#1519) gains an "Open details" link for the selected node, which opens its page. Double-clicking a node is an optional shortcut that #1525 and #1526 may add. Opening a page plays `ui.click`, and returning plays `ui.back`, reusing existing sounds.
 - **Cleanup.** The page's DOM and its `popstate` listener belong to the panel and are removed with it (`hide` disposes the `lazyRoom` instance). Leaving the Explorer through its back link leaves through `modeLink`, which rewrites only `mode`, `room` and the restart parameter. The Explorer's own parameters may stay in the URL, and they are ignored by other modes. No new scene, navigation action or service is added.
+
+**Icons.** `ExplorableEntry` gains an optional `icon`, set by a provider: see [Shared icon resolution](#shared-icon-resolution-and-catalogue-scoped-artwork) (#1540).
 
 **Out of scope.** Icons and artwork on detail pages (#1536), editing, search, and any production use. The renderer (#1528) is generic: it draws an `explore` result and knows no provider.
 
