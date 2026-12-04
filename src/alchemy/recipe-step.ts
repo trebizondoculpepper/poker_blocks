@@ -10,6 +10,7 @@
  */
 import { changeMaterialCommitted } from "../card-material";
 import { Registry } from "../core/registry";
+import { captured } from "../lifecycle/action";
 import { playfieldControllers, playSteps } from "../lifecycle/play-phases";
 import type { GameEvent } from "../passives";
 import { chooseRecipes, type MaterialRecipe } from "./recipe-matching";
@@ -36,12 +37,14 @@ playSteps.register(recipeStep, (context, config) => {
   const events: GameEvent[] = [];
   for (const choice of chooseRecipes(rows, recipes, context.random)) {
     const { blockIds, hand, points } = rows[choice.row];
+    // Captured and deeply frozen before delivery, so no subscriber can change the recorded
+    // recipe context (an immutable lifecycle fact, doc/alchemy-poker.md; Codex, #1544).
     events.push({
       type: "alchemy.recipeApplied",
       recipe: choice.recipe,
-      row: { blockIds, hand, points },
-      blockIds: choice.blockIds,
-      ingredients: choice.ingredients,
+      row: captured({ blockIds: [...blockIds], hand, points }),
+      blockIds: captured([...choice.blockIds]),
+      ingredients: captured(choice.ingredients),
       product: choice.product,
     });
     for (const id of choice.blockIds) {

@@ -137,6 +137,53 @@ describe("the post-scoring recipe step (#1533)", () => {
     ]);
   });
 
+  it("delivers the recipe payload frozen, so a subscriber can't change it", async () => {
+    const { passiveTraits, createPassiveBlock } = await import("../passives");
+    const refused: string[] = [];
+    if (!passiveTraits.has("test.recipe-meddler"))
+      passiveTraits.register("test.recipe-meddler", {
+        id: "test.recipe-meddler",
+        listensTo: ["alchemy.recipeApplied"],
+        respond: (_block, event) => {
+          const attempts = {
+            row: () => (event.row!.blockIds as string[]).push("intruder"),
+            blockIds: () => (event.blockIds as string[]).push("intruder"),
+            ingredients: () => ((event.ingredients as unknown as string[])[0] = "gold"),
+          };
+          for (const [name, attempt] of Object.entries(attempts))
+            try {
+              attempt();
+            } catch {
+              refused.push(name);
+            }
+          return [];
+        },
+      });
+    const hand = sevens("wood", 2);
+    const rules = withAlchemy();
+    const opening = new GameRun(dealerRegistry, rules, standardDeck, () => 0);
+    const listener = createPassiveBlock("scrapper", "meddler.1");
+    opening.installPassive({
+      ...listener,
+      traits: { ...listener.traits, passive: { traitId: "test.recipe-meddler" } },
+    } as unknown as typeof listener);
+    const game = GameRun.fromSnapshot(
+      dealerRegistry,
+      rules,
+      standardDeck,
+      { ...opening.snapshot(), state: { ...opening.snapshot().state, hand } },
+      () => 0,
+    );
+    expect(playLine(game, hand)).not.toBeNull();
+    expect(refused).toEqual(["row", "blockIds", "ingredients"]);
+    const fact = game.actionFacts.find(({ type }) => type === "alchemy.recipeApplied")!;
+    expect(fact.payload).toMatchObject({
+      row: { blockIds: hand.map(({ id }) => id) },
+      blockIds: hand.map(({ id }) => id),
+      ingredients: ["wood", "wood"],
+    });
+  });
+
   it("gives a kicker no block-scored fact", () => {
     // A pair of sevens with a nine kicker: only the sevens contribute.
     const hand = [...sevens("wood", 2), card("9", "spades", "wood")];
