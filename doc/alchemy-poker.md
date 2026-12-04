@@ -65,4 +65,4 @@ Use fixed rows for high card, a qualifying pair, three of a kind with competing 
 
 ## Open decisions
 
-Same-action recipe cascades remain open. The first fixtures cover single-row selection and one cross-row conflict with different finalized scores. The provisional base-score formula for a recipe is the sum of its ingredient base scores plus one. Starter values and selecting a base score when an element has multiple recipes are still open.
+Same-action recipe cascades remain open. The first fixtures cover single-row selection and one cross-row conflict with different finalized scores. Each material has a derived base score (#1518): starters score 1, and any other reachable material scores the sum of its primary recipe's two ingredient base scores plus one, where the primary recipe is the lowest-scoring recipe among those that reach its minimum generation (ties broken by recipe ID). The full rule is in [the Explorer architecture](alchemy-explorer.md#derived-material-metadata-base-score-and-primary-recipe). How base score enters game scoring is still open.
