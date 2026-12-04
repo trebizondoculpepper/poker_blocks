@@ -10,6 +10,7 @@ The first Alchemy milestone is a developer tool, not gameplay: an HTML dev mode 
 | #1501  | Generation depth and the configurable cutoff                   | [Generation depth and cutoff](#generation-depth-and-cutoff)                                                      |
 | #1502  | The Explorer dev mode: layout, renderer, panel, pan and zoom   | [Layout and rendering](#layout-and-rendering), [Scene trait and lifecycle](#scene-trait-lifecycle-and-mode)      |
 | #1518  | Derived base score, primary recipe and the node inspector      | [Material metadata](#derived-material-metadata-base-score-and-primary-recipe), [Node inspector](#node-inspector) |
+| #1520  | Material definitions: identity and default block artwork       | [Material definitions and artwork](#material-definitions-and-artwork)                                            |
 
 **Out of scope for this milestone:** gameplay, element sprites (#1499) and any production build. Base score and the node inspector were added by #1518; base score's effect on game scoring is still outside this page. These need their own design and documentation before implementation.
 
@@ -128,6 +129,52 @@ The Explorer shows a selected node's details in one **inspector** panel.
 - **Position and dragging.** The inspector starts at the bottom-left corner of the Explorer. Dragging its header moves it, clamped inside the Explorer. It is a sibling of the graph viewport, not inside it, with its own use-gesture binding on the header, so dragging it does not pan the graph and panning or zooming the graph does not move it.
 - **Ownership and lifecycle.** The inspector is part of the panel in `src/tools/alchemy-explorer/`. The panel creates it, holds the selection, and builds its own gesture binding and listeners. They are destroyed with the panel, so after `exit` (`hide` disposes the `lazyRoom` instance) nothing remains, and the next `show` starts with nothing selected and the inspector back at bottom left. The inspector reads only the derived metadata lookup and the graph. It computes nothing itself, and the renderer stays free of scoring. The trait's configuration is unchanged.
 - **Verification.** Select a starter, a material with several recipes, a repeated-ingredient product, a material on a cycle and a recipe, through the normal dev-room entry point; check the inspector drags without panning, a pan on a node does not select it, and the values match the fixture values above.
+
+## Material definitions and artwork
+
+#1520 defines the prototype's material definition and how its block artwork is configured, before either is implemented. The Explorer and the playable mode ([Alchemy Poker](alchemy-poker.md#material-catalogue-and-recipe-records)) read the same definitions.
+
+**Evidence (source audit of `main` at ba3bc73).**
+
+- The catalogue's element records are `{ id, name }` only (`ElementRecord`, `src/alchemy/records.ts`), loaded through `catalogueSources` (`src/alchemy/catalogue-sources.ts`). The real catalogue is Git-ignored (#1498), so committed data such as artwork cannot be stored in it.
+- Block faces are painted by a `FaceArt` provider, `{ seed, paint(g, pen) }`, passed to `createBlockAppearance` (`src/visual/face-art.ts`; [game-architecture.md, "Block faces"](game-architecture.md#block-faces-292-epic-291)). The renderer never knows what the art is, and the same art is painted on every face the block's material paints. `textFaceArt` and `cardFaceArt` already work this way.
+- Registered handlers chosen by a configured name are the pattern for varied artwork: `cardFaces` (`src/visual/face-art.ts`) and `faceMotifs` (`src/visual/motif-face-art.ts`, `{ handler, config }`).
+- Assets that must load before canvas painting already exist: material `lettering` fonts are loaded before any face is painted ("Block writing (#293)" in game-architecture.md). Bundled files are found with `import.meta.glob`, as `catalogueSources` does.
+
+**The definition.** One TypeScript type for every material, composed of capabilities:
+
+```ts
+type MaterialIdentity = { readonly id: ElementId; readonly name: string }; // stable lowercase id
+type MaterialArtwork = { readonly provider: string; readonly config: unknown }; // a registered artwork provider
+type AlchemyMaterialDefinition = {
+  readonly identity: MaterialIdentity;
+  readonly artwork?: MaterialArtwork; // omitted: no artwork (see below)
+};
+```
+
+- **Identity** is the catalogue's element record. Its `id` is the stable, lowercase, opaque handle the recipes, the card's current material and every other consumer use. Its `name` is the display name.
+- **Artwork** names a provider in a registry, `materialArtworkProviders` (keyed by provider name, never by material), and gives it configuration. A provider turns its configuration into a `FaceArt`. Nothing checks a material's id to decide how it looks.
+- **Further capabilities** (the scoring, utility and economic traits Alchemy Poker plans) are added to the same type later, each with its own design. They are not part of the prototype.
+
+**Default artwork: one image on all six faces.** The first provider, `image`, takes `{ asset: <asset key> }`. Its `FaceArt` paints that one image centred on the face, fitted to the face with its aspect ratio kept and its transparency preserved, and the block appearance paints it on all six faces, as it does for any face art. Its `seed` is the material id, so the base appearance's noise is stable. A later provider can take a different asset per face. That is a new registered provider with its own configuration, and it is outside the prototype.
+
+**Assets.** Artwork files are committed under `src/assets/alchemy/` and found by one `import.meta.glob` of that folder. An **asset key** is the file's name without extension. A definition names its asset by key, so the mapping from material to image lives on the material's own definition. Because `paint` is synchronous, the images a loaded set of definitions references are decoded when the definitions are loaded, before anything is painted, as fonts are. A missing asset key refuses the definitions at load, with the other validation problems, rather than painting nothing silently. Provenance for generated assets is recorded beside them by the ticket that adds them (#1522).
+
+**Where definitions come from.** The catalogue keeps supplying identity, so its licensing boundary (#1498) is unchanged. Committed **material configuration** supplies every other capability: a list of entries, each naming the material id it configures and the capabilities it adds (`{ id, artwork }`). Loading composes each element record with its configuration entry into one `AlchemyMaterialDefinition`, and consumers read only the composed definitions. The configuration is the material's definition data split from its licensed identity, not a table that code consults by kind: no code looks a material up in it to choose behaviour. An entry for an id the catalogue lacks, or two entries for one id, is a load error. A material with no entry has identity only.
+
+**Materials without artwork.** A definition without `artwork` is valid. Each consumer shows an explicit empty state: the Explorer inspector says the material has no artwork (#1521), and the graph keeps a labelled square (#1524). How the playable mode draws a block whose material has no artwork is part of its own design (#1506).
+
+**Ownership and lifecycle.**
+
+| Piece                                                                    | Where                         | Owns                                               |
+| ------------------------------------------------------------------------ | ----------------------------- | -------------------------------------------------- |
+| `AlchemyMaterialDefinition`, material configuration, composition at load | `src/alchemy/` (pure, no DOM) | the definitions and their validation               |
+| `materialArtworkProviders` and the `image` provider                      | `src/visual/`                 | turning artwork configuration into `FaceArt`       |
+| Image assets and the asset glob                                          | `src/assets/alchemy/`         | the files; decoded once per load, shared read-only |
+
+Decoded images are shared, immutable inputs. Each block still builds its own face textures from its art, as the block-faces section requires, so nothing is cached by material.
+
+**Out of scope.** Per-face images, animated artwork, how a card's rank and suit are printed alongside the material image in the playable mode (#1506), and any change to the existing Poker Blocks `MaterialDefinition`. Earth and Mud refinements stay with #1499.
 
 ## Layout and rendering
 
