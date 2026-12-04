@@ -250,7 +250,7 @@
     }
   },
   "ui.click": {
-    "uses": 50,
+    "uses": 51,
     "files": {
       "attract-tuning-panel.ts": 1,
       "audio/sfx-registry.ts (placeholder)": 3,
@@ -259,6 +259,7 @@
       "menus.ts": 3,
       "scene-traits/dev-bench-panel.ts": 2,
       "settings-panel.ts": 7,
+      "tools/alchemy-explorer/room.ts": 1,
       "tools/block-designer.ts": 3,
       "tools/contained-proof/room.ts": 4,
       "tools/crystal-comparison/room.ts": 4,

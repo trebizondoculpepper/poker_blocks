@@ -52,12 +52,13 @@ function trimmed({ from, to }: Arrow, start: Gap, end: Gap) {
 const line = ({ x1, y1, x2, y2 }: ReturnType<typeof trimmed>, className: string) =>
   `<line class="${className}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#alchemy-arrow)"/>`;
 
+// Every node is focusable and named, so the inspector can select it from the keyboard (#1519).
 const elementShape = ({ id, name, x, y }: PlacedElement) =>
-  `<g class="alchemy-element" data-element="${escape(id)}"><rect x="${fixed(x - shapes.elementWidth / 2)}" y="${fixed(y - shapes.elementHeight / 2)}" width="${shapes.elementWidth}" height="${shapes.elementHeight}"/><text x="${fixed(x)}" y="${fixed(y)}">${escape(name)}</text></g>`;
+  `<g class="alchemy-element" data-element="${escape(id)}" tabindex="0" role="button" aria-label="Material ${escape(name)}"><rect x="${fixed(x - shapes.elementWidth / 2)}" y="${fixed(y - shapes.elementHeight / 2)}" width="${shapes.elementWidth}" height="${shapes.elementHeight}"/><text x="${fixed(x)}" y="${fixed(y)}">${escape(name)}</text></g>`;
 
 const recipeShape = ({ id, x, y }: PlacedRecipe) => {
   const r = shapes.diamond;
-  return `<polygon class="alchemy-recipe" data-recipe="${escape(id)}" points="${fixed(x)},${fixed(y - r)} ${fixed(x + r)},${fixed(y)} ${fixed(x)},${fixed(y + r)} ${fixed(x - r)},${fixed(y)}"><title>${escape(id)}</title></polygon>`;
+  return `<polygon class="alchemy-recipe" data-recipe="${escape(id)}" tabindex="0" role="button" aria-label="Recipe ${escape(id)}" points="${fixed(x)},${fixed(y - r)} ${fixed(x + r)},${fixed(y)} ${fixed(x)},${fixed(y + r)} ${fixed(x - r)},${fixed(y)}"><title>${escape(id)}</title></polygon>`;
 };
 
 const inputArrow = (arrow: InputArrow) =>
