@@ -10,9 +10,11 @@ import { loadCatalogue } from "../../alchemy/catalogue-sources";
 import { generationDepths, withinCutoff } from "../../alchemy/generation";
 import { buildRecipeGraph, subgraph, type RecipeGraph } from "../../alchemy/graph";
 import { layoutRecipeGraph } from "../../alchemy/layout";
+import { materialMetadata, recipeParts } from "../../alchemy/metadata";
 import type { Catalogue } from "../../alchemy/records";
 import { playSfx } from "../../audio/sfx";
 import { gameModeFor, modeLink, type SceneTraits } from "../../game-modes";
+import { clampOffset, inspectNode, inspectorModel, type InspectorModel } from "./inspector";
 import { renderRecipeGraph } from "./render";
 import { fitView, graphViewControls, viewportOf, type GraphView } from "./view";
 import "./alchemy-explorer.css";
@@ -24,19 +26,35 @@ export type AlchemyExplorer = {
   dispose(): void;
 };
 
-/** What the panel shows for a catalogue: the graph to draw and the summary line above it. */
+/**
+ * What the panel shows for a catalogue: the graph to draw, the summary line above it and the
+ * inspector's model. Derived values come from the whole graph, so the cutoff never changes them.
+ */
 export function explorerView(
   catalogue: Catalogue,
   cutoff: number | undefined,
-): { graph: RecipeGraph; depths: ReturnType<typeof generationDepths>; summary: string } {
+): {
+  graph: RecipeGraph;
+  depths: ReturnType<typeof generationDepths>;
+  summary: string;
+  inspector: InspectorModel;
+} {
   const whole = buildRecipeGraph(catalogue);
   const depths = generationDepths(whole, catalogue.starters);
+  const inspector = inspectorModel(
+    whole,
+    depths,
+    materialMetadata(whole, catalogue.starters, depths),
+    recipeParts(whole),
+  );
   const total = `${whole.elements.length} elements, ${whole.recipes.length} recipes`;
-  if (cutoff === undefined) return { graph: whole, depths, summary: `Whole graph: ${total}` };
+  if (cutoff === undefined)
+    return { graph: whole, depths, summary: `Whole graph: ${total}`, inspector };
   const { elements, recipes, counts } = withinCutoff(whole, depths, cutoff);
   return {
     graph: subgraph(whole, elements, recipes),
     depths,
+    inspector,
     summary:
       `Cutoff ${cutoff}: ${counts.elementsKept} elements and ${counts.recipesKept} recipes of ${total}` +
       ` (by generation ${counts.elementsByGeneration.join(" / ")}; ${counts.elementsBeyondCutoff} beyond the cutoff, ` +
@@ -54,7 +72,11 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
       <h1>Alchemy Explorer</h1>
       <p class="alchemy-explorer-summary" data-explorer="summary" role="status"></p>
     </header>
-    <div class="alchemy-explorer-viewport" data-explorer="viewport"></div>`;
+    <div class="alchemy-explorer-viewport" data-explorer="viewport"></div>
+    <aside class="alchemy-inspector" data-explorer="inspector" aria-label="Inspector">
+      <header class="alchemy-inspector-header" data-explorer="inspector-header">Inspector</header>
+      <div class="alchemy-inspector-body" data-explorer="inspector-body" role="status"></div>
+    </aside>`;
   host.append(root);
   const part = <T extends Element = HTMLElement>(name: string) =>
     root.querySelector<T>(`[data-explorer="${name}"]`)!;
@@ -66,13 +88,98 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
     const svg = viewport.querySelector<SVGSVGElement>("svg");
     if (svg) svg.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
   };
+  // The node inspector (doc/alchemy-explorer.md, "Node inspector"): selection, details and a
+  // header drag of its own, outside the viewport, so it and the graph never move each other.
+  const inspector = part("inspector");
+  const body = part("inspector-body");
+  let model: InspectorModel | undefined;
+  let selected: Element | undefined;
+  let panel: [number, number] = [0, 0];
+  const placePanel = (offset: [number, number]) => {
+    panel = offset;
+    inspector.style.transform = `translate(${offset[0]}px, ${offset[1]}px)`;
+  };
+  /**
+   * Moves the panel to `offset`, clamped to the free space around its resting place (bottom
+   * left) inside the Explorer. Measured each time, since the panel's height changes with what it
+   * shows and its resting place is anchored at the bottom.
+   */
+  const keepPanel = (offset: [number, number]) =>
+    placePanel(
+      clampOffset(offset, {
+        left: inspector.offsetLeft,
+        right: root.clientWidth - inspector.offsetLeft - inspector.offsetWidth,
+        up: inspector.offsetTop,
+        down: root.clientHeight - inspector.offsetTop - inspector.offsetHeight,
+      }),
+    );
+  const clearSelection = () => {
+    selected?.classList.remove("selected");
+    selected = undefined;
+    body.replaceChildren(
+      Object.assign(document.createElement("p"), {
+        textContent: "Select a material or recipe.",
+      }),
+    );
+  };
+  const select = (target: EventTarget | null) => {
+    const found = model && inspectNode(model, target);
+    if (!found) return false;
+    selected?.classList.remove("selected");
+    selected = found.node;
+    selected.classList.add("selected");
+    const title = Object.assign(document.createElement("h2"), {
+      textContent: found.description.title,
+    });
+    const list = document.createElement("dl");
+    for (const [label, value] of found.description.rows)
+      list.append(
+        Object.assign(document.createElement("dt"), { textContent: label }),
+        Object.assign(document.createElement("dd"), { textContent: value }),
+      );
+    body.replaceChildren(title, list);
+    // New contents change the panel's height: keep it inside the Explorer (Codex, #1537).
+    keepPanel(panel);
+    playSfx("ui.click");
+    return true;
+  };
+  const panelGesture = new Gesture(
+    part("inspector-header"),
+    {
+      onDrag({ offset }: { offset: [number, number] }) {
+        keepPanel(offset);
+      },
+    },
+    { drag: { from: () => panel, pointer: { capture: true } } },
+  );
+
+  // A press on a node selects it only when use-gesture reports a tap, so a pan never selects.
+  // Pointer capture retargets later events to the viewport, so the pressed node is noted here.
+  let pressed: EventTarget | null = null;
+  const notePress = (event: PointerEvent) => (pressed = event.target);
+  viewport.addEventListener("pointerdown", notePress, true);
+  const controls = graphViewControls(view, apply, () => playSfx("view.zoom"), viewportOf(viewport));
   const gesture = new Gesture(
     viewport,
-    graphViewControls(view, apply, () => playSfx("view.zoom"), viewportOf(viewport)),
-    { drag: { pointer: { capture: true } }, wheel: { eventOptions: { passive: false } } },
+    {
+      ...controls,
+      onDrag(state: { delta: [number, number]; tap: boolean }) {
+        if (state.tap) select(pressed);
+        else controls.onDrag(state);
+      },
+    },
+    {
+      drag: { filterTaps: true, pointer: { capture: true } },
+      wheel: { eventOptions: { passive: false } },
+    },
   );
   const preventScroll = (event: WheelEvent) => event.preventDefault();
   viewport.addEventListener("wheel", preventScroll, { passive: false });
+  const activate = (event: KeyboardEvent) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (select(event.target)) event.preventDefault();
+  };
+  viewport.addEventListener("keydown", activate);
 
   // A load that finishes after the panel was hidden or shown again draws nothing.
   let showing = 0;
@@ -86,10 +193,19 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
       root.hidden = false;
       part("summary").textContent = `Loading the ${config.catalogue} catalogue…`;
       viewport.replaceChildren();
+      model = undefined;
+      clearSelection();
+      placePanel([0, 0]);
       loadCatalogue(config.catalogue).then(
         (catalogue) => {
           if (shown !== showing) return;
-          const { graph, depths, summary } = explorerView(catalogue, config.cutoff);
+          const {
+            graph,
+            depths,
+            summary,
+            inspector: loaded,
+          } = explorerView(catalogue, config.cutoff);
+          model = loaded;
           const layout = layoutRecipeGraph(graph, depths);
           part("summary").textContent = summary;
           viewport.innerHTML = renderRecipeGraph(layout);
@@ -109,7 +225,10 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
     dispose() {
       showing++;
       gesture.destroy();
+      panelGesture.destroy();
       viewport.removeEventListener("wheel", preventScroll);
+      viewport.removeEventListener("pointerdown", notePress, true);
+      viewport.removeEventListener("keydown", activate);
       root.remove();
     },
   };

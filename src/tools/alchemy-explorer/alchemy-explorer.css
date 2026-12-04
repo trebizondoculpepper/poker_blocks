@@ -78,3 +78,64 @@
   font-weight: 600;
   text-anchor: middle;
 }
+.alchemy-element,
+.alchemy-recipe {
+  cursor: pointer;
+}
+.alchemy-element:focus-visible,
+.alchemy-recipe:focus-visible {
+  outline: none;
+}
+.alchemy-element:focus-visible rect,
+.alchemy-element.selected rect {
+  stroke: #f2c46d;
+  stroke-width: 3;
+}
+.alchemy-recipe:focus-visible,
+.alchemy-recipe.selected {
+  stroke: #9fd3ff;
+  stroke-width: 3;
+}
+/* The node inspector (#1519): starts bottom left, moved by dragging its header. */
+.alchemy-inspector {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: min(320px, calc(100% - 32px));
+  border: 1px solid #ffffff33;
+  border-radius: 6px;
+  background: #0c141cf2;
+  box-shadow: 0 4px 16px #0008;
+}
+.alchemy-inspector-header {
+  padding: 6px 10px;
+  border-bottom: 1px solid #ffffff22;
+  font-weight: 600;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.alchemy-inspector-body {
+  padding: 8px 10px 10px;
+}
+.alchemy-inspector-body p {
+  margin: 0;
+  color: #c9c3b8;
+}
+.alchemy-inspector-body h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.alchemy-inspector-body dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 0;
+}
+.alchemy-inspector-body dt {
+  color: #c9c3b8;
+}
+.alchemy-inspector-body dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
