@@ -2,15 +2,16 @@
 
 The first Alchemy milestone is a developer tool, not gameplay: an HTML dev mode that draws the element-and-recipe catalogue as a directed graph. This page is the architecture that the implementation tickets cite. It covers the catalogue boundary, the element and recipe records, the pure graph projection, generation depth and its cutoff, layout and rendering, and the lifecycle-owned scene trait that mounts the panel. Every part follows "No special cases" in [AGENTS.md](../AGENTS.md) and the scene/trait model in [game-architecture.md](game-architecture.md#modes-scenes-and-traits).
 
-| Ticket | Delivers                                                       | Section                                                                                                          |
-| ------ | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| #1497  | Raw catalogue acquisition (Git-ignored, provenance recorded)   | [Catalogue boundary](#catalogue-boundary)                                                                        |
-| #1498  | Validation, normalization and the shipping decision            | [Catalogue boundary](#catalogue-boundary), [Records](#element-and-recipe-records)                                |
-| #1500  | Records and the pure graph projection, verified on the fixture | [Records](#element-and-recipe-records), [Graph projection](#graph-projection), [Fixture](#the-fixture)           |
-| #1501  | Generation depth and the configurable cutoff                   | [Generation depth and cutoff](#generation-depth-and-cutoff)                                                      |
-| #1502  | The Explorer dev mode: layout, renderer, panel, pan and zoom   | [Layout and rendering](#layout-and-rendering), [Scene trait and lifecycle](#scene-trait-lifecycle-and-mode)      |
-| #1518  | Derived base score, primary recipe and the node inspector      | [Material metadata](#derived-material-metadata-base-score-and-primary-recipe), [Node inspector](#node-inspector) |
-| #1520  | Material definitions: identity and default block artwork       | [Material definitions and artwork](#material-definitions-and-artwork)                                            |
+| Ticket | Delivers                                                           | Section                                                                                                          |
+| ------ | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| #1497  | Raw catalogue acquisition (Git-ignored, provenance recorded)       | [Catalogue boundary](#catalogue-boundary)                                                                        |
+| #1498  | Validation, normalization and the shipping decision                | [Catalogue boundary](#catalogue-boundary), [Records](#element-and-recipe-records)                                |
+| #1500  | Records and the pure graph projection, verified on the fixture     | [Records](#element-and-recipe-records), [Graph projection](#graph-projection), [Fixture](#the-fixture)           |
+| #1501  | Generation depth and the configurable cutoff                       | [Generation depth and cutoff](#generation-depth-and-cutoff)                                                      |
+| #1502  | The Explorer dev mode: layout, renderer, panel, pan and zoom       | [Layout and rendering](#layout-and-rendering), [Scene trait and lifecycle](#scene-trait-lifecycle-and-mode)      |
+| #1518  | Derived base score, primary recipe and the node inspector          | [Material metadata](#derived-material-metadata-base-score-and-primary-recipe), [Node inspector](#node-inspector) |
+| #1520  | Material definitions: identity and default block artwork           | [Material definitions and artwork](#material-definitions-and-artwork)                                            |
+| #1527  | The shared Explorable capability, traversal and detail-page routes | [Explorable objects and detail pages](#explorable-objects-and-detail-pages)                                      |
 
 **Out of scope for this milestone:** gameplay, element sprites (#1499) and any production build. Base score and the node inspector were added by #1518; base score's effect on game scoring is still outside this page. These need their own design and documentation before implementation.
 
@@ -175,6 +176,57 @@ type AlchemyMaterialDefinition = {
 Decoded images are shared, immutable inputs. Each block still builds its own face textures from its art, as the block-faces section requires, so nothing is cached by material.
 
 **Out of scope.** Per-face images, animated artwork, how a card's rank and suit are printed alongside the material image in the playable mode (#1506), and any change to the existing Poker Blocks `MaterialDefinition`. Earth and Mud refinements stay with #1499.
+
+## Explorable objects and detail pages
+
+#1527 defines one shared capability that the material and recipe detail views (#1525, #1526) plug into, and the contract the generic detail page (#1528) renders. Icons on these pages are a follow-up (#1536).
+
+**Evidence (source audit of `main` at fcdefda).**
+
+- The Explorer panel (`src/tools/alchemy-explorer/room.ts`) already owns its DOM, gestures and listeners and disposes them with the panel. `lazyRoom` builds it on `show` and drops it on `hide` ([Scene trait, lifecycle and mode](#scene-trait-lifecycle-and-mode)).
+- The node inspector (#1519, `src/tools/alchemy-explorer/inspector.ts`) describes a node through one handler per node attribute (`inspectableNodes`), never by asking a node's kind. It reads only the derived lookup (`materialMetadata`) and `recipeParts`.
+- Registries keyed by a handler name are the pattern for open-ended behaviour: `Registry<T>` (`src/core/registry.ts`), `catalogueSources`, `cardFaces`.
+- The game writes the URL only with `history.replaceState` (the console in `src/console-host.ts`, restart in `src/game-run-controller.ts`). `modeLink` (`src/game-modes.ts`) rewrites only `mode`, `room` and a mode's restart parameter. No code listens for `popstate`, so the Explorer can own its own query parameters and history entries without colliding with anything.
+
+**An Explorable object** is anything with a stable **address** and a registered **provider**:
+
+```ts
+type ExplorableAddress = { readonly provider: string; readonly id: string }; // id: an opaque catalogue ID
+type ExplorableLink = {
+  readonly label: string; // "Made by", "Used in", "Ingredient", "Product"
+  readonly target: ExplorableAddress;
+  readonly multiplicity: number; // 2 for a repeated ingredient, never two links
+};
+type ExplorableEntry = {
+  readonly title: string;
+  readonly fields: readonly (readonly [label: string, value: string])[];
+  readonly links: readonly ExplorableLink[]; // in a stable, provider-defined order
+};
+type ExplorableProvider = (id: string) => ExplorableEntry | undefined; // undefined: unknown id
+```
+
+- **Providers are registered by name** in `explorableProviders`, a registry of factories that build a provider from the Explorer's loaded model (catalogue, graph, derived metadata). The page builds the providers when a catalogue loads and drops them with it. The address's `provider` selects the factory's provider; nothing compares it to a literal or branches on what kind of object it is.
+- **Materials and recipes are two providers**, supplied by #1525 and #1526. Material links are its producer recipes ("Made by") and the recipes it is an ingredient of ("Used in"). Recipe links are its ingredient slots ("Ingredient", with multiplicity 2 for a repeated one) and its product ("Product"). Fields come from the derived metadata (#1518). Both read the same model as the inspector. Neither stores anything.
+- **IDs stay opaque.** An address is built from catalogue IDs and used only to look the object up, to build a URL and to display.
+
+**Traversal.** `explore(root, depth, providers)` is pure and returns a tree for one page:
+
+- The root is depth 0. Its links lead to depth 1, and their links to depth 2. The default depth is **2**, so a material root shows its recipes at depth 1 and those recipes' materials at depth 2.
+- Breadth first, in each entry's link order. Each address is **expanded at most once**, at its first and shallowest appearance. A later reference to it, including a cycle back to the root, is still listed as a link, marked as already shown, and is not expanded again. Objects at the depth limit are listed with their titles but not expanded.
+- A link with multiplicity 2 is one link shown `×2`.
+- An unknown root (its provider returns `undefined`, or no provider has that name) gives an explicit unknown result: the page says the address is not in the catalogue and offers the way back to the graph. An unknown link target is listed as unknown and not expanded.
+
+The traversal reads providers only, so it is tested with fixture providers and needs no DOM.
+
+**Routes and navigation.**
+
+- **The Explorer panel owns the route.** Its query parameters are `explore=<provider>`, `id=<id>` and an optional `depth`, all URL-encoded. No other code reads or writes them. Without `explore` the panel shows the graph.
+- **Opening a link pushes a history entry** (`history.pushState`) with that link's target as the new root, and renders it. The panel listens for `popstate` while it is shown and re-renders from the URL, so browser back and forward work. Opening the page from the URL directly, for example a pasted link, renders the same way when the catalogue has loaded.
+- **Return to the graph** pushes the URL without the Explorer's parameters. The detail page is an overlay on the panel: the graph's SVG and its pan and zoom state are kept while a page is open, so the viewport is unchanged on return.
+- **Selection.** The inspector (#1519) gains an "Open details" link for the selected node, which opens its page. Double-clicking a node is an optional shortcut that #1525 and #1526 may add. Opening a page plays `ui.click`, and returning plays `ui.back`, reusing existing sounds.
+- **Cleanup.** The page's DOM and its `popstate` listener belong to the panel and are removed with it (`hide` disposes the `lazyRoom` instance). Leaving the Explorer through its back link leaves through `modeLink`, which rewrites only `mode`, `room` and the restart parameter. The Explorer's own parameters may stay in the URL, and they are ignored by other modes. No new scene, navigation action or service is added.
+
+**Out of scope.** Icons and artwork on detail pages (#1536), editing, search, and any production use. The renderer (#1528) is generic: it draws an `explore` result and knows no provider.
 
 ## Layout and rendering
 
