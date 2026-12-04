@@ -59,6 +59,52 @@ Expose three callback points with immutable context for registered subscribers:
 
 Finalize every row and apply the total before resolving recipes. The action saves transformed materials before level completion, even if its score wins the level. The transformed materials carry into the next level. Presentation can animate the committed changes before the result screen using the shared presentation scheduler and required scopes.
 
+## Post-scoring recipe step (#1532)
+
+This is the architecture contract that the runtime (#1533), the playable mode (#1534) and their acceptance tests (#1508, #1509) build on. It refines "Lifecycle and carryover" above and the play order in [Gameplay events](game-events.md#resolution-order-for-a-play). It adds no new phase.
+
+**Evidence (source audit of `main` at fcdefda).**
+
+- `GameRun` resolves a play inside `transact` (`src/game-run.ts`). State, rewards and the random cursor are checkpointed and restored together on error, and facts are published only after commit.
+- Scoring runs on `this.scoringField`. It emits `score.lineFinalized` per line (amount, `cardIds`, captured line), then `score.allLinesFinalized`, the working `score.beforeTotalApplied`, and `score.totalApplied` once. Then `play.afterScore` is emitted and the configured `afterScore` steps run, each drained before the next. `announceOutcome` and `play.completed` settle after that.
+- Steps are registered in `playSteps` and attached by `playfieldControllers` (`src/lifecycle/play-phases.ts`). Composition order sets step order, and `validatePlayPhases` refuses an unknown or repeated step. A step receives `PlayStepContext` (command target, placed identities, pending countdowns, reactions) and returns the facts it caused.
+- `changeMaterialCommitted` (`src/card-material.ts`) is the authoritative material change. It returns the new state and a captured `block.materialChanged` fact, which existing presentation responses already show (`src/material-transitions.ts`, `src/scene-traits/material-change-sounds.ts`).
+- `chooseRecipes` and `transformedField` (`src/alchemy/recipe-matching.ts`, #1507) are the pure selection and result. They take scored rows, a recipe list and a random source.
+
+**Composition.** A model controller trait, `alchemyRecipeController`, is registered in `playfieldControllers` with configuration `{ recipes: <registered recipe source> }`. Attaching it returns `afterScore: ["alchemy-recipes"]`. The Alchemy Poker mode composes it onto its playfield first, so the recipe step is the first post-score step and later steps (reactions, detonations) see the transformed field. Without the composition, nothing in the coordinator knows about recipes.
+
+**What the step reads.** `PlayStepContext` gains two read-only capabilities, given to every step:
+
+- `scoring`: the action's finalized rows as captured at `score.totalApplied`, in scoring discovery order. Each row has its blocks in board order (from the scored field, so these are the pre-transformation materials), `contributingIds`, `hand` and `points`. It is deep-frozen and is never a live view of `GameRun`.
+- `random`: the run's session random source. It is drawn inside the action's transaction, so a rollback restores the cursor with the state.
+
+Recipes come from the controller's configured source, resolved when the controller attaches. The step never names a material, mode or recipe.
+
+**What the step does, once per play.** It builds the scored rows from `scoring`, calls `chooseRecipes(rows, recipes, random)`, then for each choice, in the order chosen:
+
+1. emits `alchemy.recipeApplied` with a captured payload: `{ recipe, row: { blockIds, hand, points }, blockIds, ingredients, product }`;
+2. changes both blocks' material through `changeMaterialCommitted`, which keeps rank, suit and cell and emits each block's `block.materialChanged`.
+
+Highest-scoring rows get first use of shared blocks (the selector's order). Several disjoint recipes may apply in the one pass.
+
+**No cascades in the action.** Selection reads only the captured scored rows, never the working field, and the step is listed once (`validatePlayPhases` refuses a duplicate). So a product cannot start another recipe in the same action, even when a valid follow-up recipe now touches it. It can match on a later action, when its row scores again. Granting a second pass would be an explicit future trait with its own design.
+
+**Callback points and event semantics.** All three are immutable lifecycle facts with no working capability, delivered to registered subscribers like any other:
+
+- **Block scored:** `score.blockScored`, emitted by the scoring coordinator once per contributing block of each finalized line, in board order, right after that line's `score.lineFinalized`. The payload is `{ blockId, line: { blockIds, hand, points } }`. Kickers get none. It is generic scoring vocabulary, not an Alchemy event.
+- **Hand scored:** the existing `score.lineFinalized`, unchanged.
+- **Recipe applied:** `alchemy.recipeApplied` as above, one per chosen pair, always before the two `block.materialChanged` facts it causes.
+
+**Order within a play.** `score.lineFinalized` and `score.blockScored` for each line, then `score.allLinesFinalized`, `score.beforeTotalApplied` and `score.totalApplied`. The committed score is unchanged by recipes. Then `play.afterScore`, the recipe step and its facts, the other post-score steps, and settlement (`stage.won` or `stage.lost`, then `play.completed`).
+
+**Rollback, completion and restoration.**
+
+- An error anywhere in the action rolls back the transformations and the random draws with everything else, and publishes no recipe or material facts.
+- A winning action has its transformations committed before settlement, so level completion and the save see the products, and the next level keeps them (the cards carry their material).
+- Restoring a save loads the transformed materials and the random cursor. It never replays scoring or the recipe step.
+
+**Presentation.** The low-to-high score narration and the material transitions afterwards play from captured facts on the shared presentation scheduler, through the existing `block.materialChanged` responses. Playback never calls a model hook, applies a recipe or draws random numbers. A presentation response may also show `alchemy.recipeApplied`, for example naming the recipe. Input stays available while it plays.
+
 ## First test slice
 
 Build fixture cards with materials from the existing Poker Blocks catalogue. Verify at least one configured material effect on the score using the pre-transformation materials, alongside contributor selection and recipe results. A small test recipe table can reference these real materials, so the fixtures can run independently of the imported catalogue.
