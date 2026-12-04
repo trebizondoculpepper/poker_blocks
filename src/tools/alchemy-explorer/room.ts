@@ -14,6 +14,16 @@ import { materialMetadata, recipeParts } from "../../alchemy/metadata";
 import type { Catalogue } from "../../alchemy/records";
 import { playSfx } from "../../audio/sfx";
 import { gameModeFor, modeLink, type SceneTraits } from "../../game-modes";
+import {
+  buildProviders,
+  detailLinks,
+  explore,
+  renderExplored,
+  routeHref,
+  routeOf,
+  type ExplorableModel,
+  type ExplorableProviders,
+} from "./explorable";
 import { clampOffset, inspectNode, inspectorModel, type InspectorModel } from "./inspector";
 import { renderRecipeGraph } from "./render";
 import { fitView, graphViewControls, viewportOf, type GraphView } from "./view";
@@ -38,6 +48,7 @@ export function explorerView(
   depths: ReturnType<typeof generationDepths>;
   summary: string;
   inspector: InspectorModel;
+  explorable: ExplorableModel;
 } {
   const whole = buildRecipeGraph(catalogue);
   const depths = generationDepths(whole, catalogue.starters);
@@ -47,14 +58,16 @@ export function explorerView(
     materialMetadata(whole, catalogue.starters, depths),
     recipeParts(whole),
   );
+  const explorable = { catalogue, graph: whole, derived: inspector };
   const total = `${whole.elements.length} elements, ${whole.recipes.length} recipes`;
   if (cutoff === undefined)
-    return { graph: whole, depths, summary: `Whole graph: ${total}`, inspector };
+    return { graph: whole, depths, summary: `Whole graph: ${total}`, inspector, explorable };
   const { elements, recipes, counts } = withinCutoff(whole, depths, cutoff);
   return {
     graph: subgraph(whole, elements, recipes),
     depths,
     inspector,
+    explorable,
     summary:
       `Cutoff ${cutoff}: ${counts.elementsKept} elements and ${counts.recipesKept} recipes of ${total}` +
       ` (by generation ${counts.elementsByGeneration.join(" / ")}; ${counts.elementsBeyondCutoff} beyond the cutoff, ` +
@@ -73,6 +86,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
       <p class="alchemy-explorer-summary" data-explorer="summary" role="status"></p>
     </header>
     <div class="alchemy-explorer-viewport" data-explorer="viewport"></div>
+    <div class="alchemy-detail" data-explorer="detail" hidden></div>
     <aside class="alchemy-inspector" data-explorer="inspector" aria-label="Inspector">
       <header class="alchemy-inspector-header" data-explorer="inspector-header">Inspector</header>
       <div class="alchemy-inspector-body" data-explorer="inspector-body" role="status"></div>
@@ -181,6 +195,45 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
   };
   viewport.addEventListener("keydown", activate);
 
+  // The detail page (doc/alchemy-explorer.md, "Routes and navigation"): an overlay drawn from the
+  // URL, so the graph's SVG and viewport stay as they were underneath it.
+  const detail = part("detail");
+  let providers: ExplorableProviders | undefined;
+  const route = () => {
+    const url = new URL(window.location.href);
+    const wanted = routeOf(url);
+    detail.hidden = !wanted || !providers;
+    if (!wanted || !providers) return detail.replaceChildren();
+    const href = (address: Parameters<typeof explore>[0]) =>
+      routeHref(url, { address, depth: wanted.depth });
+    detail.innerHTML = renderExplored(
+      explore(wanted.address, wanted.depth, providers),
+      href,
+      routeHref(url, undefined),
+    );
+    detail.scrollTop = 0;
+  };
+  /** Each kind of page link: its attribute and the sound it plays when followed. */
+  const followable = [
+    { attribute: detailLinks.open, play: () => playSfx("ui.click") },
+    { attribute: detailLinks.graph, play: () => playSfx("ui.back") },
+  ];
+  const follow = (event: MouseEvent) => {
+    // A modified or non-primary click keeps the browser's own handling (a new tab, say).
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    for (const { attribute, play } of followable) {
+      const link = (event.target as Element).closest?.<HTMLAnchorElement>(`a[${attribute}]`);
+      if (!link) continue;
+      event.preventDefault();
+      history.pushState(history.state, "", link.href);
+      route();
+      play();
+      return;
+    }
+  };
+  detail.addEventListener("click", follow);
+
   // A load that finishes after the panel was hidden or shown again draws nothing.
   let showing = 0;
   return {
@@ -191,9 +244,13 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
         window.location.href,
       ).href;
       root.hidden = false;
+      // Back and forward re-render from the URL while the panel is shown.
+      window.addEventListener("popstate", route);
       part("summary").textContent = `Loading the ${config.catalogue} catalogue…`;
       viewport.replaceChildren();
       model = undefined;
+      providers = undefined;
+      route();
       clearSelection();
       placePanel([0, 0]);
       loadCatalogue(config.catalogue).then(
@@ -204,13 +261,16 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
             depths,
             summary,
             inspector: loaded,
+            explorable,
           } = explorerView(catalogue, config.cutoff);
           model = loaded;
+          providers = buildProviders(explorable);
           const layout = layoutRecipeGraph(graph, depths);
           part("summary").textContent = summary;
           viewport.innerHTML = renderRecipeGraph(layout);
           Object.assign(view, fitView(layout.width, viewport.clientWidth));
           apply();
+          route();
         },
         (error: unknown) => {
           if (shown !== showing) return;
@@ -220,6 +280,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
     },
     hide() {
       showing++;
+      window.removeEventListener("popstate", route);
       root.hidden = true;
     },
     dispose() {
@@ -229,6 +290,8 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
       viewport.removeEventListener("wheel", preventScroll);
       viewport.removeEventListener("pointerdown", notePress, true);
       viewport.removeEventListener("keydown", activate);
+      detail.removeEventListener("click", follow);
+      window.removeEventListener("popstate", route);
       root.remove();
     },
   };
