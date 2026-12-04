@@ -346,13 +346,16 @@ describe("each installed die rolls for itself (#695 review)", () => {
 });
 
 describe("score facts (#658, part 4)", () => {
-  it("reports each line, then all lines, then the total applied once", () => {
+  it("reports each line and its contributing blocks, then all lines, then the total once", () => {
     const { game, hand } = runWith();
     expect(game.play({ cardId: hand[0]!.id })).not.toBeNull();
     expect(game.play({ cardId: hand[1]!.id, targetId: hand[0]!.id, face: "east" })).not.toBeNull();
     const score = game.actionFacts.filter(({ phase }) => phase === "score").map(({ type }) => type);
     expect(score).toEqual([
       "score.lineFinalized",
+      // Each contributing block of the line, in board order (#1532).
+      "score.blockScored",
+      "score.blockScored",
       "score.allLinesFinalized",
       "score.beforeTotalApplied",
       "score.totalApplied",

@@ -81,6 +81,13 @@ export type StageContext = {
 /** What a reaction changes about a block: its material and its state bonus, if any. */
 export type ReactionState = { material: string; stateBonus?: string; doneness?: string };
 
+/** A finalized scored line as a fact carries it: its blocks, its hand and its points (#1532). */
+export type CapturedScoredLine = {
+  readonly blockIds: readonly string[];
+  readonly hand: string;
+  readonly points: number;
+};
+
 export type GameEvent = {
   type: string;
   /**
@@ -148,6 +155,17 @@ export type GameEvent = {
     /** The stage's history was just initialized: this is its start, not a scored play (#1305). */
     reset?: boolean;
   };
+  /**
+   * On `score.blockScored` and `alchemy.recipeApplied` (#1532): the finalized line, captured.
+   * `score.blockScored` names it `line`; `alchemy.recipeApplied` names it `row`.
+   */
+  line?: CapturedScoredLine;
+  row?: CapturedScoredLine;
+  /** On `alchemy.recipeApplied` (#1532): the recipe that ran, on which blocks, and its result. */
+  recipe?: string;
+  blockIds?: readonly string[];
+  ingredients?: readonly [BlockMaterial, BlockMaterial];
+  product?: BlockMaterial;
   /** On `run.ended` (#878): the run's terminal result. */
   result?: "lost";
 };
