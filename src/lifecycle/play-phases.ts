@@ -18,7 +18,9 @@ import {
   reactionTiming,
   type AppliedReaction,
 } from "../reactions";
+import type { CardBlock } from "../cards";
 import type { CommandTarget } from "../rule-commands";
+import type { HandType } from "../scoring";
 import { deductCountdowns, detonateCountdowns } from "../trigger-countdown";
 
 /** What a play's steps share while it resolves. */
@@ -40,10 +42,33 @@ export type PlayStepContext = {
   pending: string[];
   /** Reactions applied this play, for presentation. */
   reactions: AppliedReaction[];
+  /**
+   * The action's finalized scored rows, captured at `score.totalApplied` in scoring discovery
+   * order and deep-frozen (#1532; doc/alchemy-poker.md, "Post-scoring recipe step"). Empty
+   * before scoring. Never a live view of the run.
+   */
+  scoring: readonly ScoredRowCapture[];
+  /** The run's session random source, drawn inside the action's transaction (#1532). */
+  random: () => number;
 };
 
-/** A step runs against the working state and returns the gameplay events it caused. */
-export type PlayStep = (context: PlayStepContext) => readonly GameEvent[];
+/**
+ * One finalized scored row as captured for post-score steps: its blocks in board order, taken
+ * from the scored field (the materials before any post-score change), and how it scored.
+ */
+export type ScoredRowCapture = {
+  readonly blockIds: readonly string[];
+  readonly blocks: readonly CardBlock[];
+  readonly contributingIds: readonly string[];
+  readonly hand: HandType;
+  readonly points: number;
+};
+
+/**
+ * A step runs against the working state and returns the gameplay events it caused. `config` is
+ * what the controller that attached it resolved for it (`PlayPhases.stepConfig`), if anything.
+ */
+export type PlayStep = (context: PlayStepContext, config?: unknown) => readonly GameEvent[];
 
 export const playSteps = new Registry<PlayStep>("play step");
 
@@ -127,6 +152,12 @@ export type PlayPhases = {
   opening?: readonly string[];
   beforeScore: readonly string[];
   afterScore: readonly string[];
+  /**
+   * Configuration a controller resolved when it attached, for the steps it attached, by step
+   * name (#1533): the step receives it as its `config`. A step is attached once, so it has one
+   * owner and at most one configuration.
+   */
+  stepConfig?: ReadonlyMap<string, unknown>;
 };
 
 /**
@@ -183,6 +214,7 @@ export function attachPlayfield(controllers: readonly PlayfieldController[] = []
       opening: [...(all.opening ?? []), ...(own.opening ?? [])],
       beforeScore: [...all.beforeScore, ...own.beforeScore],
       afterScore: [...all.afterScore, ...own.afterScore],
+      stepConfig: new Map([...(all.stepConfig ?? []), ...(own.stepConfig ?? [])]),
     };
   }, none);
   const problems = validatePlayPhases(phases);

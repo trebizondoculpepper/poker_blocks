@@ -28,6 +28,8 @@ import "./cooking";
 import "./triggers";
 // Registers the self-destruct and trigger-targets responses (#435).
 import "./trigger-responses";
+// The Alchemy recipe step and its controller (#1533), composed by a mode that wants them.
+import "./alchemy/recipe-step";
 import type { AppliedReaction } from "./reactions";
 import { setCardStateBonus } from "./state-bonuses";
 import { useRackItem } from "./rack-item-effects";
@@ -1011,6 +1013,8 @@ export class GameRun {
       },
       pending: [],
       reactions: [],
+      scoring: [],
+      random: this.random,
     };
     const reactions: AppliedReaction[] = [];
     this.playReactions = reactions;
@@ -1079,13 +1083,27 @@ export class GameRun {
     // Each line with the score context the `scored-line` selector reads, then all lines; their
     // hooks and follow-ups resolve before the total is applied.
     const lines = this.scoredLines.map(({ line }) => line);
-    for (const scored of this.scoredLines)
+    for (const scored of this.scoredLines) {
       this.passiveEvents.emit({
         type: "score.lineFinalized",
         amount: scored.points,
         cardIds: captured([...scored.blockIds]),
         score: captured({ line: scored.line, intersections: crossingCells(scored.line, lines) }),
       });
+      // Each contributing block, in board order; kickers get none (#1532; doc/alchemy-poker.md,
+      // "Callback points and event semantics").
+      const contributing = new Set(scored.contributingIds);
+      for (const id of scored.blockIds.filter((blockId) => contributing.has(blockId)))
+        this.passiveEvents.emit({
+          type: "score.blockScored",
+          blockId: id,
+          line: captured({
+            blockIds: [...scored.blockIds],
+            hand: scored.hand,
+            points: scored.points,
+          }),
+        });
+    }
     this.passiveEvents.emit({ type: "score.allLinesFinalized", amount: gained });
     this.drainPhase(context, "score", batchId);
     // The working aggregate: score.beforeTotalApplied may change the play's delta, never a
@@ -1144,8 +1162,20 @@ export class GameRun {
         : {}),
     });
     this.drainPhase(context, "score", batchId);
+    // The finalized rows as captured at the total, for post-score steps (#1532): blocks from the
+    // scored field, so they are the materials before any post-score change.
+    steps.scoring = captured(
+      this.scoredLines.map(({ blockIds, line, contributingIds, hand, points }) => ({
+        blockIds: [...blockIds],
+        blocks: [...line.blocks],
+        contributingIds: [...contributingIds],
+        hand,
+        points,
+      })),
+    );
 
-    // 4. After score: its configured steps (reactions, then pending detonations).
+    // 4. After score: its configured steps (recipes when composed, reactions, then pending
+    //    detonations).
     this.passiveEvents.emit({ type: "play.afterScore", cardIds: placed(), blocks: placedBlocks() });
     this.drainPhase(context, "afterScore", batchId);
     this.runSteps(phases.afterScore, steps, context, "afterScore", batchId);
@@ -1170,7 +1200,8 @@ export class GameRun {
     batchId: string,
   ): void {
     for (const name of names) {
-      for (const event of playSteps.get(name)(steps)) this.passiveEvents.emit(event);
+      const config = this.playPhases.stepConfig?.get(name);
+      for (const event of playSteps.get(name)(steps, config)) this.passiveEvents.emit(event);
       this.drainPhase(context, phase, batchId);
     }
   }
