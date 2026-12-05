@@ -97,7 +97,7 @@ const inspectableNodes: readonly {
   readonly provider?: string;
 }[] = [
   { attribute: "data-element", describe: describeMaterial, provider: "material" },
-  { attribute: "data-recipe", describe: describeRecipe },
+  { attribute: "data-recipe", describe: describeRecipe, provider: "recipe" },
 ];
 
 /** The inspectable node at or around `target`, with its description, if there is one. */
