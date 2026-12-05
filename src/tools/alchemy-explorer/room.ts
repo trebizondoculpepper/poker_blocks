@@ -288,12 +288,14 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
   };
   detail.addEventListener("click", follow);
   body.addEventListener("click", follow);
-  // An icon that fails to load is removed and its title stays (#1536). Load errors don't
-  // bubble, so the page listens while they are captured.
+  // An icon that fails to load is removed and its title or square's name stays (#1536, #1524).
+  // Load errors don't bubble, so the page and the graph listen while they are captured.
   const dropBroken = (event: Event) => {
-    if (event.target instanceof HTMLImageElement) event.target.remove();
+    if (event.target instanceof HTMLImageElement || event.target instanceof SVGImageElement)
+      event.target.remove();
   };
   detail.addEventListener("error", dropBroken, true);
+  viewport.addEventListener("error", dropBroken, true);
 
   // A load that finishes after the panel was hidden or shown again draws nothing.
   let showing = 0;
@@ -328,7 +330,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
           providers = buildProviders(explorable);
           const layout = layoutRecipeGraph(graph, depths);
           part("summary").textContent = summary;
-          viewport.innerHTML = renderRecipeGraph(layout);
+          viewport.innerHTML = renderRecipeGraph(layout, (id) => loaded.icons.get(id));
           Object.assign(view, fitView(layout.width, viewport.clientWidth));
           apply();
           route();
@@ -354,6 +356,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
       detail.removeEventListener("click", follow);
       body.removeEventListener("click", follow);
       detail.removeEventListener("error", dropBroken, true);
+      viewport.removeEventListener("error", dropBroken, true);
       window.removeEventListener("popstate", route);
       root.remove();
     },

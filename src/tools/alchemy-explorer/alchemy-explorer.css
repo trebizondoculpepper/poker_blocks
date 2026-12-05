@@ -57,6 +57,10 @@
   text-anchor: middle;
   dominant-baseline: central;
 }
+/* A material's icon inside its square (#1524): the press goes to the square underneath. */
+.alchemy-element-icon {
+  pointer-events: none;
+}
 .alchemy-recipe {
   fill: #f2c46d;
   stroke: #10161d;
