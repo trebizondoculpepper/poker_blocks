@@ -8,7 +8,12 @@
  */
 import type { ElementId } from "../../alchemy/records";
 import { explorableProviders, type ExplorableLink } from "./explorable";
-import { describeMaterial, ingredientsText, type InspectorModel } from "./inspector";
+import {
+  describeArtwork,
+  describeMaterial,
+  ingredientsText,
+  type InspectorModel,
+} from "./inspector";
 
 /** The provider name materials are addressed by. */
 export const materialProvider = "material";
@@ -46,8 +51,11 @@ explorableProviders.register(materialProvider, ({ derived }) => (id) => {
     });
   const recipes = [...derived.recipes];
   const { title, rows } = describeMaterial(derived, id);
+  // The material's icon, from its artwork through the shared `materialIcon` query (#1536).
+  const { icon } = describeArtwork(derived, id);
   return {
     title,
+    ...(icon ? { icon } : {}),
     fields: [...rows, ["Ingredient trail", ingredientTrail(derived, id)]],
     links: [
       ...recipes
