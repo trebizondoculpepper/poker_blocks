@@ -288,6 +288,12 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
   };
   detail.addEventListener("click", follow);
   body.addEventListener("click", follow);
+  // An icon that fails to load is removed and its title stays (#1536). Load errors don't
+  // bubble, so the page listens while they are captured.
+  const dropBroken = (event: Event) => {
+    if (event.target instanceof HTMLImageElement) event.target.remove();
+  };
+  detail.addEventListener("error", dropBroken, true);
 
   // A load that finishes after the panel was hidden or shown again draws nothing.
   let showing = 0;
@@ -347,6 +353,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
       viewport.removeEventListener("keydown", activate);
       detail.removeEventListener("click", follow);
       body.removeEventListener("click", follow);
+      detail.removeEventListener("error", dropBroken, true);
       window.removeEventListener("popstate", route);
       root.remove();
     },

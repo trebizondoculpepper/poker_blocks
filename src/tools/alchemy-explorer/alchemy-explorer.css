@@ -177,6 +177,14 @@
   margin: 12px 0 8px;
   font-size: 20px;
 }
+/* An object's icon beside its title (#1536), fitted with its aspect ratio kept. */
+.alchemy-detail-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  object-fit: contain;
+  vertical-align: middle;
+}
 .alchemy-detail dl {
   display: grid;
   grid-template-columns: max-content 1fr;

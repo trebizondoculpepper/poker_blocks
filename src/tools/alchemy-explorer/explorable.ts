@@ -24,6 +24,11 @@ export type ExplorableEntry = {
   readonly fields: readonly (readonly [label: string, value: string])[];
   /** In a stable, provider-defined order. */
   readonly links: readonly ExplorableLink[];
+  /**
+   * The object's icon, drawn next to its title (#1536; doc/alchemy-explorer.md, "Explorable
+   * icons"). Set only by a provider whose objects have one; the title is the fallback.
+   */
+  readonly icon?: { readonly url: string; readonly alt: string };
 };
 /** Describes one object by its ID; undefined for an ID it doesn't know. */
 export type ExplorableProvider = (id: string) => ExplorableEntry | undefined;
@@ -181,7 +186,10 @@ function objectBlock(
   tag: string,
 ): string {
   const title = object.entry?.title ?? object.address.id;
-  const heading = object.depth === 0 ? `<h2>${escape(title)}</h2>` : "";
+  const icon = object.entry?.icon
+    ? `<img class="alchemy-detail-icon" src="${escape(object.entry.icon.url)}" alt="${escape(object.entry.icon.alt)}">`
+    : "";
+  const heading = object.depth === 0 ? `<h2>${icon}${escape(title)}</h2>` : "";
   const links =
     object.links.length === 0
       ? ""
