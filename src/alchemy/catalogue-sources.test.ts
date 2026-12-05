@@ -34,10 +34,9 @@ describe("Alchemy catalogue sources (#1500)", () => {
   });
 
   it("refuses invalid data as a whole", async () => {
-    catalogueSources.register("test-invalid", async () => ({
-      ...alchemyFixture,
-      starters: ["aether"],
-    }));
+    catalogueSources.register("test-invalid", {
+      load: async () => ({ ...alchemyFixture, starters: ["aether"] }),
+    });
     const refusal = await loadCatalogue("test-invalid").catch((error: unknown) => error);
     expect(refusal).toBeInstanceOf(CatalogueRefused);
     expect((refusal as CatalogueRefused).problems).toEqual(["unknown starter aether"]);
