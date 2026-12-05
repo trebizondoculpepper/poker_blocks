@@ -87,12 +87,16 @@ export function describeRecipe(model: InspectorModel, id: RecipeId): Description
   };
 }
 
-/** Each inspectable node: the data attribute holding its ID, and how to describe it. */
+/**
+ * Each inspectable node: the data attribute holding its ID, how to describe it and, where its
+ * detail page exists, the Explorable provider that addresses it (#1525; "Open details").
+ */
 const inspectableNodes: readonly {
   readonly attribute: string;
   readonly describe: (model: InspectorModel, id: string) => Description;
+  readonly provider?: string;
 }[] = [
-  { attribute: "data-element", describe: describeMaterial },
+  { attribute: "data-element", describe: describeMaterial, provider: "material" },
   { attribute: "data-recipe", describe: describeRecipe },
 ];
 
@@ -100,13 +104,26 @@ const inspectableNodes: readonly {
 export function inspectNode(
   model: InspectorModel,
   target: EventTarget | null,
-): { node: Element; description: Description } | undefined {
+):
+  | {
+      node: Element;
+      description: Description;
+      /** The node's detail page address, when one exists. */
+      address?: { provider: string; id: string };
+    }
+  | undefined {
   // Only elements can be inspected; a text node or the window has no `closest`.
   const start = target as Partial<Pick<Element, "closest">> | null;
   if (typeof start?.closest !== "function") return undefined;
-  for (const { attribute, describe } of inspectableNodes) {
+  for (const { attribute, describe, provider } of inspectableNodes) {
     const node = (start as Element).closest(`[${attribute}]`);
-    if (node) return { node, description: describe(model, node.getAttribute(attribute)!) };
+    if (!node) continue;
+    const id = node.getAttribute(attribute)!;
+    return {
+      node,
+      description: describe(model, id),
+      ...(provider === undefined ? {} : { address: { provider, id } }),
+    };
   }
   return undefined;
 }
