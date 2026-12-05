@@ -57,7 +57,7 @@ describe("the material detail view (#1525)", () => {
     expect(page).toContain("is not in the catalogue");
   });
 
-  it("gives a selected material node its detail page address, and a recipe node none yet", () => {
+  it("gives a selected material or recipe node its detail page address", () => {
     const node = (attribute: string, value: string) => {
       const self = {
         getAttribute: (name: string) => (name === attribute ? value : null),
@@ -69,8 +69,9 @@ describe("the material detail view (#1525)", () => {
       provider: "material",
       id: "lava",
     });
-    expect(
-      inspectNode(inspector, node("data-recipe", "fire+water>steam"))?.address,
-    ).toBeUndefined();
+    expect(inspectNode(inspector, node("data-recipe", "fire+water>steam"))?.address).toEqual({
+      provider: "recipe",
+      id: "fire+water>steam",
+    });
   });
 });

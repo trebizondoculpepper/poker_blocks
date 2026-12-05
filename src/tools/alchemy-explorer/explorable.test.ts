@@ -74,8 +74,8 @@ describe("Explorable objects and the shared detail page (#1528)", () => {
     expect(explorable.graph).toEqual(buildRecipeGraph(alchemyFixture));
   });
 
-  it("registers the material view's provider; the recipe view (#1526) adds its own", () => {
-    expect(explorableProviders.names()).toEqual(["material"]);
+  it("registers the material and recipe views' providers (#1525, #1526)", () => {
+    expect(explorableProviders.names()).toEqual(["material", "recipe"]);
   });
 
   it("expands to depth two by default, breadth first, each address once", () => {

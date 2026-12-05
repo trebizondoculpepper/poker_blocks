@@ -29,8 +29,9 @@ import { clampOffset, inspectNode, inspectorModel, type InspectorModel } from ".
 import { renderRecipeGraph } from "./render";
 import { fitView, graphViewControls, viewportOf, type GraphView } from "./view";
 import "./alchemy-explorer.css";
-// Registers the material detail page provider (#1525).
+// Register the material and recipe detail page providers (#1525, #1526).
 import "./material-explorable";
+import "./recipe-explorable";
 
 export type AlchemyExplorerConfig = SceneTraits["devAlchemyExplorer"];
 export type AlchemyExplorer = {
