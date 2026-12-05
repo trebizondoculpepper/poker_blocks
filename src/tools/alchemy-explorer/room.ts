@@ -6,10 +6,11 @@
  * disposes everything. Developer-only: production never imports it.
  */
 import { Gesture } from "@use-gesture/vanilla";
-import { loadCatalogue } from "../../alchemy/catalogue-sources";
+import { loadMaterialDefinitions } from "../../alchemy/catalogue-sources";
 import { generationDepths, withinCutoff } from "../../alchemy/generation";
 import { buildRecipeGraph, subgraph, type RecipeGraph } from "../../alchemy/graph";
 import { layoutRecipeGraph } from "../../alchemy/layout";
+import { materialIcon, type AlchemyMaterialDefinition } from "../../alchemy/material-definitions";
 import { materialMetadata, recipeParts } from "../../alchemy/metadata";
 import type { Catalogue } from "../../alchemy/records";
 import { playSfx } from "../../audio/sfx";
@@ -25,7 +26,13 @@ import {
   type ExplorableModel,
   type ExplorableProviders,
 } from "./explorable";
-import { clampOffset, inspectNode, inspectorModel, type InspectorModel } from "./inspector";
+import {
+  clampOffset,
+  inspectNode,
+  inspectorModel,
+  type DescribedArtwork,
+  type InspectorModel,
+} from "./inspector";
 import { renderRecipeGraph } from "./render";
 import { fitView, graphViewControls, viewportOf, type GraphView } from "./view";
 import "./alchemy-explorer.css";
@@ -43,10 +50,13 @@ export type AlchemyExplorer = {
 /**
  * What the panel shows for a catalogue: the graph to draw, the summary line above it and the
  * inspector's model. Derived values come from the whole graph, so the cutoff never changes them.
+ * The material definitions composed for the catalogue give each material's icon (#1521); without
+ * them no material has artwork.
  */
 export function explorerView(
   catalogue: Catalogue,
   cutoff: number | undefined,
+  definitions: readonly AlchemyMaterialDefinition[] = [],
 ): {
   graph: RecipeGraph;
   depths: ReturnType<typeof generationDepths>;
@@ -61,6 +71,12 @@ export function explorerView(
     depths,
     materialMetadata(whole, catalogue.starters, depths),
     recipeParts(whole),
+    new Map(
+      definitions.flatMap((definition) => {
+        const icon = materialIcon(definition);
+        return icon ? [[definition.identity.id, icon] as const] : [];
+      }),
+    ),
   );
   const explorable = { catalogue, graph: whole, derived: inspector };
   const total = `${whole.elements.length} elements, ${whole.recipes.length} recipes`;
@@ -140,6 +156,28 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
       }),
     );
   };
+  /**
+   * The selected node's artwork, when it has that capability (#1521): its image with the caption
+   * below, or the caption alone. An image that fails to load is removed and the caption stays.
+   */
+  const artworkOf = ({ artwork }: { artwork?: DescribedArtwork }) => {
+    if (!artwork) return [];
+    const figure = Object.assign(document.createElement("figure"), {
+      className: "alchemy-inspector-artwork",
+    });
+    if (artwork.icon) {
+      const image = Object.assign(document.createElement("img"), {
+        src: artwork.icon.url,
+        alt: artwork.icon.alt,
+      });
+      image.addEventListener("error", () => image.remove(), { once: true });
+      figure.append(image);
+    }
+    figure.append(
+      Object.assign(document.createElement("figcaption"), { textContent: artwork.label }),
+    );
+    return [figure];
+  };
   const select = (target: EventTarget | null) => {
     const found = model && inspectNode(model, target);
     if (!found) return false;
@@ -155,7 +193,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
         Object.assign(document.createElement("dt"), { textContent: label }),
         Object.assign(document.createElement("dd"), { textContent: value }),
       );
-    body.replaceChildren(title, list);
+    body.replaceChildren(title, ...artworkOf(found.description), list);
     // The selected node's detail page, when it has one (#1525; "Selection" in the doc).
     if (found.address) {
       const open = Object.assign(document.createElement("a"), {
@@ -270,8 +308,8 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
       route();
       clearSelection();
       placePanel([0, 0]);
-      loadCatalogue(config.catalogue).then(
-        (catalogue) => {
+      loadMaterialDefinitions(config.catalogue).then(
+        ({ catalogue, definitions }) => {
           if (shown !== showing) return;
           const {
             graph,
@@ -279,7 +317,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
             summary,
             inspector: loaded,
             explorable,
-          } = explorerView(catalogue, config.cutoff);
+          } = explorerView(catalogue, config.cutoff, definitions);
           model = loaded;
           providers = buildProviders(explorable);
           const layout = layoutRecipeGraph(graph, depths);
