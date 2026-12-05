@@ -6,12 +6,27 @@
  */
 import { Registry } from "../core/registry";
 import { alchemyFixture } from "./fixture";
+import {
+  composeMaterialDefinitions,
+  type AlchemyMaterialDefinition,
+  type MaterialConfiguration,
+} from "./material-definitions";
 import { validateCatalogue, type Catalogue } from "./records";
 
 /** Supplies a catalogue's unvalidated data. */
 export type CatalogueLoader = () => Promise<unknown>;
 
-export const catalogueSources = new Registry<CatalogueLoader>("alchemy catalogue source");
+/**
+ * A catalogue source: its loader and the committed material configuration scoped to it (#1541;
+ * doc/alchemy-explorer.md, "Shared icon resolution and catalogue-scoped artwork"). Without
+ * `materials` its definitions have identity only.
+ */
+export type CatalogueSource = {
+  readonly load: CatalogueLoader;
+  readonly materials?: MaterialConfiguration;
+};
+
+export const catalogueSources = new Registry<CatalogueSource>("alchemy catalogue source");
 
 /** Thrown when a source's data fails validation; `problems` lists every reason. */
 export class CatalogueRefused extends Error {
@@ -24,9 +39,25 @@ export class CatalogueRefused extends Error {
 
 /** Loads the named source and validates it, refusing it as a whole on any problem. */
 export async function loadCatalogue(source: string): Promise<Catalogue> {
-  const result = validateCatalogue(await catalogueSources.get(source)());
+  const result = validateCatalogue(await catalogueSources.get(source).load());
   if (!result.valid) throw new CatalogueRefused(source, result.problems);
   return result.catalogue;
+}
+
+/**
+ * Loads the named source and composes its material definitions from its own configuration,
+ * validated against that catalogue alone: any problem refuses the source as a whole.
+ */
+export async function loadMaterialDefinitions(
+  source: string,
+): Promise<{ catalogue: Catalogue; definitions: readonly AlchemyMaterialDefinition[] }> {
+  const catalogue = await loadCatalogue(source);
+  const composed = composeMaterialDefinitions(
+    catalogue,
+    catalogueSources.get(source).materials ?? [],
+  );
+  if (!composed.valid) throw new CatalogueRefused(source, composed.problems);
+  return { catalogue, definitions: composed.definitions };
 }
 
 /**
@@ -45,13 +76,19 @@ export function localFileLoader(
   };
 }
 
-catalogueSources.register("fixture", async () => alchemyFixture);
-catalogueSources.register(
-  "normalized",
-  localFileLoader(
+catalogueSources.register("fixture", {
+  load: async () => alchemyFixture,
+  // A test asset on one fixture material, so artwork and its absence are both exercised.
+  materials: [{ id: "water", artwork: { provider: "image", config: { asset: "fixture-swatch" } } }],
+});
+catalogueSources.register("normalized", {
+  load: localFileLoader(
     import.meta.glob("/doc/research/alchemy/normalized/little-alchemy-1.json", {
       import: "default",
     }),
     "run `npm run alchemy:acquire && npm run alchemy:normalize`",
   ),
-);
+  // Real-catalogue ids are mapped here once approved assets are committed (#1540, "Assets from
+  // the audition"); checked only when this catalogue loads.
+  materials: [],
+});
