@@ -16,6 +16,7 @@ import { playSfx } from "../../audio/sfx";
 import { gameModeFor, modeLink, type SceneTraits } from "../../game-modes";
 import {
   buildProviders,
+  defaultExploreDepth,
   detailLinks,
   explore,
   renderExplored,
@@ -28,6 +29,8 @@ import { clampOffset, inspectNode, inspectorModel, type InspectorModel } from ".
 import { renderRecipeGraph } from "./render";
 import { fitView, graphViewControls, viewportOf, type GraphView } from "./view";
 import "./alchemy-explorer.css";
+// Registers the material detail page provider (#1525).
+import "./material-explorable";
 
 export type AlchemyExplorerConfig = SceneTraits["devAlchemyExplorer"];
 export type AlchemyExplorer = {
@@ -152,6 +155,18 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
         Object.assign(document.createElement("dd"), { textContent: value }),
       );
     body.replaceChildren(title, list);
+    // The selected node's detail page, when it has one (#1525; "Selection" in the doc).
+    if (found.address) {
+      const open = Object.assign(document.createElement("a"), {
+        textContent: "Open details",
+        href: routeHref(new URL(window.location.href), {
+          address: found.address,
+          depth: defaultExploreDepth,
+        }),
+      });
+      open.setAttribute(detailLinks.open, "");
+      body.append(open);
+    }
     // New contents change the panel's height: keep it inside the Explorer (Codex, #1537).
     keepPanel(panel);
     playSfx("ui.click");
@@ -233,6 +248,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
     }
   };
   detail.addEventListener("click", follow);
+  body.addEventListener("click", follow);
 
   // A load that finishes after the panel was hidden or shown again draws nothing.
   let showing = 0;
@@ -291,6 +307,7 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
       viewport.removeEventListener("pointerdown", notePress, true);
       viewport.removeEventListener("keydown", activate);
       detail.removeEventListener("click", follow);
+      body.removeEventListener("click", follow);
       window.removeEventListener("popstate", route);
       root.remove();
     },
