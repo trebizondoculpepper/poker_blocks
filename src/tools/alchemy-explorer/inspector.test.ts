@@ -24,6 +24,7 @@ describe("the Explorer's node inspector (#1519)", () => {
         ["Base score", "1"],
         ["Primary recipe", "starter"],
       ],
+      artwork: { icon: undefined, label: "No artwork" },
     });
   });
 

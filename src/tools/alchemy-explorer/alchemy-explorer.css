@@ -126,6 +126,21 @@
   margin: 0 0 6px;
   font-size: 16px;
 }
+/* The selected material's artwork (#1521): the image fitted with its aspect ratio kept, then
+   its caption, which is the empty state when there is no image. */
+.alchemy-inspector-artwork {
+  margin: 0 0 8px;
+}
+.alchemy-inspector-artwork img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+.alchemy-inspector-artwork figcaption {
+  color: #c9c3b8;
+}
 .alchemy-inspector-body dl {
   display: grid;
   grid-template-columns: auto 1fr;
