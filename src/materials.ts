@@ -1793,6 +1793,14 @@ export function getMaterialDefinition(kind: BlockMaterial): MaterialDefinition {
   return definition;
 }
 
+/**
+ * Whether a material can be looked up: a built-in one, or one a mode's preparation or a developer
+ * tool installed (#1534). A saved card's material must be one of these to restore.
+ */
+export function isInstalledMaterial(id: string): boolean {
+  return materialRegistry.has(id);
+}
+
 export function materialOf(block: CardBlock): BlockMaterial {
   return block.traits.material?.kind ?? "paper";
 }

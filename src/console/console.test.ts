@@ -150,6 +150,14 @@ describe("the commands", () => {
     expect(calls).toEqual(["reset dev2", "reset null"]);
   });
 
+  it("says why a dev mode could not be prepared, and leaves it closed (#1534)", async () => {
+    const { host, calls } = fakeHost();
+    host.resetMode = () => Promise.reject(new Error("catalogue not available locally"));
+    expect(runLine(host, "reset dev2").map((line) => line.text)).toEqual(["resetting dev2"]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(calls).toEqual(["error: reset: catalogue not available locally"]);
+  });
+
   it("recognises a multi-word command, and leaves single-word ones alone (#149)", () => {
     const { text, calls } = fakeHost();
     expect(text("hard reset")).toEqual(["run discarded"]);

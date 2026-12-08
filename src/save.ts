@@ -34,7 +34,7 @@ import "./card-material";
 import "./state-bonuses";
 import "./cooking";
 import { stateBonuses } from "./state-bonuses";
-import { blockMaterials, type BlockMaterial } from "./materials";
+import { isInstalledMaterial, type BlockMaterial } from "./materials";
 import { parseRunStats, type RunStats } from "./run-stats";
 import { createPassiveBlock, passiveDefinitions, type PassiveBlock } from "./passives";
 import {
@@ -627,7 +627,10 @@ function restoreCardStates(saved: unknown): Record<string, CardState> | undefine
         (!Number.isSafeInteger(countdown) || (countdown as number) < 0)
       )
         throw new Error("bad card state countdown");
-      if (material !== undefined && !blockMaterials.includes(material as BlockMaterial))
+      if (
+        material !== undefined &&
+        (typeof material !== "string" || !isInstalledMaterial(material))
+      )
         throw new Error("bad card state material");
       if (
         stateBonus !== undefined &&

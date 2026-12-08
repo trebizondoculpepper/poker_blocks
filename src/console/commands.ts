@@ -29,8 +29,11 @@ export type ConsoleHost = {
   mode(): string | null;
   /** The dev modes available. */
   modes(): readonly string[];
-  /** Open a dev mode with a fresh run; null (or the current mode) restarts the current mode. */
-  resetMode(mode: string | null): void;
+  /**
+   * Open a dev mode with a fresh run; null (or the current mode) restarts the current mode. A
+   * promise when the mode prepares first: it rejects, leaving the mode closed, if that fails.
+   */
+  resetMode(mode: string | null): void | Promise<void>;
   /** Decide the current stage now (a developer shortcut); false outside a stage. */
   forceOutcome(outcome: "won" | "lost"): boolean;
   /** Adjust persistent coins; negative values remove them. */
@@ -200,7 +203,10 @@ const commands: ConsoleCommand[] = [
       const target = mode ? mode.toLowerCase() : host.mode();
       if (target && !host.modes().includes(target))
         return fail(`reset: no mode "${mode}" (modes are ${host.modes().join(", ")})`);
-      host.resetMode(target);
+      // A mode that fails to prepare (#1534) stays closed; the console says why.
+      Promise.resolve(host.resetMode(target)).catch((error: unknown) =>
+        host.say(`reset: ${error instanceof Error ? error.message : String(error)}`, "error"),
+      );
       return target ? `resetting ${target}` : "new run";
     },
   },

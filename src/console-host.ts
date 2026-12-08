@@ -66,8 +66,9 @@ export function consoleHostFor(
         return;
       }
       const next = gameModeRegistry.get(mode);
-      // The mode's traits prepare first (installing its materials, say), then it opens.
-      void prepareMode(next).then(() => {
+      // The mode's traits prepare first; a failure (a missing local catalogue, say) refuses the
+      // mode, which stays closed, and the console reports why.
+      return prepareMode(next).then(() => {
         address.replace(modeLink(next, address.href()));
         app.openMode(next);
       });

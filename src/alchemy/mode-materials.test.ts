@@ -5,6 +5,7 @@ import { dealerRegistry } from "../dealer";
 import { GameRun } from "../game-run";
 import { getMaterialDefinition, materialOf, type BlockMaterial } from "../materials";
 import { baseRunRules } from "../mode-trait-rules";
+import { loadRun, saveRun, type SaveStorage } from "../save";
 import { prepareMode } from "../mode-preparations";
 import { Randomizer } from "../random";
 import type { RunRules } from "../run-rules";
@@ -146,5 +147,54 @@ describe("Alchemy materials on the playfield (#1534)", () => {
     // transformed card id carries the product.)
     expect(carried.length).toBeGreaterThanOrEqual(2);
     expect(new Set(carried.map(materialOf))).toEqual(new Set([id("steam")]));
+  });
+
+  it("restores a transformed card through a real save and load (#1570 review)", async () => {
+    await prepared;
+    const rules: RunRules = {
+      ...baseRunRules(mode),
+      stage: (round, kind) => ({ ...baseRunRules(mode).stage(round, kind), targetScore: 1000 }),
+    };
+    const hand = [card("7", "hearts", id("fire")), card("7", "clubs", id("water"))];
+    // The deck the run is dealt from holds these very cards, so the save resolves their ids.
+    const deck = standardDeck.map(
+      (block) => hand.find(({ id: cardId }) => cardId === block.id) ?? block,
+    );
+    const opening = new GameRun(dealerRegistry, rules, deck, () => 0);
+    const randomizer = new Randomizer(7);
+    const game = GameRun.fromSnapshot(
+      dealerRegistry,
+      rules,
+      deck,
+      {
+        ...opening.snapshot(),
+        state: {
+          ...opening.state,
+          // Every card stays accounted for: the opening hand goes back to the deck.
+          deck: [...opening.state.deck, ...opening.state.hand].filter(
+            ({ id: cardId }) => !hand.some((b) => b.id === cardId),
+          ),
+          hand,
+        },
+      },
+      () => randomizer.next(),
+    );
+    game.attachRandomCheckpoints(randomizer);
+    game.play({ cardId: hand[0].id, cardIds: hand.map((block) => block.id) });
+    const data = new Map<string, string>();
+    const storage: SaveStorage = {
+      getItem: (key) => data.get(key) ?? null,
+      setItem: (key, value) => void data.set(key, value),
+      removeItem: (key) => void data.delete(key),
+    };
+    expect(saveRun(storage, game.snapshot(), "test.alchemy-run")).toBe(true);
+    const loaded = loadRun(storage, deck, dealerRegistry, "test.alchemy-run");
+    expect(loaded).not.toBeNull();
+    const restored = GameRun.fromSnapshot(dealerRegistry, rules, deck, loaded!, () => 0);
+    expect(restored.state.field.map(({ block }) => materialOf(block))).toEqual([
+      id("steam"),
+      id("steam"),
+    ]);
+    expect(restored.actionFacts).toEqual([]);
   });
 });
