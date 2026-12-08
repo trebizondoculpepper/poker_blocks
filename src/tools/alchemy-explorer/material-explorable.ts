@@ -7,6 +7,7 @@
  * as the inspector and stores nothing.
  */
 import type { ElementId } from "../../alchemy/records";
+import { noArtworkPrompts } from "./artwork-prompts";
 import { explorableProviders, type ExplorableLink } from "./explorable";
 import {
   describeArtwork,
@@ -40,30 +41,39 @@ export function ingredientTrail(model: InspectorModel, id: ElementId): string {
   return steps.length ? steps.join("; ") : "starter";
 }
 
-explorableProviders.register(materialProvider, ({ derived }) => (id) => {
-  if (!derived.names.has(id)) return undefined;
-  const link =
-    (label: string) =>
-    (recipe: string): ExplorableLink => ({
-      label,
-      target: { provider: recipeProvider, id: recipe },
-      multiplicity: 1,
-    });
-  const recipes = [...derived.recipes];
-  const { title, rows } = describeMaterial(derived, id);
-  // The material's icon, from its artwork through the shared `materialIcon` query (#1536).
-  const { icon } = describeArtwork(derived, id);
-  return {
-    title,
-    ...(icon ? { icon } : {}),
-    fields: [...rows, ["Ingredient trail", ingredientTrail(derived, id)]],
-    links: [
-      ...recipes
-        .filter(([, { output }]) => output === id)
-        .map(([recipe]) => link("Made by")(recipe)),
-      ...recipes
-        .filter(([, { inputs }]) => inputs.some((input) => input.id === id))
-        .map(([recipe]) => link("Used in")(recipe)),
-    ],
-  };
-});
+explorableProviders.register(
+  materialProvider,
+  ({ derived, prompts = noArtworkPrompts }) =>
+    (id) => {
+      if (!derived.names.has(id)) return undefined;
+      const link =
+        (label: string) =>
+        (recipe: string): ExplorableLink => ({
+          label,
+          target: { provider: recipeProvider, id: recipe },
+          multiplicity: 1,
+        });
+      const recipes = [...derived.recipes];
+      const { title, rows } = describeMaterial(derived, id);
+      // The material's icon, from its artwork through the shared `materialIcon` query (#1536).
+      const { icon } = describeArtwork(derived, id);
+      return {
+        title,
+        ...(icon ? { icon } : {}),
+        fields: [
+          ...rows,
+          ["Ingredient trail", ingredientTrail(derived, id)],
+          // Each artwork set's configured appearance prompt for it, if any (#1542).
+          ...prompts(id).map(({ set, prompt }) => [`Configured prompt (${set})`, prompt] as const),
+        ],
+        links: [
+          ...recipes
+            .filter(([, { output }]) => output === id)
+            .map(([recipe]) => link("Made by")(recipe)),
+          ...recipes
+            .filter(([, { inputs }]) => inputs.some((input) => input.id === id))
+            .map(([recipe]) => link("Used in")(recipe)),
+        ],
+      };
+    },
+);

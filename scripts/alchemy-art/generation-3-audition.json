@@ -1,5 +1,6 @@
 {
   "ticket": 1523,
+  "catalogue": "normalized",
   "purpose": "Generation-three style audition: samples for the owner's review, not game assets (doc/alchemy-explorer.md, \"Assets from the audition\").",
   "endpoint": "https://api.pixellab.ai/v1/generate-image-pixflux",
   "model": "PixelLab Pixflux (v1 generate-image-pixflux)",

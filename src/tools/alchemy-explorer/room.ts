@@ -7,6 +7,7 @@
  */
 import { Gesture } from "@use-gesture/vanilla";
 import { loadMaterialDefinitions } from "../../alchemy/catalogue-sources";
+import { artworkPromptsFor, noArtworkPrompts, type ArtworkPromptLookup } from "./artwork-prompts";
 import { generationDepths, withinCutoff } from "../../alchemy/generation";
 import { buildRecipeGraph, subgraph, type RecipeGraph } from "../../alchemy/graph";
 import { layoutRecipeGraph } from "../../alchemy/layout";
@@ -57,6 +58,7 @@ export function explorerView(
   catalogue: Catalogue,
   cutoff: number | undefined,
   definitions: readonly AlchemyMaterialDefinition[] = [],
+  prompts: ArtworkPromptLookup = noArtworkPrompts,
 ): {
   graph: RecipeGraph;
   depths: ReturnType<typeof generationDepths>;
@@ -78,7 +80,7 @@ export function explorerView(
       }),
     ),
   );
-  const explorable = { catalogue, graph: whole, derived: inspector };
+  const explorable = { catalogue, graph: whole, derived: inspector, prompts };
   const total = `${whole.elements.length} elements, ${whole.recipes.length} recipes`;
   if (cutoff === undefined)
     return { graph: whole, depths, summary: `Whole graph: ${total}`, inspector, explorable };
@@ -325,7 +327,12 @@ export function createAlchemyExplorer(host: HTMLElement): AlchemyExplorer {
             summary,
             inspector: loaded,
             explorable,
-          } = explorerView(catalogue, config.cutoff, definitions);
+          } = explorerView(
+            catalogue,
+            config.cutoff,
+            definitions,
+            artworkPromptsFor(config.catalogue),
+          );
           model = loaded;
           providers = buildProviders(explorable);
           const layout = layoutRecipeGraph(graph, depths);
