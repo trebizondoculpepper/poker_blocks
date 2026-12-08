@@ -13,6 +13,7 @@ The first Alchemy milestone is a developer tool, not gameplay: an HTML dev mode 
 | #1520  | Material definitions: identity and default block artwork           | [Material definitions and artwork](#material-definitions-and-artwork)                                            |
 | #1527  | The shared Explorable capability, traversal and detail-page routes | [Explorable objects and detail pages](#explorable-objects-and-detail-pages)                                      |
 | #1540  | Shared icon resolution and catalogue-scoped artwork configuration  | [Shared icon resolution](#shared-icon-resolution-and-catalogue-scoped-artwork)                                   |
+| #1542  | Artwork prompts on developer material pages                        | [Artwork prompts on material pages](#artwork-prompts-on-material-pages)                                          |
 
 **Out of scope for this milestone:** gameplay, element sprites (#1499) and any production build. Base score and the node inspector were added by #1518; base score's effect on game scoring is still outside this page. These need their own design and documentation before implementation.
 
@@ -309,6 +310,33 @@ The traversal reads providers only, so it is tested with fixture providers and n
 **Icons.** `ExplorableEntry` gains an optional `icon`, set by a provider: see [Shared icon resolution](#shared-icon-resolution-and-catalogue-scoped-artwork) (#1540).
 
 **Out of scope.** Icons and artwork on detail pages (#1536), editing, search, and any production use. The renderer (#1528) is generic: it draws an `explore` result and knows no provider.
+
+## Artwork prompts on material pages
+
+#1542 shows, on a material's detail page, the appearance prompt the artwork workflow used for it, so artwork can be judged and re-prompted from the Explorer. It extends [Explorable objects and detail pages](#explorable-objects-and-detail-pages) and reads the prompts that #1522 and #1523 store.
+
+**Evidence (source audit of `main` after #1558).**
+
+- Prompts are stored once, in project-side artwork sets: `scripts/alchemy-art/<set>.json`, each with `materials: { <material id>: { prompt, seed } }` (`first-set` for the committed icons, `generation-3-audition` for the audition). `scripts/generate-alchemy-art.ts` sends `prompt` plus the set's shared style suffix, and records the full request beside the files in `provenance.json`.
+- The material provider (`src/tools/alchemy-explorer/material-explorable.ts`) builds a page's `fields` as label and value pairs, and the generic renderer draws whatever fields it gets without knowing the provider.
+- `src/tools/` is dev-only: production never imports `src/tools/alchemy-explorer/` ([Scene trait, lifecycle and mode](#scene-trait-lifecycle-and-mode)), and dev-only wiring elsewhere sits under `import.meta.env.DEV` (`src/game-modes.ts`).
+- Root-relative `import.meta.glob` paths already load files outside `src/` (the normalized catalogue, `src/alchemy/catalogue-sources.ts`).
+
+**The prompt lookup.** A dev-only module, `src/tools/alchemy-explorer/artwork-prompts.ts`, reads every artwork set with one eager `import.meta.glob("/scripts/alchemy-art/*.json")`, guarded by `import.meta.env.DEV` so that even an accidental import outside the tools contributes no prompts to a production bundle. A pure function turns the sets into a lookup, `artworkPrompts(id)`, returning `{ set, prompt }[]` for that material: one entry per set that has a prompt for it, in set-name order. The set name is the file name without extension. The prompt is the set's appearance text only, without the shared style suffix, which belongs to the set's style rather than the material.
+
+**On the page.** The material provider adds one field per entry, labelled `Artwork prompt (<set>)`, after its existing fields. A material with no prompt gets no extra field, and the rest of its page is unchanged. A failure to load the sets (for example a malformed file) leaves the lookup empty rather than breaking the page. The recipe provider, the inspector and the graph are unchanged.
+
+**What this does not do.**
+
+- **No copy of the prompts.** Nothing writes prompts into the catalogue, the material configuration, derived metadata or anything a player sees. The artwork sets stay the single source, so editing a set changes what the page shows.
+- **No identity checks.** The lookup is keyed by the opaque material id as data, like any registry lookup. No code branches on a material, set or provider name.
+- Out of scope: editing prompts from the Explorer, showing the generation request's other settings (they are in `provenance.json`), and prompts for recipes.
+
+| Piece                                | Where                                                      | Owns                                   |
+| ------------------------------------ | ---------------------------------------------------------- | -------------------------------------- |
+| Artwork sets (prompts, seeds, style) | `scripts/alchemy-art/*.json` (#1522, #1523)                | the one stored copy of each prompt     |
+| `artworkPrompts`                     | `src/tools/alchemy-explorer/artwork-prompts.ts` (dev-only) | loading the sets and the per-id lookup |
+| `Artwork prompt (<set>)` fields      | the material provider (`material-explorable.ts`)           | whether a material page shows a prompt |
 
 ## Layout and rendering
 
