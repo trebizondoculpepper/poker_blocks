@@ -194,7 +194,7 @@ Two developer modes show Alchemy materials on real blocks before the playable mo
 - **Lifecycle.** The room owns its renderer, DOM, listeners and animation frame. `hide` disposes them, and leaving and re-entering the mode builds it afresh with the default selection (the first material, ace of spades).
 - **Sounds.** Changing a selection plays `ui.click`, and the back link plays `ui.back`, reusing existing ids.
 
-**Verification.** A unit test drives the room's selection model: one dropdown change keeps the other two, and every material, rank and suit combination is offered. The test uses the committed `fixture` source, where `water` has a test asset and the other materials have none. A manual check in the browser, through the normal `?mode=dev0` entry, covers a material with an icon, the name fallback, rank and suit changes, and leaving and re-entering the mode.
+**Verification.** A unit test drives the room's selection model: one dropdown change keeps the other two, and every material, rank and suit combination is offered. The test uses the committed `fixture` source, where `water` has a test asset and the other materials have none. A manual check in the browser, through the normal `?mode=dev0` entry, covers materials with icons, rank and suit changes, and leaving and re-entering the mode. Every normalized material through generation six now has an icon (#1561), so the name fallback is verified on the fixture source: the room's test paints a fixture material without artwork through `rankSuitAndArtwork` and checks that its caption is drawn.
 
 **Out of scope.** The playable demo, scoring, and changes to the object browser.
 
