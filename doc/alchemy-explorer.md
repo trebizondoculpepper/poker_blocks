@@ -322,7 +322,11 @@ The traversal reads providers only, so it is tested with fixture providers and n
 - `src/tools/` is dev-only: production never imports `src/tools/alchemy-explorer/` ([Scene trait, lifecycle and mode](#scene-trait-lifecycle-and-mode)), and dev-only wiring elsewhere sits under `import.meta.env.DEV` (`src/game-modes.ts`).
 - Root-relative `import.meta.glob` paths already load files outside `src/` (the normalized catalogue, `src/alchemy/catalogue-sources.ts`).
 
-**The prompt lookup.** A dev-only module, `src/tools/alchemy-explorer/artwork-prompts.ts`, reads every artwork set with one eager glob, `import.meta.glob("/scripts/alchemy-art/*.json", { eager: true, import: "default" })`, guarded by `import.meta.env.DEV` so that even an accidental import outside the tools contributes no prompts to a production bundle. A pure function turns the sets into a lookup, `artworkPrompts(id)`, returning `{ set, prompt }[]` for that material: one entry per set that has a prompt for it, in set-name order. The set name is the file name without extension. The prompt is the set's appearance text only, without the shared style suffix, which belongs to the set's style rather than the material.
+**The prompt lookup.** A dev-only module, `src/tools/alchemy-explorer/artwork-prompts.ts`, reads every artwork set with one eager glob, `import.meta.glob("/scripts/alchemy-art/*.json", { eager: true, import: "default" })`, guarded by `import.meta.env.DEV` so that even an accidental import outside the tools contributes no prompts to a production bundle.
+
+**Prompts are scoped to a catalogue**, as material artwork configuration is ([Shared icon resolution](#shared-icon-resolution-and-catalogue-scoped-artwork)). Material ids are only meaningful within one catalogue source: the fixture's `water` is not the normalized catalogue's `water`, and the fixture's artwork is a test swatch. So each artwork set names the catalogue source its ids belong to, `catalogue: "<source name>"` (both current sets name `normalized`). A pure function, `artworkPromptsFor(source)`, turns the sets that name that source into a lookup returning `{ set, prompt }[]` for a material: one entry per such set that has a prompt for it, in set-name order. The set name is the file name without extension. The prompt is the set's appearance text only, without the shared style suffix, which belongs to the set's style rather than the material. Sets for other sources, or naming none, contribute nothing.
+
+**Wiring.** The panel already knows the source it loaded (the trait's `catalogue` configuration). It builds `artworkPromptsFor(source)` when the catalogue loads and puts it on the Explorable model as `prompts`, beside the catalogue, graph and derived metadata, and drops it with them. The material provider reads `model.prompts`. Nothing compares a source name to a literal: the name only selects the sets whose `catalogue` equals it, as data.
 
 **On the page.** The material provider adds one field per entry, labelled `Configured prompt (<set>)`, after its existing fields. It is the set's current prompt, which is what the next generation of that icon would send. The generator skips an icon whose file already exists, so after a set is edited the field can differ from the prompt that made the existing file; that request stays recorded in the set's `provenance.json`, which the page does not read. A material with no prompt gets no extra field, and the rest of its page is unchanged. A set without a well-formed `materials` table, or an entry whose `prompt` is not a string, contributes nothing rather than breaking the page. A set file that is not valid JSON is a build error, like any committed source file, so `npm run check` and CI catch it before it reaches anyone. The recipe provider, the inspector and the graph are unchanged.
 
@@ -332,11 +336,11 @@ The traversal reads providers only, so it is tested with fixture providers and n
 - **No identity checks.** The lookup is keyed by the opaque material id as data, like any registry lookup. No code branches on a material, set or provider name.
 - Out of scope: editing prompts from the Explorer, showing the generation request's other settings (they are in `provenance.json`), and prompts for recipes.
 
-| Piece                                | Where                                                      | Owns                                   |
-| ------------------------------------ | ---------------------------------------------------------- | -------------------------------------- |
-| Artwork sets (prompts, seeds, style) | `scripts/alchemy-art/*.json` (#1522, #1523)                | the one stored copy of each prompt     |
-| `artworkPrompts`                     | `src/tools/alchemy-explorer/artwork-prompts.ts` (dev-only) | loading the sets and the per-id lookup |
-| `Configured prompt (<set>)` fields   | the material provider (`material-explorable.ts`)           | whether a material page shows a prompt |
+| Piece                                                                 | Where                                                           | Owns                                                  |
+| --------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------- |
+| Artwork sets (catalogue, prompts, seeds, style)                       | `scripts/alchemy-art/*.json` (#1522, #1523)                     | the one stored copy of each prompt                    |
+| `artworkPromptsFor`                                                   | `src/tools/alchemy-explorer/artwork-prompts.ts` (dev-only)      | loading the sets and the per-catalogue, per-id lookup |
+| `prompts` on the Explorable model, `Configured prompt (<set>)` fields | the panel (`room.ts`) builds it; the material provider reads it | whether a material page shows a prompt                |
 
 ## Layout and rendering
 
