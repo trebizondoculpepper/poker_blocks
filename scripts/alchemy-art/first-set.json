@@ -1,0 +1,49 @@
+{
+  "ticket": 1522,
+  "endpoint": "https://api.pixellab.ai/v1/generate-image-pixflux",
+  "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+  "style": {
+    "suffix": "Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+    "image_size": { "width": 32, "height": 32 },
+    "no_background": true,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "text_guidance_scale": 8
+  },
+  "requirements": { "size": 32, "padding": 1, "corner": 3 },
+  "materials": {
+    "earth": {
+      "seed": 1522,
+      "prompt": "A rounded clod of rich brown soil with darker crumbs and a few small pebbles pressed into it. A tiny green sprout pokes out of the top."
+    },
+    "air": {
+      "seed": 1522,
+      "prompt": "Three pale blue and white curling wind swirls that loop around each other. The swirls are soft and airy, with light highlights along their curves."
+    },
+    "fire": {
+      "seed": 1522,
+      "prompt": "A single bright flame with a yellow core, orange body and red flickering tips. It glows warmly and narrows to a pointed top."
+    },
+    "water": {
+      "seed": 1522,
+      "prompt": "A single plump water droplet in clear blue with a white highlight on its upper left. Its rounded bottom is a deeper blue."
+    },
+    "dust": {
+      "seed": 1522,
+      "prompt": "A small hazy cloud of beige and grey dust with tiny specks scattered around its edges. Its puffs are soft and slightly translucent."
+    },
+    "energy": {
+      "seed": 1522,
+      "prompt": "A bright yellow lightning bolt crackling with small electric sparks. A pale glow surrounds its jagged zigzag shape."
+    },
+    "lava": {
+      "seed": 1522,
+      "prompt": "A rounded blob of molten lava with glowing orange and yellow cracks across a dark red crust. A few bright embers rise from its top."
+    },
+    "mud": {
+      "seed": 1522,
+      "prompt": "A wet, glossy puddle-shaped lump of dark brown mud with shiny highlights. A few drips and small bubbles sit on its surface."
+    }
+  }
+}

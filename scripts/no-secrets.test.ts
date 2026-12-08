@@ -7,7 +7,7 @@ import { describe, expect, it } from "vite-plus/test";
  * Credentials are never committed (#130): publishing keys live in GitHub Actions secrets, read
  * as `${{ secrets.NAME }}`. This fails if any tracked file assigns a value to one of them.
  */
-const secretNames = ["BUTLER_API_KEY", "ELEVENLABS_API_KEY"];
+const secretNames = ["BUTLER_API_KEY", "ELEVENLABS_API_KEY", "PIXELLAB_API_KEY"];
 const root = resolve(import.meta.dirname, "..");
 const textFiles = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
   .split("\n")
