@@ -46,6 +46,14 @@ export type CardFaceOptions = {
    * whatever the card face paints, in its suit's tone. Omitted or null: no label.
    */
   bonus?: AcquiredBonusDescriptor | null;
+  /**
+   * The material's own artwork (#1565; doc/alchemy-poker.md, "Prototype playfield materials and
+   * card faces"), from its definition's `cardArtwork`: painted by a card face that shows
+   * artwork. Faces that don't show artwork ignore it.
+   */
+  artwork?: FaceArt["paint"];
+  /** The material's display name, shown in place of absent artwork by a face that shows artwork. */
+  caption?: string;
 };
 
 /** Paints a card's identity on a face; registered by name in `cardFaces`. */
@@ -83,6 +91,65 @@ cardFaces.register("rankAndSuit", (identity, options) => {
   };
 });
 cardFaces.register("concealed", () => () => {});
+
+/**
+ * Where a material's artwork sits (#1565): the face's upper right, clear of the rank and suit
+ * column (which ends at `inset + suit` = 0.44) and of the acquired-bonus label bottom-right.
+ * Fractions of the face: left, top and side.
+ */
+export const artworkBox = { left: 0.46, top: 0.08, size: 0.46 };
+
+/** The caption's largest and smallest type, as fractions of the face. */
+const captionType = { largest: 0.12, smallest: 0.05 };
+
+/** Breaks a caption into at most two lines at the space nearest its middle. */
+function captionLines(caption: string): string[] {
+  const spaces = [...caption.matchAll(/ /g)].map(({ index }) => index);
+  const middle = caption.length / 2;
+  const split = spaces.sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle))[0];
+  return split === undefined ? [caption] : [caption.slice(0, split), caption.slice(split + 1)];
+}
+
+/** Paints the caption centred in the artwork box, scaled down until every line fits. */
+function paintCaption(g: CanvasRenderingContext2D, pen: FacePen, caption: string, tone: InkTone) {
+  const size = 256;
+  const box = artworkBox.size * size;
+  const lines = captionLines(caption);
+  let type = captionType.largest * size;
+  const fits = () => {
+    g.font = `bold ${Math.round(type)}px system-ui, sans-serif`;
+    return lines.every((line) => g.measureText(line).width <= box);
+  };
+  while (!fits() && type > captionType.smallest * size) type -= 1;
+  g.fillStyle = pen(tone);
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  const centreX = (artworkBox.left + artworkBox.size / 2) * size;
+  const centreY = (artworkBox.top + artworkBox.size / 2) * size;
+  lines.forEach((line, index) =>
+    g.fillText(line, centreX, centreY + (index - (lines.length - 1) / 2) * type * 1.1),
+  );
+}
+
+/**
+ * Rank and suit as `rankAndSuit` prints them, with the material's artwork fitted into the
+ * artwork box, or its name there when it has no artwork (#1565).
+ */
+cardFaces.register("rankSuitAndArtwork", (identity, options) => {
+  const rankAndSuit = cardFaces.get("rankAndSuit")(identity, options);
+  const { artwork, caption = "" } = options;
+  return (g, pen) => {
+    const size = 256;
+    if (artwork) {
+      g.save();
+      g.translate(artworkBox.left * size, artworkBox.top * size);
+      g.scale(artworkBox.size, artworkBox.size);
+      artwork(g, pen);
+      g.restore();
+    } else paintCaption(g, pen, caption, identity.suit.tone);
+    rankAndSuit(g, pen);
+  };
+});
 
 /** A card's face art, painted by its card face (rank above suit unless the options say otherwise). */
 export function cardFaceArt(identity: IdentityTrait, options: CardFaceOptions = {}): FaceArt {

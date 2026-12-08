@@ -34,6 +34,7 @@ import {
   waterLitre,
 } from "./physical-mass";
 import type { ChopSettings } from "./visual/chopped-geometry";
+import type { FaceArt } from "./visual/face-art";
 import type { Lettering } from "./visual/lettering";
 import { Registry } from "./core/registry";
 import type {
@@ -91,6 +92,12 @@ export type MaterialDefinition = {
    * (src/visual/face-art.ts). Omitted: `rankAndSuit`. Letter and word blocks don't use it.
    */
   cardFace?: string;
+  /**
+   * The material's own card artwork (#1565; doc/alchemy-poker.md, "Prototype playfield materials
+   * and card faces"): passed to its card face with `cardFace`. `paint` is omitted when the
+   * material has no artwork, and the face shows `caption`, its display name, instead.
+   */
+  cardArtwork?: { paint?: FaceArt["paint"]; caption: string };
   traits: { transparent?: Record<string, never>; resistant?: ResistantTrait };
   /**
    * Traits a card must already carry to wear this material (#1421): a wrapper's material needs
@@ -1784,6 +1791,14 @@ export function getMaterialDefinition(kind: BlockMaterial): MaterialDefinition {
   const definition = materialRegistry.get(kind);
   if (!definition) throw new Error(`Unknown material: ${kind}`);
   return definition;
+}
+
+/**
+ * Whether a material can be looked up: a built-in one, or one a mode's preparation or a developer
+ * tool installed (#1534). A saved card's material must be one of these to restore.
+ */
+export function isInstalledMaterial(id: string): boolean {
+  return materialRegistry.has(id);
 }
 
 export function materialOf(block: CardBlock): BlockMaterial {

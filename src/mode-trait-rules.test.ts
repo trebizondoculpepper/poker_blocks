@@ -21,6 +21,13 @@ describe("mode traits shape the run's rules (#36)", () => {
     expect(rules.stockShop).toBeTypeOf("function");
   });
 
+  it("replaces the won-stage grants with the mode's own: the Alchemy prototype pays no Present (#1570 review)", () => {
+    expect(demoRunRules.stageWonGrants?.length).toBeGreaterThan(0);
+    expect(baseRunRules({ traits: { ...traits, stageWonGrants: [] } }).stageWonGrants).toEqual([]);
+    expect(baseRunRules(gameModeFor("dev24")).stageWonGrants).toEqual([]);
+    expect(baseRunRules(gameModeFor("game")).stageWonGrants).toBe(demoRunRules.stageWonGrants);
+  });
+
   it("adds nothing for a mode without those traits", () => {
     expect(
       baseRunRules({ traits: { save: traits.save, onLoad: "title", music: traits.music } }),

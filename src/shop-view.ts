@@ -187,6 +187,8 @@ function cardCube(block: CardBlock): OfferCube {
   const appearance = createBlockAppearance(
     blockFaceArt(block, {
       face: look.cardFace,
+      artwork: look.cardArtwork?.paint,
+      caption: look.cardArtwork?.caption,
       bonus: acquiredBonusDescriptor(block),
     }),
     look,

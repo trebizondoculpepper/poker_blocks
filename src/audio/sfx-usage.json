@@ -367,8 +367,9 @@
     }
   },
   "material.attach.wood": {
-    "uses": 1,
+    "uses": 3,
     "files": {
+      "game-modes.ts": 2,
       "materials.ts": 1
     }
   },
