@@ -4,14 +4,21 @@
   "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
   "style": {
     "suffix": "Simple centered game icon on a transparent background, with empty space around it and clear corners.",
-    "image_size": { "width": 32, "height": 32 },
+    "image_size": {
+      "width": 32,
+      "height": 32
+    },
     "no_background": true,
     "outline": "single color black outline",
     "shading": "medium shading",
     "detail": "medium detail",
     "text_guidance_scale": 8
   },
-  "requirements": { "size": 32, "padding": 1, "corner": 3 },
+  "requirements": {
+    "size": 32,
+    "padding": 1,
+    "corner": 3
+  },
   "materials": {
     "earth": {
       "seed": 1522,
@@ -45,5 +52,6 @@
       "seed": 1522,
       "prompt": "A wet, glossy puddle-shaped lump of dark brown mud with shiny highlights. A few drips and small bubbles sit on its surface."
     }
-  }
+  },
+  "output": "src/assets/alchemy"
 }

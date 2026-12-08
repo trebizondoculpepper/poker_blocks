@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
   centreSprite,
+  contactSheet,
   decodePng,
   encodePng,
   opaqueBounds,
@@ -54,5 +55,17 @@ describe("alchemy artwork helpers (#1522)", () => {
     expect(spriteProblems({ width: 8, height: 8, pixels: new Uint8Array(256) }, needs)).toEqual([
       "is fully transparent",
     ]);
+  });
+
+  it("lays sprites out on a grid, enlarged, over a checkerboard", () => {
+    const sheet = contactSheet([block(2, 2, 5, 5), block(0, 0, 7, 7), block(3, 3, 3, 3)], 2, 2);
+    expect([sheet.width, sheet.height]).toEqual([40, 40]);
+    const at = (x: number, y: number) => [
+      ...sheet.pixels.subarray((y * 40 + x) * 4, (y * 40 + x) * 4 + 4),
+    ];
+    expect(at(2 + 4, 2 + 4)).toEqual([200, 30, 30, 255]); // first sprite, inside its block
+    expect(at(2, 2)[3]).toBe(255); // transparent pixel shows the opaque background
+    expect(at(2, 2)[0]).not.toBe(200);
+    expect(at(22, 2)).toEqual([200, 30, 30, 255]); // second sprite, top-left
   });
 });

@@ -213,3 +213,36 @@ export function spriteProblems(sprite: Sprite, needs: SpriteRequirements): strin
   }
   return problems;
 }
+
+/**
+ * Lays sprites out in a grid for review: each enlarged by `scale` (nearest neighbour) on a light
+ * checkerboard that shows transparency, with a gap of `scale` pixels around every cell.
+ */
+export function contactSheet(sprites: readonly Sprite[], columns: number, scale: number): Sprite {
+  const cellWidth = Math.max(...sprites.map(({ width }) => width)) * scale + scale * 2;
+  const cellHeight = Math.max(...sprites.map(({ height }) => height)) * scale + scale * 2;
+  const width = cellWidth * Math.min(columns, sprites.length);
+  const height = cellHeight * Math.ceil(sprites.length / columns);
+  const pixels = new Uint8Array(width * height * 4);
+  for (let i = 0; i < width * height; i++) {
+    const shade = (((i % width) >> 3) + (Math.floor(i / width) >> 3)) % 2 ? 205 : 235;
+    pixels.set([shade, shade, shade, 255], i * 4);
+  }
+  sprites.forEach((sprite, n) => {
+    const left = (n % columns) * cellWidth + scale;
+    const top = Math.floor(n / columns) * cellHeight + scale;
+    for (let y = 0; y < sprite.height * scale; y++) {
+      for (let x = 0; x < sprite.width * scale; x++) {
+        const from = (Math.floor(y / scale) * sprite.width + Math.floor(x / scale)) * 4;
+        const alpha = sprite.pixels[from + 3] / 255;
+        const to = ((top + y) * width + left + x) * 4;
+        for (let channel = 0; channel < 3; channel++) {
+          pixels[to + channel] = Math.round(
+            sprite.pixels[from + channel] * alpha + pixels[to + channel] * (1 - alpha),
+          );
+        }
+      }
+    }
+  });
+  return { width, height, pixels };
+}

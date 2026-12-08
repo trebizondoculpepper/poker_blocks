@@ -2,16 +2,17 @@
 // under src/assets/alchemy/ with their provenance, so builds and CI never call PixelLab.
 //
 //   npm run alchemy:art -- --list                 # show which configured icons are missing
+//   npm run alchemy:art -- --set generation-3-audition --list  # another set in scripts/alchemy-art/
 //   npm run alchemy:art -- --check                # verify every committed icon, no network
 //   PIXELLAB_API_KEY=... npm run alchemy:art      # generate missing icons only
 //   PIXELLAB_API_KEY=... npm run alchemy:art -- --force energy   # regenerate these ids
 //   PIXELLAB_API_KEY=... npm run alchemy:art -- --seed 7 energy  # retry with another seed
 //
-// Prompts, seeds and shared style settings live in scripts/alchemy-art/first-set.json, keyed by
-// material id, outside the runtime build. The asset key of each file is its material id. A
+// Each set (scripts/alchemy-art/<set>.json, default first-set) holds prompts and seeds keyed by
+// material id, its shared style settings and its output folder, outside the runtime build. The asset key of each file is its material id. A
 // generated sprite is moved by whole pixels to centre it, then checked for transparency, edge
 // padding and clear corners; a sprite that fails is not written.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   centreSprite,
@@ -27,26 +28,30 @@ type ArtSet = {
   readonly model: string;
   readonly style: { readonly suffix: string } & Record<string, unknown>;
   readonly requirements: SpriteRequirements;
+  /** The folder, from the repository root, that receives the PNGs and provenance.json. */
+  readonly output: string;
   readonly materials: Record<string, { readonly prompt: string; readonly seed: number }>;
 };
 type Provenance = Record<string, Record<string, unknown>>;
-
-const root = join(import.meta.dirname, "..");
-const outputDir = join(root, "src", "assets", "alchemy");
-const provenancePath = join(outputDir, "provenance.json");
-const artSet: ArtSet = JSON.parse(
-  readFileSync(join(import.meta.dirname, "alchemy-art", "first-set.json"), "utf8"),
-);
-const provenance: Provenance = existsSync(provenancePath)
-  ? JSON.parse(readFileSync(provenancePath, "utf8"))
-  : {};
 
 const args = process.argv.slice(2);
 const option = (name: string) => {
   const at = args.indexOf(name);
   return at < 0 ? undefined : args.splice(at, 2)[1];
 };
+const setName = option("--set") ?? "first-set";
 const seedOverride = option("--seed");
+const root = join(import.meta.dirname, "..");
+const artSet: ArtSet = JSON.parse(
+  readFileSync(join(import.meta.dirname, "alchemy-art", `${setName}.json`), "utf8"),
+);
+const outputDir = join(root, artSet.output);
+const provenancePath = join(outputDir, "provenance.json");
+mkdirSync(outputDir, { recursive: true });
+const provenance: Provenance = existsSync(provenancePath)
+  ? JSON.parse(readFileSync(provenancePath, "utf8"))
+  : {};
+
 const flags = new Set(args.filter((arg) => arg.startsWith("--")));
 const wanted = new Set(args.filter((arg) => !arg.startsWith("--")));
 const unknown = [...wanted].filter((id) => !(id in artSet.materials));
@@ -112,6 +117,7 @@ for (const id of jobs) {
   provenance[id] = {
     file: `${id}.png`,
     material: id,
+    set: setName,
     ticket: artSet.ticket,
     source: "generated",
     model: artSet.model,
