@@ -6,7 +6,7 @@
 import type { GameMode, ModeTraits } from "./game-modes";
 import { demoRunRules, type RunRules } from "./run-rules";
 import { shopPreviewState } from "./shop-stock";
-import { alchemyRecipeSource } from "./alchemy/mode-materials";
+import { alchemyRecipeSource } from "./alchemy/recipe-source";
 
 type TraitRules = {
   [Name in keyof ModeTraits]?: (rules: RunRules, config: NonNullable<ModeTraits[Name]>) => RunRules;

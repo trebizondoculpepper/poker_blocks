@@ -9,7 +9,8 @@ import { loadRun, saveRun, type SaveStorage } from "../save";
 import { prepareMode } from "../mode-preparations";
 import { Randomizer } from "../random";
 import type { RunRules } from "../run-rules";
-import { alchemyRecipeSource, type AlchemyMaterialsTrait } from "./mode-materials";
+import type { AlchemyMaterialsTrait } from "./mode-materials";
+import { alchemyRecipeSource } from "./recipe-source";
 import { alchemyPlayfieldId } from "./playfield-materials";
 import { recipeSources } from "./recipe-step";
 
@@ -36,9 +37,13 @@ const id = (material: string) => alchemyPlayfieldId("fixture", material);
 // A fake decoder: the fixture's one test asset decodes to a stand-in image.
 const decoded = { width: 32, height: 32 } as unknown as CanvasImageSource;
 
+// Two overlapping requests, as two quick resets make: both await the one installation.
 const prepared = (async () => {
   const { prepareAlchemyMaterials } = await import("./mode-materials");
-  await prepareAlchemyMaterials(trait, async () => decoded);
+  await Promise.all([
+    prepareAlchemyMaterials(trait, async () => decoded),
+    prepareAlchemyMaterials(trait, async () => decoded),
+  ]);
 })();
 
 const card = (rank: string, suit: string, material: BlockMaterial): CardBlock =>

@@ -918,7 +918,13 @@ export type ModeTraits = {
    * Listed by the developer console under this name (`reset dev2`), and linked by it in
    * the URL (`?mode=dev2`). Modes without it are not listed.
    */
-  console?: { name: string };
+  console?: {
+    name: string;
+    /** The room's number in the developer room index (`/dev.html`, #1564). */
+    room: number;
+    /** One short sentence on what the room is for, shown by the index. */
+    description: string;
+  };
   /** A fresh run is started on load when this URL parameter is "true"; it is then removed. */
   restartable?: { param: string };
   /**
@@ -1135,7 +1141,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev-run" },
-            console: { name: "dev0" },
+            console: {
+              name: "dev0",
+              room: 0,
+              description:
+                "Material audition: one turning block of a chosen Alchemy material, rank and suit.",
+            },
             music: { style: "quiet" },
             alchemyMaterials: alchemyPrototypeMaterials,
           },
@@ -1157,7 +1168,12 @@ const gameModes: GameMode[] = [
     traits: {
       onLoad: "newRun",
       save: { key: "poker-blocks.dev1-run" },
-      console: { name: "dev1" },
+      console: {
+        name: "dev1",
+        room: 1,
+        description:
+          "Sandbox play that opens with a block of every registered material on the field.",
+      },
       restartable: { param: "restart" },
       music: { style: "quiet" },
     },
@@ -1176,7 +1192,11 @@ const gameModes: GameMode[] = [
     traits: {
       onLoad: "resume",
       save: { key: "poker-blocks.dev2-run" },
-      console: { name: "dev2" },
+      console: {
+        name: "dev2",
+        room: 2,
+        description: "Endless play with the material deck and two starting passives in the rack.",
+      },
       restartable: { param: "restart" },
       passiveRack: { ...defaultPassiveRack },
       music: { style: "quiet" },
@@ -1192,7 +1212,11 @@ const gameModes: GameMode[] = [
     traits: {
       onLoad: "resume",
       save: { key: "poker-blocks.dev3-run" },
-      console: { name: "dev3" },
+      console: {
+        name: "dev3",
+        room: 3,
+        description: "Opens in a stocked shop with five coins, for trying purchases.",
+      },
       restartable: { param: "restart" },
       passiveRack: { ...defaultPassiveRack },
       shop: { ...defaultShop },
@@ -1200,7 +1224,7 @@ const gameModes: GameMode[] = [
     },
   },
   {
-    // Destruction sandbox: a mixed-material structure in which about half the blocks are
+    // Destruction test: a mixed-material structure in which about half the blocks are
     // destructible; double-click one to destroy it. Destroyed blocks leave gaps.
     id: "dev4",
     scenes: composeScenes("dev4", [
@@ -1218,7 +1242,12 @@ const gameModes: GameMode[] = [
     traits: {
       onLoad: "resume",
       save: { key: "poker-blocks.dev4-run" },
-      console: { name: "dev4" },
+      console: {
+        name: "dev4",
+        room: 4,
+        description:
+          "Destruction test: double-click a destructible block in a mixed structure to destroy it.",
+      },
       restartable: { param: "restart" },
       music: { style: "quiet" },
     },
@@ -1243,7 +1272,12 @@ const gameModes: GameMode[] = [
     traits: {
       onLoad: "resume",
       save: { key: "poker-blocks.dev5-run" },
-      console: { name: "dev5" },
+      console: {
+        name: "dev5",
+        room: 5,
+        description:
+          "HUD style audition: switch the gameplay and shop overlays between candidate styles.",
+      },
       restartable: { param: "restart" },
       passiveRack: { ...defaultPassiveRack },
       shop: { ...defaultShop },
@@ -1264,7 +1298,12 @@ const gameModes: GameMode[] = [
     traits: {
       onLoad: "newRun",
       save: { key: "poker-blocks.dev6-run" },
-      console: { name: "dev6" },
+      console: {
+        name: "dev6",
+        room: 6,
+        description:
+          "Sandbox play with every card made of custard, to watch it settle as the structure turns.",
+      },
       restartable: { param: "restart" },
       music: { style: "quiet" },
     },
@@ -1283,7 +1322,11 @@ const gameModes: GameMode[] = [
     traits: {
       onLoad: "title",
       save: { key: "poker-blocks.dev7-run" },
-      console: { name: "dev7" },
+      console: {
+        name: "dev7",
+        room: 7,
+        description: "The title’s attract sequence with live tuning sliders.",
+      },
       music: { style: "ordinary" },
     },
   },
@@ -1303,7 +1346,11 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev8-run" },
-            console: { name: "dev8" },
+            console: {
+              name: "dev8",
+              room: 8,
+              description: "The shop balance editor.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1320,7 +1367,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev9-run" },
-            console: { name: "dev9" },
+            console: {
+              name: "dev9",
+              room: 9,
+              description:
+                "Object browser: every game object by category, with a preview and its properties.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1340,7 +1392,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "newRun",
             save: { key: "poker-blocks.dev10-run" },
-            console: { name: "dev10" },
+            console: {
+              name: "dev10",
+              room: 10,
+              description:
+                "Drag-and-drop debugging: endless play with an action history and a live model/field check.",
+            },
             restartable: { param: "restart" },
             music: { style: "quiet" },
           },
@@ -1356,7 +1413,11 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev11-run" },
-            console: { name: "dev11" },
+            console: {
+              name: "dev11",
+              room: 11,
+              description: "The block title bouncing to the title music over the flying blocks.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1373,7 +1434,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev12-run" },
-            console: { name: "dev12" },
+            console: {
+              name: "dev12",
+              room: 12,
+              description:
+                "Block designer: letter-block materials and fonts, with a copyable config export.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1413,7 +1479,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev13-run" },
-            console: { name: "dev13" },
+            console: {
+              name: "dev13",
+              room: 13,
+              description:
+                "The menu items as word cubes, auditioned before the real menus move to blocks.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1446,7 +1517,11 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev14-run" },
-            console: { name: "dev14" },
+            console: {
+              name: "dev14",
+              room: 14,
+              description: "The game’s dialogs as springy rows of word cubes, cycling.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1463,7 +1538,11 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev15-run" },
-            console: { name: "dev15" },
+            console: {
+              name: "dev15",
+              room: 15,
+              description: "Glass, refractive water and a fading film, measured against custard.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1499,7 +1578,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev16-run" },
-            console: { name: "dev16" },
+            console: {
+              name: "dev16",
+              room: 16,
+              description:
+                "Profiler: what each visual costs to draw, measured and exported as JSON.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1534,7 +1618,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev17-run" },
-            console: { name: "dev17" },
+            console: {
+              name: "dev17",
+              room: 17,
+              description:
+                "Transparent looks side by side: one collection in crystal or water optics.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1570,7 +1659,11 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev18-run" },
-            console: { name: "dev18" },
+            console: {
+              name: "dev18",
+              room: 18,
+              description: "The unattended profiler run that npm run profile collects.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1613,7 +1706,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "newRun",
             save: { key: "poker-blocks.dev19-run" },
-            console: { name: "dev19" },
+            console: {
+              name: "dev19",
+              room: 19,
+              description:
+                "Smoke and dust audition: an endless table of fire-with-smoke and earth-with-dust cards.",
+            },
             restartable: { param: "restart" },
             music: { style: "quiet" },
           },
@@ -1649,7 +1747,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "newRun",
             save: { key: "poker-blocks.dev20-run" },
-            console: { name: "dev20" },
+            console: {
+              name: "dev20",
+              room: 20,
+              description:
+                "Modifier trial room: endless play with seeded scenarios for provisional trial passives.",
+            },
             restartable: { param: "restart" },
             music: { style: "quiet" },
           },
@@ -1677,7 +1780,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev21-run" },
-            console: { name: "dev21" },
+            console: {
+              name: "dev21",
+              room: 21,
+              description:
+                "The Flame Bench: regular and aggressive flames and the lantern, each tuned on its own.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1699,7 +1807,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "resume",
             save: { key: "poker-blocks.dev22-run" },
-            console: { name: "dev22" },
+            console: {
+              name: "dev22",
+              room: 22,
+              description:
+                "The real-trigger fixture: Dev detonators, ordinary victims and resistant survivors.",
+            },
             restartable: { param: "restart" },
             music: { style: "quiet" },
           },
@@ -1728,7 +1841,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "scene",
             save: { key: "poker-blocks.dev23-run" },
-            console: { name: "dev23" },
+            console: {
+              name: "dev23",
+              room: 23,
+              description:
+                "The Alchemy Explorer: the recipe graph of the local normalized catalogue.",
+            },
             music: { style: "quiet" },
           },
         } satisfies GameMode,
@@ -1762,7 +1880,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "resume",
             save: { key: "poker-blocks.dev24-run" },
-            console: { name: "dev24" },
+            console: {
+              name: "dev24",
+              room: 24,
+              description:
+                "Alchemy Poker prototype: a playable run with the normalized catalogue's materials through generation six.",
+            },
             restartable: { param: "restart" },
             music: { style: "ordinary" },
             alchemyMaterials: alchemyPrototypeMaterials,
