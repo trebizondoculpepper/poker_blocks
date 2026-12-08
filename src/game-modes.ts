@@ -1146,7 +1146,7 @@ const gameModes: GameMode[] = [
       console: {
         name: "dev2",
         room: 2,
-        description: "Sandbox play with the material deck and two starting passives in the rack.",
+        description: "Endless play with the material deck and two starting passives in the rack.",
       },
       restartable: { param: "restart" },
       passiveRack: { ...defaultPassiveRack },
@@ -1175,7 +1175,7 @@ const gameModes: GameMode[] = [
     },
   },
   {
-    // Destruction sandbox: a mixed-material structure in which about half the blocks are
+    // Destruction test: a mixed-material structure in which about half the blocks are
     // destructible; double-click one to destroy it. Destroyed blocks leave gaps.
     id: "dev4",
     scenes: composeScenes("dev4", [
@@ -1197,7 +1197,7 @@ const gameModes: GameMode[] = [
         name: "dev4",
         room: 4,
         description:
-          "Destruction sandbox: double-click a destructible block in a mixed structure to destroy it.",
+          "Destruction test: double-click a destructible block in a mixed structure to destroy it.",
       },
       restartable: { param: "restart" },
       music: { style: "quiet" },
@@ -1347,7 +1347,7 @@ const gameModes: GameMode[] = [
               name: "dev10",
               room: 10,
               description:
-                "Drag-and-drop debugging: sandbox play with an action history and a live model/field check.",
+                "Drag-and-drop debugging: endless play with an action history and a live model/field check.",
             },
             restartable: { param: "restart" },
             music: { style: "quiet" },
@@ -1702,7 +1702,7 @@ const gameModes: GameMode[] = [
               name: "dev20",
               room: 20,
               description:
-                "Modifier trial room: sandbox play with seeded scenarios for provisional trial passives.",
+                "Modifier trial room: endless play with seeded scenarios for provisional trial passives.",
             },
             restartable: { param: "restart" },
             music: { style: "quiet" },

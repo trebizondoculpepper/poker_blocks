@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
-import { developerModes } from "../../game-modes";
+import { developerModes, gameModeFor } from "../../game-modes";
 import { consoleListedModes, devRoomEntries } from "./entries";
 
 const gameUrl = "http://localhost:5173/game/";
@@ -24,6 +24,8 @@ describe("developer room index (#1564)", () => {
       const console = mode.traits.console;
       expect(console?.description.trim()).not.toBe("");
       expect(console?.name).toBe(`dev${console?.room}`);
+      // The index link opens this mode: its console name resolves to it.
+      expect(gameModeFor(console!.name)).toBe(mode);
     }
   });
 
