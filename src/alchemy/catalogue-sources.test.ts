@@ -7,6 +7,8 @@ import {
 } from "./catalogue-sources";
 import { alchemyFixture } from "./fixture";
 import { buildRecipeGraph } from "./graph";
+import { alchemyAsset } from "./assets";
+import { materialArtworkProviders } from "../visual/material-artwork";
 
 /** Whether this checkout has produced the Git-ignored normalized catalogue (#1498). */
 const normalizedAvailable =
@@ -40,6 +42,29 @@ describe("Alchemy catalogue sources (#1500)", () => {
     const refusal = await loadCatalogue("test-invalid").catch((error: unknown) => error);
     expect(refusal).toBeInstanceOf(CatalogueRefused);
     expect((refusal as CatalogueRefused).problems).toEqual(["unknown starter aether"]);
+  });
+
+  it("configures the normalized catalogue's artwork with committed assets (#1554)", () => {
+    const materials = catalogueSources.get("normalized").materials ?? [];
+    expect(materials.map(({ id }) => id)).toEqual([
+      "earth",
+      "air",
+      "fire",
+      "water",
+      "dust",
+      "energy",
+      "lava",
+      "mud",
+    ]);
+    const missing = materials.flatMap(({ artwork }) =>
+      artwork
+        ? materialArtworkProviders
+            .get(artwork.provider)
+            .assets(artwork.config)
+            .filter((key) => !alchemyAsset(key))
+        : [],
+    );
+    expect(missing).toEqual([]);
   });
 
   // Runs only where `npm run alchemy:acquire && npm run alchemy:normalize` has been run: the
