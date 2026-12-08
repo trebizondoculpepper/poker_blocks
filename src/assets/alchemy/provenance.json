@@ -1,0 +1,210 @@
+{
+  "earth": {
+    "file": "earth.png",
+    "material": "earth",
+    "ticket": 1522,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A rounded clod of rich brown soil with darker crumbs and a few small pebbles pressed into it. A tiny green sprout pokes out of the top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1522
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:08:15.307Z"
+  },
+  "air": {
+    "file": "air.png",
+    "material": "air",
+    "ticket": 1522,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "Three pale blue and white curling wind swirls that loop around each other. The swirls are soft and airy, with light highlights along their curves. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1522
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:08:32.259Z"
+  },
+  "fire": {
+    "file": "fire.png",
+    "material": "fire",
+    "ticket": 1522,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single bright flame with a yellow core, orange body and red flickering tips. It glows warmly and narrows to a pointed top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1522
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:08:53.812Z"
+  },
+  "water": {
+    "file": "water.png",
+    "material": "water",
+    "ticket": 1522,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single plump water droplet in clear blue with a white highlight on its upper left. Its rounded bottom is a deeper blue. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1522
+    },
+    "centringShift": [0, 1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:09:07.449Z"
+  },
+  "dust": {
+    "file": "dust.png",
+    "material": "dust",
+    "ticket": 1522,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small hazy cloud of beige and grey dust with tiny specks scattered around its edges. Its puffs are soft and slightly translucent. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1522
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:09:18.712Z"
+  },
+  "energy": {
+    "file": "energy.png",
+    "material": "energy",
+    "ticket": 1522,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bright yellow lightning bolt crackling with small electric sparks. A pale glow surrounds its jagged zigzag shape. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1522
+    },
+    "centringShift": [-1, -1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:09:32.573Z"
+  },
+  "lava": {
+    "file": "lava.png",
+    "material": "lava",
+    "ticket": 1522,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A rounded blob of molten lava with glowing orange and yellow cracks across a dark red crust. A few bright embers rise from its top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1522
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:09:45.396Z"
+  },
+  "mud": {
+    "file": "mud.png",
+    "material": "mud",
+    "ticket": 1522,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A wet, glossy puddle-shaped lump of dark brown mud with shiny highlights. A few drips and small bubbles sit on its surface. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1522
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:10:00.662Z"
+  }
+}
