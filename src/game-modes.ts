@@ -1,3 +1,4 @@
+import type { StageGrant } from "./stage-rewards";
 import type { PlayfieldRockingConfig } from "./playfield-rocking";
 import type { ShopOfferPresentationConfig } from "./shop-offer-presentation";
 import type { DropTargetGuideConfig } from "./visual/drop-target-guide";
@@ -928,6 +929,12 @@ export type ModeTraits = {
    */
   alchemyMaterials?: AlchemyMaterialsTrait;
   /**
+   * The grants a won stage pays, replacing the demo rules' Present (#651) for this mode's runs
+   * (src/mode-trait-rules.ts). An empty list pays none: the Alchemy prototype keeps Present rules
+   * out of its first slice (#1534; doc/alchemy-poker.md, "Shop, money and Presents").
+   */
+  stageWonGrants?: readonly StageGrant[];
+  /**
    * What a fresh page load does: show the `title` screen, deal a `newRun`, or `resume` the
    * mode's saved run when it has one. Configuration, not a flag: `onLoadHandlers` in
    * src/game-run-controller.ts dispatches it through a table, so no code asks which mode it is.
@@ -1847,6 +1854,7 @@ const gameModes: GameMode[] = [
             },
             restartable: { param: "restart" },
             music: { style: "ordinary" },
+            stageWonGrants: [],
             alchemyMaterials: {
               catalogue: "normalized",
               cutoff: defaultGenerationCutoff,

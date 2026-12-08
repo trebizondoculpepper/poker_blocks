@@ -22,6 +22,8 @@ export const modeTraitRules: TraitRules = {
     // The plain configuration it is built from, for exports to record (#934).
     policies: { ...rules.policies, stockShop: { shop } },
   }),
+  /** A won stage pays the trait's grants instead of the demo rules' (none when it is empty). */
+  stageWonGrants: (rules, grants) => ({ ...rules, stageWonGrants: grants }),
   /**
    * The Alchemy recipe step runs first after scoring (doc/alchemy-poker.md, "Post-scoring recipe
    * step"), with the recipes the trait's preparation registered for its catalogue.
