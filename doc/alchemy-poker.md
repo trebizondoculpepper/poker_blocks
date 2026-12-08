@@ -165,6 +165,39 @@ An acquired-bonus label still takes the bottom-right, clear of the box.
 
 **Out of scope.** The separate game demo mode, distribution and the catalogue licence (#1515), shop and Present rules, how base score enters scoring, and per-material behaviour.
 
+## Developer previews
+
+Two developer modes show Alchemy materials on real blocks before the playable mode is tuned. Both compose the `alchemyMaterials` mode trait (#1534, [Prototype playfield materials and card faces](#prototype-playfield-materials-and-card-faces-1565)), so the materials they show are the installed, neutral playfield materials with the `rankSuitAndArtwork` face. Neither adds a renderer contract.
+
+### Dev Zero: single-block material audition (#1562)
+
+**Evidence (source audit of `main` after #1567).**
+
+- The object browser (`src/tools/object-browser.ts`, dev9) already draws one turning block with the game's own renderer: `createBlockAppearance(cardFaceArt(...), definition, size)` on its own `THREE.WebGLRenderer`, turned by `createPreviewRotation` (`src/tools/preview-rotation.ts`, a turntable with a configurable speed) on `requestAnimationFrame`.
+- Developer rooms are scene traits whose behaviour shows and hides a room (`devObjectBrowser` in `src/scene-behaviours.ts`), built lazily through `lazyRoom` (`src/tools/lazy-room.ts`), so a hidden room holds no WebGL context.
+- `standardDeck` (`src/cards.ts`) holds every supported rank and suit. `blockFaceArt` with `face`, `artwork` and `caption` from the card's look paints the face. `cardLook` returns the card's installed `MaterialDefinition`.
+
+**Composition.** Dev Zero (`dev0`) is replaced:
+
+- It composes the `alchemyMaterials` trait with the same configuration as the playable prototype, so its materials are installed before it opens.
+- `onLoad: "scene"`, so no run is created.
+- Its start scene, `material-audition`, carries a dev scene trait, `devMaterialAudition: { catalogue, backTo }`. The trait's behaviour shows the room on enter and hides it on exit, through a `lazyRoom`.
+- Its old composition (the title and play with every registered Poker Blocks material) is dropped. The `dev` alias still opens it.
+
+**The room.**
+
+- **Dropdowns.** There are three independent dropdowns.
+  - Material lists the configured source's kept materials, in catalogue order, by display name. The room reads them with `loadMaterialDefinitions` and the cutoff, and uses `alchemyPlayfieldId` for each value.
+  - Rank and suit list every rank and suit in `standardDeck`.
+  - Changing one dropdown rebuilds the preview block and keeps the other two selections.
+- **The block.** One block, a `standardDeck` card with the chosen rank and suit and the chosen material (`rematerial`), drawn exactly as the table draws it: `createBlockAppearance(blockFaceArt(card, { face, artwork, caption, bonus: null }), cardLook(card), size)`. The material's icon shows when it has one, and its name in the artwork box when it has none. A slow turntable from `createPreviewRotation` turns it, and dragging works as in the object browser.
+- **Lifecycle.** The room owns its renderer, DOM, listeners and animation frame. `hide` disposes them, and leaving and re-entering the mode builds it afresh with the default selection (the first material, ace of spades).
+- **Sounds.** Changing a selection plays `ui.click`, and the back link plays `ui.back`, reusing existing ids.
+
+**Verification.** A unit test drives the room's selection model: one dropdown change keeps the other two, and every material, rank and suit combination is offered. The test uses the committed `fixture` source, where `water` has a test asset and the other materials have none. A manual check in the browser, through the normal `?mode=dev0` entry, covers a material with an icon, the name fallback, rank and suit changes, and leaving and re-entering the mode.
+
+**Out of scope.** The playable demo, scoring, and changes to the object browser.
+
 ## Open decisions
 
 Same-action recipe cascades remain open. The first fixtures cover single-row selection and one cross-row conflict with different finalized scores. Each material has a derived base score (#1518): starters score 1, and any other reachable material scores the sum of its primary recipe's two ingredient base scores plus one, where the primary recipe is the lowest-scoring recipe among those that reach its minimum generation (ties broken by recipe ID). The full rule is in [the Explorer architecture](alchemy-explorer.md#derived-material-metadata-base-score-and-primary-recipe). How base score enters game scoring is still open.
