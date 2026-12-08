@@ -58,9 +58,11 @@ describe("console host", () => {
     expect(calls).toEqual(["newRun", "newRun"]);
   });
 
-  it("opens another dev mode in place and records it in the URL, dropping restart", () => {
+  it("opens another dev mode in place and records it in the URL, dropping restart", async () => {
     const { host, calls, address } = setup("dev2", "http://localhost/?mode=dev2&restart=true&x=1");
     host.resetMode("dev3");
+    // The mode's traits prepare first (#1534), then it opens.
+    await new Promise((resolve) => setTimeout(resolve, 0));
     expect(calls).toEqual(["url ?x=1&mode=dev3", "open dev3"]);
     expect(address()).toBe("http://localhost/?x=1&mode=dev3");
     expect(host.mode()).toBe("dev3");

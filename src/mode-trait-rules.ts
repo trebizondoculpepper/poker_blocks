@@ -6,6 +6,7 @@
 import type { GameMode, ModeTraits } from "./game-modes";
 import { demoRunRules, type RunRules } from "./run-rules";
 import { shopPreviewState } from "./shop-stock";
+import { alchemyRecipeSource } from "./alchemy/mode-materials";
 
 type TraitRules = {
   [Name in keyof ModeTraits]?: (rules: RunRules, config: NonNullable<ModeTraits[Name]>) => RunRules;
@@ -20,6 +21,17 @@ export const modeTraitRules: TraitRules = {
     stockShop: (state, random, round) => shopPreviewState(state, state.coins, random, shop, round),
     // The plain configuration it is built from, for exports to record (#934).
     policies: { ...rules.policies, stockShop: { shop } },
+  }),
+  /**
+   * The Alchemy recipe step runs first after scoring (doc/alchemy-poker.md, "Post-scoring recipe
+   * step"), with the recipes the trait's preparation registered for its catalogue.
+   */
+  alchemyMaterials: (rules, { catalogue }) => ({
+    ...rules,
+    playfield: [
+      { id: "alchemyRecipeController", config: { recipes: alchemyRecipeSource(catalogue) } },
+      ...(rules.playfield ?? []),
+    ],
   }),
 };
 

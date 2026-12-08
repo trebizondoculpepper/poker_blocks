@@ -70,7 +70,8 @@ import {
   type PresentedActionServices,
 } from "./play-presenter";
 import { createBlockViews, type BlockViews } from "./rendered-blocks";
-import { blockMenuMotion, gameModeRegistry } from "./game-modes";
+import { blockMenuMotion, gameModeFromParams, gameModeRegistry } from "./game-modes";
+import { prepareMode } from "./mode-preparations";
 import { createGameRunController, type GameRunController } from "./game-run-controller";
 import { browserStorage } from "./save";
 import { SceneManager } from "./scenes";
@@ -468,6 +469,8 @@ const storage = browserStorage();
 await (import.meta.env.DEV
   ? import("./tools/trigger-fixture/fixture").then((fixture) => fixture.installTriggerFixture())
   : Promise.resolve());
+// What the opening mode's traits prepare before it opens, such as installing Alchemy materials.
+await prepareMode(gameModeFromParams(new URLSearchParams(window.location.search)));
 const run: GameRunController = createGameRunController({
   host,
   storage,

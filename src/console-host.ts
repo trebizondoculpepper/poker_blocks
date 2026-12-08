@@ -8,6 +8,7 @@ import type { AudioService } from "./audio-service";
 import type { ConsoleHost } from "./console/commands";
 import { createConsole, type GameConsole } from "./console/console-view";
 import type { GameRun } from "./game-run";
+import { prepareMode } from "./mode-preparations";
 import {
   modeConsoleNames,
   developerModes,
@@ -65,8 +66,11 @@ export function consoleHostFor(
         return;
       }
       const next = gameModeRegistry.get(mode);
-      address.replace(modeLink(next, address.href()));
-      app.openMode(next);
+      // The mode's traits prepare first (installing its materials, say), then it opens.
+      void prepareMode(next).then(() => {
+        address.replace(modeLink(next, address.href()));
+        app.openMode(next);
+      });
     },
     forceOutcome: (outcome) => app.forceOutcome(outcome),
     adjustCoins: (delta) => app.adjustCoins(delta),

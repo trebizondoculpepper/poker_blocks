@@ -118,6 +118,8 @@ export function createBlockViews(
       const appearance = createBlockAppearance(
         blockFaceArt(block, {
           face: look.cardFace,
+          artwork: look.cardArtwork?.paint,
+          caption: look.cardArtwork?.caption,
           bonus: acquiredBonusDescriptor(block),
         }),
         look,
