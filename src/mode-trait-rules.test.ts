@@ -48,7 +48,10 @@ describe("mode traits shape the run's rules (#36)", () => {
     const original = modeTraitRules.console;
     modeTraitRules.console = (rules) => ({ ...rules, stageReward: 9 });
     try {
-      expect(baseRunRules({ traits: { ...traits, console: { name: "x" } } }).stageReward).toBe(9);
+      expect(
+        baseRunRules({ traits: { ...traits, console: { name: "x", room: 0, description: "x" } } })
+          .stageReward,
+      ).toBe(9);
     } finally {
       modeTraitRules.console = original;
     }
