@@ -67,6 +67,14 @@ describe("console host", () => {
     expect(host.mode()).toBe("dev3");
   });
 
+  it("opens only the latest of overlapping resets (#1570 review)", async () => {
+    const { host, calls } = setup("dev2");
+    const first = host.resetMode("dev3");
+    const second = host.resetMode("dev1");
+    await Promise.all([first, second]);
+    expect(calls.filter((call) => call.startsWith("open "))).toEqual(["open dev1"]);
+  });
+
   it("unlocks audio before playing a track for the music command", () => {
     const { host, calls } = setup(null);
     host.playMusic("b");

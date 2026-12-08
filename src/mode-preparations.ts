@@ -5,7 +5,6 @@
  * mode's load handler on a page load and before a console switch. No code asks which mode it is;
  * traits with no entry prepare nothing.
  */
-import { prepareAlchemyMaterials } from "./alchemy/mode-materials";
 import type { GameMode, ModeTraits } from "./game-modes";
 
 type TraitPreparations = {
@@ -13,8 +12,17 @@ type TraitPreparations = {
 };
 
 export const modePreparations: TraitPreparations = {
-  /** Installs the configured Alchemy catalogue's materials and registers its recipes. */
-  alchemyMaterials: (config) => prepareAlchemyMaterials(config),
+  /**
+   * Installs the configured Alchemy catalogue's materials and registers its recipes. The
+   * prototype is development-only (#1534), so catalogue loading and its artwork stay out of the
+   * production build: imported only in development, refused otherwise.
+   */
+  alchemyMaterials: (config) =>
+    import.meta.env.DEV
+      ? import("./alchemy/mode-materials").then(({ prepareAlchemyMaterials }) =>
+          prepareAlchemyMaterials(config),
+        )
+      : Promise.reject(new Error("Alchemy materials are development-only")),
 };
 
 /** Runs every preparation the mode's traits bring, in trait order. */

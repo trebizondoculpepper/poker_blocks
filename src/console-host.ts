@@ -51,6 +51,9 @@ export function consoleHostFor(
   address: ModeAddress,
 ): ConsoleHostOptions {
   const modeName = () => modeConsoleNames(app.mode())[0] ?? null;
+  // Resets take effect in the order they were asked for: a preparation a later reset superseded
+  // opens nothing when it finishes.
+  let latestReset = 0;
   return {
     game: () => app.game(),
     screen: () => app.screen(),
@@ -61,6 +64,7 @@ export function consoleHostFor(
     mode: modeName,
     modes: () => developerModes(),
     resetMode(mode) {
+      const reset = ++latestReset;
       if (!mode || mode === modeName()) {
         app.newRun();
         return;
@@ -69,6 +73,7 @@ export function consoleHostFor(
       // The mode's traits prepare first; a failure (a missing local catalogue, say) refuses the
       // mode, which stays closed, and the console reports why.
       return prepareMode(next).then(() => {
+        if (reset !== latestReset) return;
         address.replace(modeLink(next, address.href()));
         app.openMode(next);
       });

@@ -9,7 +9,8 @@ import { loadRun, saveRun, type SaveStorage } from "../save";
 import { prepareMode } from "../mode-preparations";
 import { Randomizer } from "../random";
 import type { RunRules } from "../run-rules";
-import { alchemyRecipeSource, type AlchemyMaterialsTrait } from "./mode-materials";
+import type { AlchemyMaterialsTrait } from "./mode-materials";
+import { alchemyRecipeSource } from "./recipe-source";
 import { alchemyPlayfieldId } from "./playfield-materials";
 import { recipeSources } from "./recipe-step";
 

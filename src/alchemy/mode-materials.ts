@@ -17,6 +17,7 @@ import {
   type NeutralPlayfieldConfig,
 } from "./playfield-materials";
 import { recipeSources } from "./recipe-step";
+import { alchemyRecipeSource } from "./recipe-source";
 import type { ImageDecoder } from "./assets";
 import type { FaceArt } from "../visual/face-art";
 
@@ -32,11 +33,6 @@ export type AlchemyMaterialsTrait = {
   /** The shared neutral playfield configuration every material is composed from. */
   readonly playfield: NeutralPlayfieldConfig;
 };
-
-/** The recipe source a trait's preparation registers: one per catalogue source. */
-export function alchemyRecipeSource(catalogue: string): string {
-  return `alchemy:${catalogue}`;
-}
 
 /**
  * Loads, cuts, decodes and installs the trait's catalogue, then registers its recipes. A source
