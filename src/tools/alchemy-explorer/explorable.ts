@@ -9,6 +9,7 @@
 import type { RecipeGraph } from "../../alchemy/graph";
 import type { Catalogue } from "../../alchemy/records";
 import { Registry } from "../../core/registry";
+import type { ArtworkPromptLookup } from "./artwork-prompts";
 import type { InspectorModel } from "./inspector";
 import { escape } from "./render";
 
@@ -38,6 +39,8 @@ export type ExplorableModel = {
   readonly catalogue: Catalogue;
   readonly graph: RecipeGraph;
   readonly derived: InspectorModel;
+  /** The loaded catalogue's artwork prompts (#1542); omitted: none. */
+  readonly prompts?: ArtworkPromptLookup;
 };
 export type ExplorableProviderFactory = (model: ExplorableModel) => ExplorableProvider;
 

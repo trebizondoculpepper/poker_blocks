@@ -1,5 +1,6 @@
 {
   "ticket": 1522,
+  "catalogue": "normalized",
   "endpoint": "https://api.pixellab.ai/v1/generate-image-pixflux",
   "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
   "style": {
