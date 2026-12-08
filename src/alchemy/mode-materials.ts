@@ -34,16 +34,33 @@ export type AlchemyMaterialsTrait = {
   readonly playfield: NeutralPlayfieldConfig;
 };
 
+/** Preparations still loading, by recipe source, so a repeated request awaits the same one. */
+const inFlight = new Map<string, Promise<void>>();
+
 /**
  * Loads, cuts, decodes and installs the trait's catalogue, then registers its recipes. A source
- * already prepared is left as it is, so reopening the mode installs nothing twice.
+ * already prepared is left as it is, and a request made while it is still loading awaits that
+ * same preparation, so nothing is installed twice. A failed preparation is forgotten, so it can
+ * be retried.
  */
-export async function prepareAlchemyMaterials(
-  { catalogue: source, cutoff, playfield }: AlchemyMaterialsTrait,
+export function prepareAlchemyMaterials(
+  trait: AlchemyMaterialsTrait,
   decode?: ImageDecoder,
 ): Promise<void> {
-  const recipes = alchemyRecipeSource(source);
-  if (recipeSources.has(recipes)) return;
+  const recipes = alchemyRecipeSource(trait.catalogue);
+  if (recipeSources.has(recipes)) return Promise.resolve();
+  const pending = inFlight.get(recipes);
+  if (pending) return pending;
+  const preparation = install(trait, recipes, decode).finally(() => inFlight.delete(recipes));
+  inFlight.set(recipes, preparation);
+  return preparation;
+}
+
+async function install(
+  { catalogue: source, cutoff, playfield }: AlchemyMaterialsTrait,
+  recipes: string,
+  decode?: ImageDecoder,
+): Promise<void> {
   const { catalogue, definitions } = await loadMaterialDefinitions(source);
   const graph = buildRecipeGraph(catalogue);
   const selection = withinCutoff(graph, generationDepths(graph, catalogue.starters), cutoff);
