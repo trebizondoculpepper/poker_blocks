@@ -111,6 +111,60 @@ Build fixture cards with materials from the existing Poker Blocks catalogue. Ver
 
 Use fixed rows for high card, a qualifying pair, three of a kind with competing recipes, two pair and full house with recipes crossing poker groups, and four of a kind where the two outside recipes beat the middle one. Add intersecting scored rows with competing recipes for their shared block and verify the higher-scoring row has first use. Check that noncontributing blocks stay out, both selected blocks retain their poker identity, and a seeded tie is reproducible. Verify the callback count and order, then test a winning action through level transition and save/restore.
 
+## Prototype playfield materials and card faces (#1565)
+
+The first local playable slice (#1534) and the developer previews (#1562, #1563) put Alchemy materials on real playfield blocks. This section records how a catalogue material becomes a playfield material and how its card face looks. It changes no rule above.
+
+**Evidence (source audit of `main` at 426c117).**
+
+- Every block's material is looked up in one registry: `getMaterialDefinition` (`src/materials.ts`) throws on an unknown id, and a saved card's material must be registered before restore (`materialRegistry.has`, the `storedPayload` mass provider). A `MaterialDefinition` requires `mass` (validated by `composeMaterials`), `materialFamily`, `acoustics`, `releaseStatus` and `appearance`. `transitionSound` falls back to `acoustics.attach` (`transitionSoundOf`).
+- `installMaterialDefinitions` (`src/materials.ts`, #1177) adds validated definitions at runtime, refuses an id that is already installed and lists nothing in catalogues or pools. The trigger fixture uses it in development, awaited in `src/main.ts` before the run controller is created.
+- Through generation six, six catalogue ids are also Poker Blocks ids: `earth`, `fire`, `water`, `cloud`, `steel` and `gold`. Each of these has its own scoring, reactions or appearance.
+- A block's face art comes from `blockFaceArt` (`src/block-presentation.ts`) with `face: look.cardFace` (`src/rendered-blocks.ts`, `src/shop-view.ts`). `cardLook` returns the card's `MaterialDefinition`. The face is painted by a registered `cardFaces` entry (`src/visual/face-art.ts`). `rankAndSuit` prints rank above suit in the top-left (`rankAndSuitLayout`), and an acquired bonus label takes the bottom-right.
+- Alchemy material definitions (`AlchemyMaterialDefinition`, `src/alchemy/material-definitions.ts`) carry identity and optional artwork. `materialFaceArt` turns artwork into `FaceArt` from images decoded at load (`decodeDefinitionAssets`). Nothing on the playfield calls it yet. The `normalized` source maps artwork for every material through generation six (#1561). The `fixture` source maps one test asset and leaves the rest without artwork.
+
+**Alchemy materials are new playfield materials.** The four starters and every product are Alchemy materials, not the Poker Blocks materials of the same name. They bring no legacy scoring, reactions, triggers, shop prices or Present eligibility.
+
+**Playfield ids are namespaced.** An Alchemy material's playfield id is `alchemy:<catalogue source>:<catalogue id>` (for example `alchemy:normalized:earth`), formed by one pure function, `alchemyPlayfieldId(source, id)`. This applies to every Alchemy material alike, so no collision is resolved by asking which id it is. The configured recipe table and the starter deal use playfield ids. Catalogue ids stay the keys of catalogue records and artwork. The card's display name is the material's catalogue name.
+
+**One shared neutral configuration.** Each Alchemy playfield `MaterialDefinition` is composed from its Alchemy definition and one configured `neutral` playfield configuration:
+
+| Field                          | Value                                                                                                                |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `id`, `name`                   | the namespaced id; the catalogue name                                                                                |
+| `mass`                         | the configuration's `mass`, one `PhysicalMass` for every Alchemy material                                            |
+| `materialFamily`               | the material's own playfield id: each Alchemy material is its own family (assumption: neutral for diversity scoring) |
+| `acoustics`, `transitionSound` | the configuration's values, existing sound ids                                                                       |
+| `releaseStatus`                | `provisional`                                                                                                        |
+| `lifecycle`                    | `{ parent: "ordinaryCard" }`                                                                                         |
+| `payloadEligible`              | `false`; no `shop`, `transmogrifier`, `scoringModifier`, `reactions` or `triggerable`                                |
+| `appearance`                   | the configuration's base appearance: plain card stock with readable ink                                              |
+| `cardFace` and `cardArtwork`   | see the card face below                                                                                              |
+
+The configuration is data on the trait that installs the materials, not a table keyed by material. A later material that needs its own behaviour composes traits onto its Alchemy definition, as [Material catalogue and recipe records](#material-catalogue-and-recipe-records) describes.
+
+**Installation is a configured mode capability.** A mode composes an `alchemyMaterials` mode trait: `{ catalogue: <source name>, cutoff: 6, playfield: <neutral configuration> }`. Before the mode opens (page load or console switch), its registered preparation handler loads the source (`loadMaterialDefinitions`), keeps the definitions at or below the cutoff, and decodes their assets once (`decodeDefinitionAssets`). It then installs the composed playfield definitions with `installMaterialDefinitions`.
+
+- Preparation handlers are a registry keyed by mode-trait name, and the run controller awaits the ones the mode composes before its load handler runs. A source already installed is not installed again.
+- A missing local catalogue refuses the mode with the loader's message and opens nothing. No mode or source name is compared.
+- Tests compose the trait with the committed `fixture` source. The `normalized` source runs only locally, and these modes are dev-only.
+
+**The card face: rank and suit with the material's icon.** The playfield definition names a new registered card face, `rankSuitAndArtwork`, and supplies `cardArtwork: { paint?, caption }`:
+
+- `paint` is the material's `FaceArt.paint` from `materialFaceArt`. It is omitted when the material has no artwork.
+- `caption` is the material's display name.
+- `CardFaceOptions` gains `artwork` and `caption`. `rendered-blocks.ts` and `shop-view.ts` pass `look.cardArtwork` through with `look.cardFace` for every block alike. Faces that don't use them, such as `rankAndSuit` and `concealed`, ignore them.
+
+`rankSuitAndArtwork` paints:
+
+- the artwork fitted, aspect kept, into a box clear of rank and suit (`artworkBox`, the face's upper right: x 0.46–0.92, y 0.08–0.54 of the face, right of the rank and suit column, which ends at x 0.44);
+- or, without artwork, the caption centred in that box, on up to two lines, scaled down to fit;
+- then rank above suit exactly as `rankAndSuit` does (same layout and ink).
+
+An acquired-bonus label still takes the bottom-right, clear of the box.
+
+**Out of scope.** The separate game demo mode, distribution and the catalogue licence (#1515), shop and Present rules, how base score enters scoring, and per-material behaviour.
+
 ## Open decisions
 
 Same-action recipe cascades remain open. The first fixtures cover single-row selection and one cross-row conflict with different finalized scores. Each material has a derived base score (#1518): starters score 1, and any other reachable material scores the sum of its primary recipe's two ingredient base scores plus one, where the primary recipe is the lowest-scoring recipe among those that reach its minimum generation (ties broken by recipe ID). The full rule is in [the Explorer architecture](alchemy-explorer.md#derived-material-metadata-base-score-and-primary-recipe). How base score enters game scoring is still open.
