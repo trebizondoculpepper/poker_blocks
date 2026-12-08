@@ -173,8 +173,14 @@ describe("game modes composed from traits", () => {
     expect(gameModeFor(null).runSetup).toEqual([]);
     expect(gameModeFor("dev1").runSetup).toEqual([
       { step: "sandbox" },
-      { step: "materialDeck", pool: "registered" },
-      { step: "materialSample" },
+      { step: "devUnscored" },
+      {
+        step: "deckBuilder",
+        operations: [
+          { operation: "onePerMaterial", config: { pool: "alchemy:normalized" } },
+          { operation: "shuffle" },
+        ],
+      },
     ]);
     expect(gameModeFor("dev0").runSetup).not.toContainEqual({ step: "sandbox" });
     expect(gameModeFor("dev2").runSetup).toContainEqual({ step: "startingPassives", count: 2 });

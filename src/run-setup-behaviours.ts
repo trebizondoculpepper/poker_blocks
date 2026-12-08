@@ -21,6 +21,10 @@ export function createRunSetupRegistry(
 ): RunSetupRegistry {
   const registry = new RunSetupRegistry();
 
+  registry.register("devUnscored", {
+    // A policy, like a sandbox, so a resumed run stays unscored too.
+    policy: (rules) => ({ ...rules, scoreLines: () => [] }),
+  });
   registry.register("sandbox", {
     policy: (rules) => sandboxRunRules(rules),
   });

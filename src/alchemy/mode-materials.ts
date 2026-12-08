@@ -3,10 +3,11 @@
  * playfield materials and card faces", #1565). Before a mode that composes the trait opens, its
  * configured catalogue source is loaded, cut at the configured generation, its artwork decoded
  * once, and every kept material installed as a neutral playfield material; its recipes, in
- * playfield ids, become the registered recipe source the mode's recipe controller names. Reads
+ * playfield ids, become the registered recipe source an `alchemyRecipes` trait names, and the
+ * installed materials a registered material pool (#1563). Reads
  * only the trait's configuration: it never names a source, material or mode.
  */
-import { installMaterialDefinitions } from "../materials";
+import { installMaterialDefinitions, materialPools } from "../materials";
 import { loadMaterialDefinitions } from "./catalogue-sources";
 import { generationDepths, withinCutoff } from "./generation";
 import { buildRecipeGraph } from "./graph";
@@ -17,7 +18,7 @@ import {
   type NeutralPlayfieldConfig,
 } from "./playfield-materials";
 import { recipeSources } from "./recipe-step";
-import { alchemyRecipeSource } from "./recipe-source";
+import { alchemyMaterialPool, alchemyRecipeSource } from "./recipe-source";
 import type { ImageDecoder } from "./assets";
 import type { FaceArt } from "../visual/face-art";
 
@@ -67,15 +68,15 @@ async function install(
   const kept = new Set(selection.elements);
   const installed = definitions.filter(({ identity }) => kept.has(identity.id));
   const images = await decodeDefinitionAssets(installed, decode);
-  installMaterialDefinitions(
-    installed.map((definition) =>
-      playfieldDefinition(
-        source,
-        definition,
-        playfield,
-        paintOf(materialFaceArt(definition, images)),
-      ),
+  const materials = installed.map((definition) =>
+    playfieldDefinition(
+      source,
+      definition,
+      playfield,
+      paintOf(materialFaceArt(definition, images)),
     ),
   );
+  installMaterialDefinitions(materials);
+  materialPools.register(alchemyMaterialPool(source), () => materials);
   recipeSources.register(recipes, playfieldRecipes(source, catalogue, selection));
 }

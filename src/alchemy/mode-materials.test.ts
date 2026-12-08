@@ -29,9 +29,13 @@ const trait: AlchemyMaterialsTrait = {
     appearanceOf: "paper",
   },
 };
-const mode = { traits: { save: { key: "test" }, alchemyMaterials: trait } } as Parameters<
-  typeof baseRunRules
->[0];
+const mode = {
+  traits: {
+    save: { key: "test" },
+    alchemyMaterials: trait,
+    alchemyRecipes: { catalogue: "fixture" },
+  },
+} as Parameters<typeof baseRunRules>[0];
 const id = (material: string) => alchemyPlayfieldId("fixture", material);
 
 // A fake decoder: the fixture's one test asset decodes to a stand-in image.

@@ -1067,7 +1067,7 @@ export class GameRun {
     // Each committed line's activations numbered under this action, so a line scored again by
     // a later play gets new IDs (#858 review).
     this.scoringField = this.currentState.field;
-    this.scoredLines = scoreFieldWithPassives(
+    this.scoredLines = (this.config.scoreLines ?? scoreFieldWithPassives)(
       this.currentState.field,
       this.currentState.passiveRack,
       undefined,

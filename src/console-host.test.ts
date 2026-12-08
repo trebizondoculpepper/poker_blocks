@@ -70,9 +70,9 @@ describe("console host", () => {
   it("opens only the latest of overlapping resets (#1570 review)", async () => {
     const { host, calls } = setup("dev2");
     const first = host.resetMode("dev3");
-    const second = host.resetMode("dev1");
+    const second = host.resetMode("dev4");
     await Promise.all([first, second]);
-    expect(calls.filter((call) => call.startsWith("open "))).toEqual(["open dev1"]);
+    expect(calls.filter((call) => call.startsWith("open "))).toEqual(["open dev4"]);
   });
 
   it("unlocks audio before playing a track for the music command", () => {
