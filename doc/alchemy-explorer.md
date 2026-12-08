@@ -324,7 +324,7 @@ The traversal reads providers only, so it is tested with fixture providers and n
 
 **The prompt lookup.** A dev-only module, `src/tools/alchemy-explorer/artwork-prompts.ts`, reads every artwork set with one eager `import.meta.glob("/scripts/alchemy-art/*.json")`, guarded by `import.meta.env.DEV` so that even an accidental import outside the tools contributes no prompts to a production bundle. A pure function turns the sets into a lookup, `artworkPrompts(id)`, returning `{ set, prompt }[]` for that material: one entry per set that has a prompt for it, in set-name order. The set name is the file name without extension. The prompt is the set's appearance text only, without the shared style suffix, which belongs to the set's style rather than the material.
 
-**On the page.** The material provider adds one field per entry, labelled `Artwork prompt (<set>)`, after its existing fields. A material with no prompt gets no extra field, and the rest of its page is unchanged. A failure to load the sets (for example a malformed file) leaves the lookup empty rather than breaking the page. The recipe provider, the inspector and the graph are unchanged.
+**On the page.** The material provider adds one field per entry, labelled `Artwork prompt (<set>)`, after its existing fields. A material with no prompt gets no extra field, and the rest of its page is unchanged. A set without a well-formed `materials` table, or an entry whose `prompt` is not a string, contributes nothing rather than breaking the page. The recipe provider, the inspector and the graph are unchanged.
 
 **What this does not do.**
 
