@@ -250,7 +250,7 @@
     }
   },
   "ui.click": {
-    "uses": 52,
+    "uses": 54,
     "files": {
       "attract-tuning-panel.ts": 1,
       "audio/sfx-registry.ts (placeholder)": 3,
@@ -265,6 +265,7 @@
       "tools/crystal-comparison/room.ts": 4,
       "tools/dialog-room.ts": 1,
       "tools/flame-bench/room.ts": 6,
+      "tools/material-audition/room.ts": 2,
       "tools/object-browser.ts": 1,
       "tools/profiler/room.ts": 5,
       "tools/shop-balance-editor.ts": 6,
@@ -281,12 +282,13 @@
     }
   },
   "ui.back": {
-    "uses": 10,
+    "uses": 11,
     "files": {
       "audio/sfx-registry.ts (placeholder)": 1,
       "game-modes.ts": 4,
       "scene-behaviours.ts": 1,
       "tools/alchemy-explorer/room.ts": 2,
+      "tools/material-audition/room.ts": 1,
       "tools/profiler/room.ts": 1,
       "tools/shop-balance-editor.ts": 1
     }
@@ -306,11 +308,12 @@
     }
   },
   "view.rotate": {
-    "uses": 4,
+    "uses": 5,
     "files": {
       "game-modes.ts": 1,
       "tools/crystal-comparison/room.ts": 1,
       "tools/flame-bench/room.ts": 1,
+      "tools/material-audition/room.ts": 1,
       "tools/object-browser.ts": 1
     }
   },

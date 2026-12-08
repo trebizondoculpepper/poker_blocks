@@ -64,7 +64,7 @@ describe("filled vessel (#227)", () => {
 });
 
 describe("experimental materials in developer decks", () => {
-  it("are dealt from the registered pool (dev0), never from the gameplay pool", async () => {
+  it("are dealt from the registered pool (dev1), never from the gameplay pool", async () => {
     const { makeDevDeck } = await import("../materials");
     const { gameModeFor } = await import("../game-modes");
     const kinds = (deck: readonly { traits: { material?: { kind: string } } }[]) =>
@@ -75,7 +75,7 @@ describe("experimental materials in developer decks", () => {
     const all: readonly MaterialDefinition[] = [...materialDefinitions, ...experimentalMaterials];
     for (const { id, requires = [] } of all)
       expect(registered.has(id), id).toBe(requires.length === 0);
-    expect(gameModeFor("dev0").runSetup).toContainEqual({
+    expect(gameModeFor("dev1").runSetup).toContainEqual({
       step: "materialDeck",
       pool: "registered",
     });

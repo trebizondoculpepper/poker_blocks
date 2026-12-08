@@ -188,6 +188,10 @@ function recordingHost() {
         show: ({ catalogue, cutoff }) => void calls.push(`alchemy:show:${catalogue}:${cutoff}`),
         hide: () => void calls.push("alchemy:hide"),
       },
+      devMaterialAudition: {
+        show: ({ catalogue, cutoff }) => void calls.push(`audition:show:${catalogue}:${cutoff}`),
+        hide: () => void calls.push("audition:hide"),
+      },
       rack: {
         viewEntered: (entered, capacity) => void calls.push(`rack:${entered}:${capacity}`),
       },
@@ -527,6 +531,25 @@ describe("scene traits own their behaviour", () => {
     expect(calls).not.toContain("alchemy:hide");
     scenes.switchTo("table");
     expect(calls).toContain("alchemy:hide");
+  });
+
+  it("mounts the material audition only while its developer scene is active (dev0, #1562)", () => {
+    const { host, calls } = recordingHost();
+    const scenes = new SceneManager(sceneBehaviours(), host);
+    scenes.register(
+      scene("audition", {
+        devMaterialAudition: { catalogue: "fixture", cutoff: 6, backTo: "game" },
+      }),
+    );
+    scenes.register(scene("table", {}));
+    scenes.switchTo("audition");
+    expect(calls).toContain("audition:show:fixture:6");
+    expect(calls).not.toContain("audition:hide");
+    scenes.switchTo("table");
+    expect(calls).toContain("audition:hide");
+    // Re-entering shows it again (the lazy room builds it afresh).
+    scenes.switchTo("audition");
+    expect(calls.filter((call) => call === "audition:show:fixture:6")).toHaveLength(2);
   });
 
   it("mounts the contained-components proof only while its developer scene is active (dev15)", () => {

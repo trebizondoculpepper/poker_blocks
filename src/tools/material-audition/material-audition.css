@@ -1,0 +1,50 @@
+/* Dev Zero's material audition (src/tools/material-audition/room.ts, #1562). */
+.material-audition {
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #101a24f5;
+  color: #f4f0e8;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+.material-audition[hidden] {
+  display: none;
+}
+.material-audition-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  align-self: stretch;
+}
+.material-audition-header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+.material-audition-back {
+  color: #9fd3ff;
+  cursor: pointer;
+}
+.material-audition-status {
+  margin: 0;
+  color: #c9c3b8;
+}
+.material-audition-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.material-audition-controls select {
+  margin-left: 6px;
+  font: inherit;
+}
+.material-audition-preview {
+  cursor: grab;
+}
