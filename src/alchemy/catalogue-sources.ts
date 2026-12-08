@@ -11,6 +11,7 @@ import {
   type AlchemyMaterialDefinition,
   type MaterialConfiguration,
 } from "./material-definitions";
+import { normalizedArtwork } from "./normalized-artwork";
 import { validateCatalogue, type Catalogue } from "./records";
 
 /** Supplies a catalogue's unvalidated data. */
@@ -88,16 +89,7 @@ catalogueSources.register("normalized", {
     }),
     "run `npm run alchemy:acquire && npm run alchemy:normalize`",
   ),
-  // The approved first artwork set (#1522, #1554): each entry names its own committed asset, keyed
-  // by file name. Checked only when this catalogue loads; materials without an entry keep labels.
-  materials: [
-    { id: "earth", artwork: { provider: "image", config: { asset: "earth" } } },
-    { id: "air", artwork: { provider: "image", config: { asset: "air" } } },
-    { id: "fire", artwork: { provider: "image", config: { asset: "fire" } } },
-    { id: "water", artwork: { provider: "image", config: { asset: "water" } } },
-    { id: "dust", artwork: { provider: "image", config: { asset: "dust" } } },
-    { id: "energy", artwork: { provider: "image", config: { asset: "energy" } } },
-    { id: "lava", artwork: { provider: "image", config: { asset: "lava" } } },
-    { id: "mud", artwork: { provider: "image", config: { asset: "mud" } } },
-  ],
+  // Every material through generation six (#1522, #1523, #1561): each entry names its own
+  // committed asset. Checked only when this catalogue loads; materials without an entry keep labels.
+  materials: normalizedArtwork,
 });

@@ -206,5 +206,5235 @@
       "generations": 1
     },
     "generatedAt": "2026-12-08T00:10:00.662Z"
+  },
+  "pressure": {
+    "file": "pressure.png",
+    "material": "pressure",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pale grey sphere squeezed between two curved white arrows pressing inward. Faint blue swirls compress at its centre. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005905216879314846
+    },
+    "generatedAt": "2026-12-08T20:13:23.082Z"
+  },
+  "rain": {
+    "file": "rain.png",
+    "material": "rain",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small blue-grey cloud with three slanted blue raindrops falling beneath it. The drops have tiny white highlights. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005913539859983656
+    },
+    "generatedAt": "2026-12-08T20:13:33.627Z"
+  },
+  "steam": {
+    "file": "steam.png",
+    "material": "steam",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "Three soft white wisps curling upward from a small puff of vapour. The wisps fade to pale grey at their tips. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006189438660939534
+    },
+    "generatedAt": "2026-12-08T20:14:04.457Z"
+  },
+  "atmosphere": {
+    "file": "atmosphere.png",
+    "material": "atmosphere",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small blue planet wrapped in a thin glowing pale blue halo. A few white cloud streaks circle the globe. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0062094033294253885
+    },
+    "generatedAt": "2026-12-08T20:14:18.096Z"
+  },
+  "brick": {
+    "file": "brick.png",
+    "material": "brick",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single rectangular red-orange clay brick with rough edges. Darker speckles and a pale mortar line cross its face. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006029575162463718
+    },
+    "generatedAt": "2026-12-08T20:14:29.914Z"
+  },
+  "cloud": {
+    "file": "cloud.png",
+    "material": "cloud",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A fluffy white cumulus cloud with three rounded puffs. Light blue shading sits along its flat underside. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006474752638075087
+    },
+    "generatedAt": "2026-12-08T20:14:47.032Z"
+  },
+  "earthquake": {
+    "file": "earthquake.png",
+    "material": "earthquake",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A brown ground slab split by a jagged dark crack. Small rock chunks jump up from the broken edges. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005672562016381158
+    },
+    "generatedAt": "2026-12-08T20:14:54.817Z"
+  },
+  "flood": {
+    "file": "flood.png",
+    "material": "flood",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small wooden house half sunk in rising blue water. Ripples spread around its walls and roof. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005680565092298719
+    },
+    "generatedAt": "2026-12-08T20:15:02.336Z"
+  },
+  "geyser": {
+    "file": "geyser.png",
+    "material": "geyser",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tall white jet of water and steam bursting from a small rocky mound. Droplets spray out at the top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005815995560752021
+    },
+    "generatedAt": "2026-12-08T20:15:12.235Z"
+  },
+  "granite": {
+    "file": "granite.png",
+    "material": "granite",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A chunky grey stone block speckled with black, white and pink grains. Its faces are flat and slightly polished. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005954670323265923
+    },
+    "generatedAt": "2026-12-08T20:15:24.109Z"
+  },
+  "gunpowder": {
+    "file": "gunpowder.png",
+    "material": "gunpowder",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small pile of coarse dark grey powder with black grains. A few loose specks scatter around its base. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.010599480761422052
+    },
+    "generatedAt": "2026-12-08T20:16:15.293Z"
+  },
+  "obsidian": {
+    "file": "obsidian.png",
+    "material": "obsidian",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A sharp glossy black volcanic glass shard. Purple and violet glints run along its fractured edges. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005710224813885159
+    },
+    "generatedAt": "2026-12-08T20:16:23.211Z"
+  },
+  "ocean": {
+    "file": "ocean.png",
+    "material": "ocean",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A wide deep navy wave curling over with a white foam crest. Darker blue water swirls beneath it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006345403247409397
+    },
+    "generatedAt": "2026-12-08T20:16:37.877Z"
+  },
+  "plant": {
+    "file": "plant.png",
+    "material": "plant",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small green seedling with two round leaves on a short stem. It sprouts from a little mound of brown soil. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006510758558909098
+    },
+    "generatedAt": "2026-12-08T20:16:53.770Z"
+  },
+  "salt": {
+    "file": "salt.png",
+    "material": "salt",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small white pile of sparkling salt crystals. A few cube-shaped grains sit beside it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005919753736919827
+    },
+    "generatedAt": "2026-12-08T20:17:04.185Z"
+  },
+  "stone": {
+    "file": "stone.png",
+    "material": "stone",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A smooth rounded grey stone with a flat bottom. Lighter highlights and a few small cracks mark its surface. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005988894780476888
+    },
+    "generatedAt": "2026-12-08T20:17:15.100Z"
+  },
+  "volcano": {
+    "file": "volcano.png",
+    "material": "volcano",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A brown cone-shaped mountain with bright orange lava spilling from its crater. A dark grey smoke puff rises above it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006074504243002998
+    },
+    "generatedAt": "2026-12-08T20:17:27.329Z"
+  },
+  "wind": {
+    "file": "wind.png",
+    "material": "wind",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "Three curling pale blue gust lines sweeping from left to right. Their tips spiral into small loops. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007075237936443753
+    },
+    "generatedAt": "2026-12-08T20:17:46.409Z"
+  },
+  "archipelago": {
+    "file": "archipelago.png",
+    "material": "archipelago",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A chain of four small green islands in a patch of blue water. Each has a sandy rim. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006496679253048367
+    },
+    "generatedAt": "2026-12-08T20:18:24.110Z"
+  },
+  "atomic-bomb": {
+    "file": "atomic-bomb.png",
+    "material": "atomic-bomb",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tall mushroom cloud of orange fire and grey smoke. Its round cap glows bright yellow at the core. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0066580439143710665
+    },
+    "generatedAt": "2026-12-08T20:18:40.516Z"
+  },
+  "blade": {
+    "file": "blade.png",
+    "material": "blade",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single silver knife blade without a handle. Its sharp edge has a bright white glint. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006028983963860406
+    },
+    "generatedAt": "2026-12-08T20:19:06.932Z"
+  },
+  "boiler": {
+    "file": "boiler.png",
+    "material": "boiler",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round copper tank with rivets and a pressure gauge on top. A small puff of white steam escapes from a valve. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006181693553924561
+    },
+    "generatedAt": "2026-12-08T20:19:20.066Z"
+  },
+  "bullet": {
+    "file": "bullet.png",
+    "material": "bullet",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single brass bullet with a pointed copper tip. Shiny highlights run along its side. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005850029415554471
+    },
+    "generatedAt": "2026-12-08T20:19:30.185Z"
+  },
+  "cactus": {
+    "file": "cactus.png",
+    "material": "cactus",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A green saguaro cactus with two upturned arms. Tiny white spines dot its ribbed body. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0059836786588033045
+    },
+    "generatedAt": "2026-12-08T20:19:41.606Z"
+  },
+  "clay": {
+    "file": "clay.png",
+    "material": "clay",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A lump of smooth reddish-brown clay with a thumbprint pressed into it. Its surface looks soft and slightly wet. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006835782236523098
+    },
+    "generatedAt": "2026-12-08T20:19:59.452Z"
+  },
+  "dew": {
+    "file": "dew.png",
+    "material": "dew",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single round water droplet resting on a bright green blade of grass. The drop has a white sparkle. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006292666541205512
+    },
+    "generatedAt": "2026-12-08T20:20:25.896Z"
+  },
+  "diamond": {
+    "file": "diamond.png",
+    "material": "diamond",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A brilliant cut pale blue diamond with sharp facets. White sparkles flash from its top edges. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005753355715009901
+    },
+    "generatedAt": "2026-12-08T20:20:34.123Z"
+  },
+  "dune": {
+    "file": "dune.png",
+    "material": "dune",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single smooth curved sand dune with a sharp ridge. Light wind ripples line its sunlit side. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0067743660873836944
+    },
+    "generatedAt": "2026-12-08T20:20:51.776Z"
+  },
+  "electricity": {
+    "file": "electricity.png",
+    "material": "electricity",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bright yellow zigzag lightning bolt. Small white sparks crackle around its edges. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -2],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0060194747977786595
+    },
+    "generatedAt": "2026-12-08T20:21:03.461Z"
+  },
+  "fireworks": {
+    "file": "fireworks.png",
+    "material": "fireworks",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bursting starburst of red, gold and blue sparks. Bright trails radiate out from its centre. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0059469886620839435
+    },
+    "generatedAt": "2026-12-08T20:21:14.009Z"
+  },
+  "flower": {
+    "file": "flower.png",
+    "material": "flower",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A red flower with five round petals and a yellow centre. It has a short green stem with one leaf. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006221816301345825
+    },
+    "generatedAt": "2026-12-08T20:21:26.707Z"
+  },
+  "glass": {
+    "file": "glass.png",
+    "material": "glass",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A clear pane of pale blue glass with a diagonal white shine. Its edges are thin and slightly darker. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005694773488574558
+    },
+    "generatedAt": "2026-12-08T20:21:34.015Z"
+  },
+  "grenade": {
+    "file": "grenade.png",
+    "material": "grenade",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round olive-green grenade with a ridged body. A silver pin ring and lever sit on top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005700525787141588
+    },
+    "generatedAt": "2026-12-08T20:21:41.431Z"
+  },
+  "horizon": {
+    "file": "horizon.png",
+    "material": "horizon",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A flat green line of land meeting a pale blue sky. A half sun peeks above the line. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006008083926306831
+    },
+    "generatedAt": "2026-12-08T20:21:52.242Z"
+  },
+  "house": {
+    "file": "house.png",
+    "material": "house",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small cottage with cream walls and a red pitched roof. It has a wooden door and one square window. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006263627105289035
+    },
+    "generatedAt": "2026-12-08T20:22:06.440Z"
+  },
+  "ivy": {
+    "file": "ivy.png",
+    "material": "ivy",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A climbing green vine with heart-shaped leaves winding up a grey stone. Small tendrils curl at its ends. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006016043451097276
+    },
+    "generatedAt": "2026-12-08T20:22:16.754Z"
+  },
+  "life": {
+    "file": "life.png",
+    "material": "life",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A glowing green heart shape with a small sprout on top. Soft sparkles surround it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006098275105158488
+    },
+    "generatedAt": "2026-12-08T20:22:28.564Z"
+  },
+  "moon": {
+    "file": "moon.png",
+    "material": "moon",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pale cream crescent moon with a few grey craters. A faint glow outlines its curve. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0065456867218017575
+    },
+    "generatedAt": "2026-12-08T20:22:44.101Z"
+  },
+  "mountain-range": {
+    "file": "mountain-range.png",
+    "material": "mountain-range",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "Three jagged grey mountain peaks side by side with snowy white tops. The middle peak is the tallest. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005969438764784072
+    },
+    "generatedAt": "2026-12-08T20:22:55.212Z"
+  },
+  "pond": {
+    "file": "pond.png",
+    "material": "pond",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small oval pond of blue water ringed by green grass. A lily pad floats on its surface. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005984134568108453
+    },
+    "generatedAt": "2026-12-08T20:23:05.728Z"
+  },
+  "pop-rocks": {
+    "file": "pop-rocks.png",
+    "material": "pop-rocks",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small torn pink candy packet spilling colourful crackling crystals. Tiny star-shaped pops burst from the crystals. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006617273622088962
+    },
+    "generatedAt": "2026-12-08T20:23:22.000Z"
+  },
+  "quicksand": {
+    "file": "quicksand.png",
+    "material": "quicksand",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pit of wet tan sand swirling inward in a spiral. A few bubbles rise at its centre. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005961659987767537
+    },
+    "generatedAt": "2026-12-08T20:23:32.525Z"
+  },
+  "rust": {
+    "file": "rust.png",
+    "material": "rust",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A flaking orange-brown iron plate with patchy rust spots. Bits of corrosion crumble at its edges. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0062597778903113474
+    },
+    "generatedAt": "2026-12-08T20:23:55.055Z"
+  },
+  "sandstone": {
+    "file": "sandstone.png",
+    "material": "sandstone",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A layered block of tan and orange stone. Horizontal stripes of different shades run across it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0060533948739369715
+    },
+    "generatedAt": "2026-12-08T20:24:06.621Z"
+  },
+  "sandstorm": {
+    "file": "sandstorm.png",
+    "material": "sandstorm",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A swirling brown whirlwind of sand and dust. Grains streak outward from its spinning funnel. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [1, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006129596551259359
+    },
+    "generatedAt": "2026-12-08T20:24:18.403Z"
+  },
+  "sound": {
+    "file": "sound.png",
+    "material": "sound",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "Three curved concentric sound waves spreading from a small dot. The arcs fade from purple to pale blue. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005994029336505466
+    },
+    "generatedAt": "2026-12-08T20:24:28.464Z"
+  },
+  "steel": {
+    "file": "steel.png",
+    "material": "steel",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A polished silver-grey steel ingot with bevelled edges. A bright reflection streaks across its top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00658677707778083
+    },
+    "generatedAt": "2026-12-08T20:24:44.391Z"
+  },
+  "sun": {
+    "file": "sun.png",
+    "material": "sun",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bright yellow sun disc with short orange rays all around it. Its centre glows white. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.008035504420598348
+    },
+    "generatedAt": "2026-12-08T20:25:12.271Z"
+  },
+  "aquarium": {
+    "file": "aquarium.png",
+    "material": "aquarium",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small glass fish tank filled with blue water. A tiny orange fish swims among green weeds. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007589012834760878
+    },
+    "generatedAt": "2026-12-08T20:25:37.762Z"
+  },
+  "bacteria": {
+    "file": "bacteria.png",
+    "material": "bacteria",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A green rod-shaped microbe with wiggling hair-like tails. Small dots fill its translucent body. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005903920835918851
+    },
+    "generatedAt": "2026-12-08T20:25:47.979Z"
+  },
+  "bird": {
+    "file": "bird.png",
+    "material": "bird",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small blue songbird perched with folded wings. It has a short orange beak and a black eye. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005839378860261705
+    },
+    "generatedAt": "2026-12-08T20:25:57.657Z"
+  },
+  "blender": {
+    "file": "blender.png",
+    "material": "blender",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A kitchen blender with a clear jar and a silver blade inside. Its base is red with one round button. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0068953178458743625
+    },
+    "generatedAt": "2026-12-08T20:26:16.909Z"
+  },
+  "bridge": {
+    "file": "bridge.png",
+    "material": "bridge",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A brown arched stone bridge spanning a strip of blue water. Small railings line its top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007127432319853041
+    },
+    "generatedAt": "2026-12-08T20:26:37.004Z"
+  },
+  "dam": {
+    "file": "dam.png",
+    "material": "dam",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tall grey concrete wall holding back blue water. A white spray gushes from a gap at its base. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006438699165980021
+    },
+    "generatedAt": "2026-12-08T20:26:52.317Z"
+  },
+  "eclipse": {
+    "file": "eclipse.png",
+    "material": "eclipse",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A black disc covering a bright sun, leaving a glowing white and orange ring. Faint rays fan out behind it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00604669205347697
+    },
+    "generatedAt": "2026-12-08T20:27:25.391Z"
+  },
+  "egg": {
+    "file": "egg.png",
+    "material": "egg",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single smooth white egg standing upright. A soft highlight curves along its side. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0059834710492028135
+    },
+    "generatedAt": "2026-12-08T20:27:36.164Z"
+  },
+  "glasses": {
+    "file": "glasses.png",
+    "material": "glasses",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pair of round black-framed eyeglasses. Their lenses have small white reflections. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006695960839589437
+    },
+    "generatedAt": "2026-12-08T20:27:53.985Z"
+  },
+  "gold": {
+    "file": "gold.png",
+    "material": "gold",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A shiny gold bar with bevelled edges. Bright yellow highlights gleam across its top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006275949743058946
+    },
+    "generatedAt": "2026-12-08T20:28:07.253Z"
+  },
+  "golem": {
+    "file": "golem.png",
+    "material": "golem",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A hulking figure made of red-brown clay with glowing yellow eyes. Cracks run across its blocky arms. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005877035882737902
+    },
+    "generatedAt": "2026-12-08T20:28:16.211Z"
+  },
+  "greenhouse": {
+    "file": "greenhouse.png",
+    "material": "greenhouse",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small glass house with a peaked roof and white frames. Green plants fill its interior. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005881809499528673
+    },
+    "generatedAt": "2026-12-08T20:28:25.354Z"
+  },
+  "gun": {
+    "file": "gun.png",
+    "material": "gun",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A grey old-fashioned flintlock pistol with a brown wooden grip. Its barrel points to the right. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005913497050603231
+    },
+    "generatedAt": "2026-12-08T20:28:35.024Z"
+  },
+  "hay": {
+    "file": "hay.png",
+    "material": "hay",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A loose pile of dry golden straw. Stray stalks poke out from its edges. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005921921624077691
+    },
+    "generatedAt": "2026-12-08T20:28:44.675Z"
+  },
+  "hourglass": {
+    "file": "hourglass.png",
+    "material": "hourglass",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A wooden hourglass with two glass bulbs. Golden sand trickles from the top bulb to the bottom. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0071856307718488905
+    },
+    "generatedAt": "2026-12-08T20:29:05.049Z"
+  },
+  "human": {
+    "file": "human.png",
+    "material": "human",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A simple standing person with brown hair, a blue shirt and dark trousers. Its arms rest at its sides. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005707062191433377
+    },
+    "generatedAt": "2026-12-08T20:29:12.428Z"
+  },
+  "lake": {
+    "file": "lake.png",
+    "material": "lake",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A wide oval of calm blue water with reeds at its edge. Small white ripples dot the surface. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005963300042682224
+    },
+    "generatedAt": "2026-12-08T20:29:28.897Z"
+  },
+  "light-bulb": {
+    "file": "light-bulb.png",
+    "material": "light-bulb",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round glowing yellow light bulb with a grey screw base. A bright filament shines inside. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006399009969499376
+    },
+    "generatedAt": "2026-12-08T20:29:43.099Z"
+  },
+  "mirror": {
+    "file": "mirror.png",
+    "material": "mirror",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A hand mirror with an oval silver glass and a gold frame and handle. A white shine slants across the glass. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00600818920135498
+    },
+    "generatedAt": "2026-12-08T20:29:53.749Z"
+  },
+  "night": {
+    "file": "night.png",
+    "material": "night",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A dark navy sky square with a crescent moon and small twinkling stars. A faint purple glow lines its bottom. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006009021547105578
+    },
+    "generatedAt": "2026-12-08T20:30:04.544Z"
+  },
+  "oasis": {
+    "file": "oasis.png",
+    "material": "oasis",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small blue pool surrounded by sand with a green palm tree leaning over it. The palm fronds droop gracefully. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005694623019960192
+    },
+    "generatedAt": "2026-12-08T20:30:12.432Z"
+  },
+  "oxygen": {
+    "file": "oxygen.png",
+    "material": "oxygen",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A cluster of three light blue bubbles rising upward. White highlights shine on each bubble. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-3, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006307781140009562
+    },
+    "generatedAt": "2026-12-08T20:30:26.005Z"
+  },
+  "perfume": {
+    "file": "perfume.png",
+    "material": "perfume",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small faceted glass perfume bottle with a pink liquid. A round purple atomiser bulb sits on top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006148805114958022
+    },
+    "generatedAt": "2026-12-08T20:30:38.964Z"
+  },
+  "plankton": {
+    "file": "plankton.png",
+    "material": "plankton",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tiny translucent green and blue sea creature with feathery antennae. Little dots glow inside its body. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005700954702165392
+    },
+    "generatedAt": "2026-12-08T20:30:46.340Z"
+  },
+  "pottery": {
+    "file": "pottery.png",
+    "material": "pottery",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round terracotta pot with a wide mouth. A simple white band pattern circles its belly. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005694895956251356
+    },
+    "generatedAt": "2026-12-08T20:30:53.794Z"
+  },
+  "pyramid": {
+    "file": "pyramid.png",
+    "material": "pyramid",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A sandy yellow stone pyramid with stepped edges. One face is in shadow. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006177214675479465
+    },
+    "generatedAt": "2026-12-08T20:31:06.187Z"
+  },
+  "rainbow": {
+    "file": "rainbow.png",
+    "material": "rainbow",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "An arching rainbow of red, orange, yellow, green, blue and purple bands. Small white clouds sit at each end. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007937873098585341
+    },
+    "generatedAt": "2026-12-08T20:31:33.195Z"
+  },
+  "ring": {
+    "file": "ring.png",
+    "material": "ring",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A gold ring set with a sparkling clear gemstone. A bright glint shines from the stone. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005916552411185371
+    },
+    "generatedAt": "2026-12-08T20:31:43.704Z"
+  },
+  "robot": {
+    "file": "robot.png",
+    "material": "robot",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A boxy grey robot with a square head and round blue eyes. A small antenna sticks up from its head. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005636317597495185
+    },
+    "generatedAt": "2026-12-08T20:31:51.079Z"
+  },
+  "scissors": {
+    "file": "scissors.png",
+    "material": "scissors",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pair of open silver scissors with red handles. Their blades cross in the middle. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00638205173280504
+    },
+    "generatedAt": "2026-12-08T20:32:06.053Z"
+  },
+  "scythe": {
+    "file": "scythe.png",
+    "material": "scythe",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A long curved steel blade on a wooden pole handle. Its sharp edge catches a white highlight. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007188056336508857
+    },
+    "generatedAt": "2026-12-08T20:32:27.280Z"
+  },
+  "skyscraper": {
+    "file": "skyscraper.png",
+    "material": "skyscraper",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tall slim glass tower with rows of lit yellow windows. A thin spire rises from its roof. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005833587593502469
+    },
+    "generatedAt": "2026-12-08T20:32:37.395Z"
+  },
+  "sunflower": {
+    "file": "sunflower.png",
+    "material": "sunflower",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tall sunflower with bright yellow petals and a large brown seed centre. Two green leaves grow from its stem. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006093617518742879
+    },
+    "generatedAt": "2026-12-08T20:32:48.768Z"
+  },
+  "sword": {
+    "file": "sword.png",
+    "material": "sword",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A straight silver sword pointing up with a gold crossguard. Its grip is wrapped in brown leather. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.013419909927580093
+    },
+    "generatedAt": "2026-12-08T20:34:05.389Z"
+  },
+  "telescope": {
+    "file": "telescope.png",
+    "material": "telescope",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A brass telescope on a small tripod angled toward the sky. Its lens glints at the end. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0060017283492618135
+    },
+    "generatedAt": "2026-12-08T20:34:17.046Z"
+  },
+  "tide": {
+    "file": "tide.png",
+    "material": "tide",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A blue wave sliding up a sandy shore with white foam. A faint moon hangs above the water. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0058818063471052385
+    },
+    "generatedAt": "2026-12-08T20:34:26.954Z"
+  },
+  "time": {
+    "file": "time.png",
+    "material": "time",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round clock face with black hands and a gold rim. Small tick marks circle its edge. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005740051587422689
+    },
+    "generatedAt": "2026-12-08T20:34:34.919Z"
+  },
+  "village": {
+    "file": "village.png",
+    "material": "village",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A cluster of three small cottages with red and brown roofs. Tiny trees stand between them. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005879073328442044
+    },
+    "generatedAt": "2026-12-08T20:34:44.744Z"
+  },
+  "water-lily": {
+    "file": "water-lily.png",
+    "material": "water-lily",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pink water lily blossom resting on a round green lily pad. Its pointed petals open wide. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007662848869959514
+    },
+    "generatedAt": "2026-12-08T20:35:10.795Z"
+  },
+  "waterfall": {
+    "file": "waterfall.png",
+    "material": "waterfall",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "White water pouring over a grey rocky cliff. Mist and splashes rise at the bottom. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005906048085954454
+    },
+    "generatedAt": "2026-12-08T20:35:20.800Z"
+  },
+  "windmill": {
+    "file": "windmill.png",
+    "material": "windmill",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small brick windmill with four large white sails. A wooden door sits at its base. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006058281739552816
+    },
+    "generatedAt": "2026-12-08T20:35:32.334Z"
+  },
+  "wire": {
+    "file": "wire.png",
+    "material": "wire",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A coiled copper wire with bare shiny ends. Its loops spiral neatly. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0056269759602016875
+    },
+    "generatedAt": "2026-12-08T20:35:39.195Z"
+  },
+  "airplane": {
+    "file": "airplane.png",
+    "material": "airplane",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A white passenger airplane with swept wings and a blue stripe. It flies to the right. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0056761373943752715
+    },
+    "generatedAt": "2026-12-08T20:35:46.990Z"
+  },
+  "allergy": {
+    "file": "allergy.png",
+    "material": "allergy",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A red sneezing face with watery eyes and a small tissue. Tiny specks of pollen float around it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007101767460505168
+    },
+    "generatedAt": "2026-12-08T20:36:06.485Z"
+  },
+  "angel": {
+    "file": "angel.png",
+    "material": "angel",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small figure in a white robe with feathered wings and a golden halo. Soft light glows around it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0069407593939039445
+    },
+    "generatedAt": "2026-12-08T20:36:26.162Z"
+  },
+  "astronaut": {
+    "file": "astronaut.png",
+    "material": "astronaut",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A person in a bulky white spacesuit with a gold reflective visor. A small flag patch is on its arm. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.009076426002714369
+    },
+    "generatedAt": "2026-12-08T20:37:03.258Z"
+  },
+  "birdhouse": {
+    "file": "birdhouse.png",
+    "material": "birdhouse",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small wooden birdhouse with a round entrance hole and a pointed roof. It is mounted on a short post. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007541105747222901
+    },
+    "generatedAt": "2026-12-08T20:38:18.545Z"
+  },
+  "blood": {
+    "file": "blood.png",
+    "material": "blood",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single large dark red drop. A small white highlight shines near its top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005905507882436116
+    },
+    "generatedAt": "2026-12-08T20:38:28.764Z"
+  },
+  "carbon-dioxide": {
+    "file": "carbon-dioxide.png",
+    "material": "carbon-dioxide",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A grey cloud bubble with a dark carbon atom between two lighter oxygen atoms. Thin lines join the spheres. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005961272239685058
+    },
+    "generatedAt": "2026-12-08T20:38:39.380Z"
+  },
+  "clock": {
+    "file": "clock.png",
+    "material": "clock",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round red alarm clock with two silver bells on top. Black hands point to the numbers. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005714525752597385
+    },
+    "generatedAt": "2026-12-08T20:38:59.888Z"
+  },
+  "cold": {
+    "file": "cold.png",
+    "material": "cold",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pale blue shivering face wrapped in a striped scarf. A small icicle hangs from its nose. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006221377611160279
+    },
+    "generatedAt": "2026-12-08T20:39:13.984Z"
+  },
+  "corpse": {
+    "file": "corpse.png",
+    "material": "corpse",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pale cartoon figure lying flat on its back with crossed-out eyes. It rests on a small patch of grey ground. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00615621198548211
+    },
+    "generatedAt": "2026-12-08T20:39:26.408Z"
+  },
+  "cyborg": {
+    "file": "cyborg.png",
+    "material": "cyborg",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A human head with half its face covered by silver metal plating. One eye glows red. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005981174521976047
+    },
+    "generatedAt": "2026-12-08T20:39:36.722Z"
+  },
+  "double-rainbow": {
+    "file": "double-rainbow.png",
+    "material": "double-rainbow",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "Two arching rainbows, one nested above the other. The outer arc is fainter with reversed colours. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006245834324094984
+    },
+    "generatedAt": "2026-12-08T20:39:50.471Z"
+  },
+  "duck": {
+    "file": "duck.png",
+    "material": "duck",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A yellow duck floating on a patch of blue water. It has an orange bill and a small wing. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00565062141418457
+    },
+    "generatedAt": "2026-12-08T20:39:57.999Z"
+  },
+  "dynamite": {
+    "file": "dynamite.png",
+    "material": "dynamite",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bundle of three red dynamite sticks tied with a band. A lit fuse sparks on top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00603604605462816
+    },
+    "generatedAt": "2026-12-08T20:40:09.063Z"
+  },
+  "eagle": {
+    "file": "eagle.png",
+    "material": "eagle",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A brown eagle with spread wings and a white head. Its hooked yellow beak points sideways. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005979541725582547
+    },
+    "generatedAt": "2026-12-08T20:40:19.476Z"
+  },
+  "electrician": {
+    "file": "electrician.png",
+    "material": "electrician",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A person in a yellow hard hat holding a red screwdriver. A small lightning bolt badge is on the shirt. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006314039336310493
+    },
+    "generatedAt": "2026-12-08T20:40:33.504Z"
+  },
+  "excalibur": {
+    "file": "excalibur.png",
+    "material": "excalibur",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A gleaming silver sword thrust point-down into a grey stone. Its gold hilt shines with a blue gem. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006578846163219876
+    },
+    "generatedAt": "2026-12-08T20:40:49.252Z"
+  },
+  "family": {
+    "file": "family.png",
+    "material": "family",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "Three simple figures standing together: two adults and a small child. They hold hands. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006562375333574084
+    },
+    "generatedAt": "2026-12-08T20:41:05.772Z"
+  },
+  "farmer": {
+    "file": "farmer.png",
+    "material": "farmer",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A person in a straw hat and blue overalls. A pitchfork rests over the shoulder. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006203667773140802
+    },
+    "generatedAt": "2026-12-08T20:41:19.260Z"
+  },
+  "fireman": {
+    "file": "fireman.png",
+    "material": "fireman",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A person in a red helmet and tan protective coat with reflective stripes. A coiled hose hangs at the side. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006014474577373929
+    },
+    "generatedAt": "2026-12-08T20:41:31.016Z"
+  },
+  "flamethrower": {
+    "file": "flamethrower.png",
+    "material": "flamethrower",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A grey metal nozzle shooting a stream of orange and yellow flame. A tank strap hangs below. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006152303271823459
+    },
+    "generatedAt": "2026-12-08T20:41:43.141Z"
+  },
+  "gardener": {
+    "file": "gardener.png",
+    "material": "gardener",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A person in a green apron holding a small watering can. A flower grows at their feet. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006852468967437744
+    },
+    "generatedAt": "2026-12-08T20:42:01.328Z"
+  },
+  "hard-roe": {
+    "file": "hard-roe.png",
+    "material": "hard-roe",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A cluster of small round orange fish eggs. Each egg is glossy with a tiny highlight. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007722776068581475
+    },
+    "generatedAt": "2026-12-08T20:42:50.141Z"
+  },
+  "hay-bale": {
+    "file": "hay-bale.png",
+    "material": "hay-bale",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A rectangular golden bale of straw tied with two strings. Loose stalks poke out of its sides. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007550134605831571
+    },
+    "generatedAt": "2026-12-08T20:43:14.216Z"
+  },
+  "hummingbird": {
+    "file": "hummingbird.png",
+    "material": "hummingbird",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tiny green hummingbird hovering with blurred wings. Its long thin beak points forward. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00601988508966234
+    },
+    "generatedAt": "2026-12-08T20:43:24.700Z"
+  },
+  "idea": {
+    "file": "idea.png",
+    "material": "idea",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A glowing yellow light bulb above a small thought bubble. Short rays of light shine from it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005984472274780273
+    },
+    "generatedAt": "2026-12-08T20:43:35.558Z"
+  },
+  "lamp": {
+    "file": "lamp.png",
+    "material": "lamp",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small desk lamp with a bent metal arm and a round shade. Warm yellow light spills from it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006218770451015897
+    },
+    "generatedAt": "2026-12-08T20:43:48.759Z"
+  },
+  "lawn-mower": {
+    "file": "lawn-mower.png",
+    "material": "lawn-mower",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A red push lawn mower with black wheels and a long handle. A few grass clippings scatter behind it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005954769717322455
+    },
+    "generatedAt": "2026-12-08T20:43:59.523Z"
+  },
+  "light": {
+    "file": "light.png",
+    "material": "light",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bright white glowing orb with soft yellow rays. Its glow fades outward in rings. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0062982774840460885
+    },
+    "generatedAt": "2026-12-08T20:44:13.511Z"
+  },
+  "lightsaber": {
+    "file": "lightsaber.png",
+    "material": "lightsaber",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A glowing blue energy blade rising from a silver metal hilt. The blade has a bright white core. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0071585774421691895
+    },
+    "generatedAt": "2026-12-08T20:44:33.708Z"
+  },
+  "lizard": {
+    "file": "lizard.png",
+    "material": "lizard",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small green lizard with a long curled tail. Its tiny legs are spread as it crawls. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006725656933254666
+    },
+    "generatedAt": "2026-12-08T20:44:51.974Z"
+  },
+  "love": {
+    "file": "love.png",
+    "material": "love",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bright red heart with a pink highlight. Small sparkles float around it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005911771456400553
+    },
+    "generatedAt": "2026-12-08T20:45:01.856Z"
+  },
+  "microscope": {
+    "file": "microscope.png",
+    "material": "microscope",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A grey and black microscope with an eyepiece and a small stage. A glass slide rests under its lens. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006068051391177708
+    },
+    "generatedAt": "2026-12-08T20:45:13.713Z"
+  },
+  "music": {
+    "file": "music.png",
+    "material": "music",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "Two black eighth notes joined by a beam. Small colourful sparkles float around them. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005694806337356567
+    },
+    "generatedAt": "2026-12-08T20:45:21.039Z"
+  },
+  "needle": {
+    "file": "needle.png",
+    "material": "needle",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A thin silver sewing needle with a red thread through its eye. The thread trails in a loose curl. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [1, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006060155444675022
+    },
+    "generatedAt": "2026-12-08T20:45:32.785Z"
+  },
+  "nerd": {
+    "file": "nerd.png",
+    "material": "nerd",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A smiling person with thick round glasses and a pocket protector full of pens. Their hair is neatly parted. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006184983253479004
+    },
+    "generatedAt": "2026-12-08T20:45:45.746Z"
+  },
+  "nest": {
+    "file": "nest.png",
+    "material": "nest",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round woven nest of brown twigs. Three small blue eggs sit inside. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005975660747951932
+    },
+    "generatedAt": "2026-12-08T20:45:56.536Z"
+  },
+  "oil": {
+    "file": "oil.png",
+    "material": "oil",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A glossy black oil drop with a rainbow sheen. A small puddle spreads beneath it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006102569447623359
+    },
+    "generatedAt": "2026-12-08T20:46:09.566Z"
+  },
+  "omelette": {
+    "file": "omelette.png",
+    "material": "omelette",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A folded golden omelette on a white plate. Bits of green herbs dot its top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00722308701939053
+    },
+    "generatedAt": "2026-12-08T20:46:31.602Z"
+  },
+  "owl": {
+    "file": "owl.png",
+    "material": "owl",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round brown owl with large yellow eyes and ear tufts. It perches on a short branch. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00888767875565423
+    },
+    "generatedAt": "2026-12-08T20:47:19.217Z"
+  },
+  "ozone": {
+    "file": "ozone.png",
+    "material": "ozone",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pale blue triangle of three joined spheres. A faint glow surrounds the molecule. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00613611274295383
+    },
+    "generatedAt": "2026-12-08T20:47:31.284Z"
+  },
+  "paint": {
+    "file": "paint.png",
+    "material": "paint",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tipped paint can spilling a bright splash of colour. A brush rests across its rim. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00579484494527181
+    },
+    "generatedAt": "2026-12-08T20:47:39.636Z"
+  },
+  "peacock": {
+    "file": "peacock.png",
+    "material": "peacock",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A peacock with a fanned tail of green and blue eye feathers. Its body is a bright royal blue. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006415985133912829
+    },
+    "generatedAt": "2026-12-08T20:47:55.520Z"
+  },
+  "phoenix": {
+    "file": "phoenix.png",
+    "material": "phoenix",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bird made of orange and red flames with spread wings. Sparks trail from its tail feathers. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006240730735990736
+    },
+    "generatedAt": "2026-12-08T20:48:11.632Z"
+  },
+  "prism": {
+    "file": "prism.png",
+    "material": "prism",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A clear triangular glass prism. A white beam enters one side and leaves as a fan of colours. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006024422036276924
+    },
+    "generatedAt": "2026-12-08T20:48:23.700Z"
+  },
+  "ruins": {
+    "file": "ruins.png",
+    "material": "ruins",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "Broken grey stone columns and a crumbling wall. Green moss grows in the cracks. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005973433335622152
+    },
+    "generatedAt": "2026-12-08T20:48:34.340Z"
+  },
+  "safe": {
+    "file": "safe.png",
+    "material": "safe",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A heavy dark grey metal safe with a round combination dial. A silver handle sits beside the dial. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005985156112247043
+    },
+    "generatedAt": "2026-12-08T20:48:45.069Z"
+  },
+  "safety-glasses": {
+    "file": "safety-glasses.png",
+    "material": "safety-glasses",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pair of clear wraparound protective goggles with yellow side shields. A strap loops behind them. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006181256771087646
+    },
+    "generatedAt": "2026-12-08T20:48:58.108Z"
+  },
+  "scarecrow": {
+    "file": "scarecrow.png",
+    "material": "scarecrow",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A straw-stuffed figure on a wooden pole wearing a patched shirt and a floppy hat. Straw pokes from its sleeves. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006303504281573826
+    },
+    "generatedAt": "2026-12-08T20:49:12.579Z"
+  },
+  "seagull": {
+    "file": "seagull.png",
+    "material": "seagull",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A white seagull with grey wings spread in flight. It has a yellow beak. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006386096503999498
+    },
+    "generatedAt": "2026-12-08T20:49:26.658Z"
+  },
+  "sickness": {
+    "file": "sickness.png",
+    "material": "sickness",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pale green face with a thermometer in its mouth. Small sweat drops sit on its forehead. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006453746504253811
+    },
+    "generatedAt": "2026-12-08T20:49:42.833Z"
+  },
+  "star": {
+    "file": "star.png",
+    "material": "star",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bright yellow five-pointed star. A white sparkle glints at its top point. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007953783141242133
+    },
+    "generatedAt": "2026-12-08T20:50:11.187Z"
+  },
+  "sunglasses": {
+    "file": "sunglasses.png",
+    "material": "sunglasses",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pair of dark sunglasses with black frames. A white glare slants across the lenses. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006167083846198188
+    },
+    "generatedAt": "2026-12-08T20:50:23.956Z"
+  },
+  "surfer": {
+    "file": "surfer.png",
+    "material": "surfer",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A person riding a red surfboard on a curling blue wave. Their arms are spread for balance. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.009193081325954863
+    },
+    "generatedAt": "2026-12-08T20:51:02.947Z"
+  },
+  "swim-goggles": {
+    "file": "swim-goggles.png",
+    "material": "swim-goggles",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A pair of blue swim goggles with clear lenses and a rubber strap. Water droplets cling to the lenses. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006644305838478936
+    },
+    "generatedAt": "2026-12-08T20:51:20.276Z"
+  },
+  "taser": {
+    "file": "taser.png",
+    "material": "taser",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A yellow and black handheld stun device with two prongs. A small blue spark arcs between them. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007378739092085097
+    },
+    "generatedAt": "2026-12-08T20:51:42.154Z"
+  },
+  "the-one-ring": {
+    "file": "the-one-ring.png",
+    "material": "the-one-ring",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A plain gold band ring resting on dark volcanic rock. A faint orange glow shines around it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -2],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00597866694132487
+    },
+    "generatedAt": "2026-12-08T20:51:53.749Z"
+  },
+  "tool": {
+    "file": "tool.png",
+    "material": "tool",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A silver wrench crossed over a wooden-handled hammer. Both have bright metal highlights. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005910227378209432
+    },
+    "generatedAt": "2026-12-08T20:52:03.155Z"
+  },
+  "toucan": {
+    "file": "toucan.png",
+    "material": "toucan",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A black toucan with a huge orange and yellow beak. It perches on a short branch. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006719661686155532
+    },
+    "generatedAt": "2026-12-08T20:52:20.346Z"
+  },
+  "tree": {
+    "file": "tree.png",
+    "material": "tree",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A leafy green oak tree with a round crown and a brown trunk. A few roots spread at its base. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005842921336491903
+    },
+    "generatedAt": "2026-12-08T20:52:30.126Z"
+  },
+  "turtle": {
+    "file": "turtle.png",
+    "material": "turtle",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small green turtle with a brown patterned shell. Its head pokes out to the side. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006120786613888211
+    },
+    "generatedAt": "2026-12-08T20:52:41.853Z"
+  },
+  "vase": {
+    "file": "vase.png",
+    "material": "vase",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tall blue ceramic vase holding two pink flowers. A white pattern wraps its neck. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005948248889711168
+    },
+    "generatedAt": "2026-12-08T20:53:13.737Z"
+  },
+  "warrior": {
+    "file": "warrior.png",
+    "material": "warrior",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A figure in a steel helmet and brown armour holding a sword and a round shield. It stands ready. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005742514981163873
+    },
+    "generatedAt": "2026-12-08T20:53:22.056Z"
+  },
+  "water-gun": {
+    "file": "water-gun.png",
+    "material": "water-gun",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bright green and orange plastic water pistol. A stream of blue water squirts from its nozzle. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005922446648279826
+    },
+    "generatedAt": "2026-12-08T20:53:32.562Z"
+  },
+  "wind-turbine": {
+    "file": "wind-turbine.png",
+    "material": "wind-turbine",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tall white wind turbine with three slim blades. It stands on a small green hill. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005983467976252238
+    },
+    "generatedAt": "2026-12-08T20:53:43.675Z"
+  },
+  "wizard": {
+    "file": "wizard.png",
+    "material": "wizard",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "An old figure in a tall pointed blue hat and robe with a long white beard. It holds a glowing staff. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [1, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005658940103318956
+    },
+    "generatedAt": "2026-12-08T20:53:50.837Z"
+  },
+  "sea": {
+    "file": "sea.png",
+    "material": "sea",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single rolling blue wave with a white foam crest curling over. A few small droplets splash from its tip. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0059949753284454345
+    },
+    "generatedAt": "2026-12-08T20:54:12.321Z"
+  },
+  "beach": {
+    "file": "beach.png",
+    "material": "beach",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small round island of golden sand with a red and white striped umbrella planted in it. A thin ring of blue water with white foam laps at its edge. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006159729348288642
+    },
+    "generatedAt": "2026-12-08T20:54:25.091Z"
+  },
+  "desert": {
+    "file": "desert.png",
+    "material": "desert",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small round mound of golden sand dunes with a tiny green cactus on top. A pale yellow sun glints beside it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006085913817087809
+    },
+    "generatedAt": "2026-12-08T20:54:37.391Z"
+  },
+  "river": {
+    "file": "river.png",
+    "material": "river",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A short winding ribbon of blue water curving in an S shape. White ripples and two small green reeds line its banks. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006232641988330417
+    },
+    "generatedAt": "2026-12-08T20:54:50.755Z"
+  },
+  "day": {
+    "file": "day.png",
+    "material": "day",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round bright yellow sun beside one small fluffy white cloud. Short golden rays shine around the sun. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00623605767885844
+    },
+    "generatedAt": "2026-12-08T20:55:03.311Z"
+  },
+  "twilight": {
+    "file": "twilight.png",
+    "material": "twilight",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A round orb fading from deep purple at the top to warm orange at the bottom. A thin crescent moon and a tiny star sit inside it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007893223206202189
+    },
+    "generatedAt": "2026-12-08T20:55:31.317Z"
+  },
+  "grim-reaper": {
+    "file": "grim-reaper.png",
+    "material": "grim-reaper",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tall figure in a hooded black cloak holding a long scythe. Its face is hidden in shadow. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 2
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006212470637427437
+    },
+    "generatedAt": "2026-12-08T20:56:45.515Z"
+  },
+  "unicorn": {
+    "file": "unicorn.png",
+    "material": "unicorn",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A white horse with a golden spiral horn and a rainbow mane. It stands with one hoof raised. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 2
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005851917743682862
+    },
+    "generatedAt": "2026-12-08T20:57:02.394Z"
+  },
+  "bank": {
+    "file": "bank.png",
+    "material": "bank",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small stone bank building with three white columns and a triangular roof. A gold coin sign hangs above its door, with empty space all around it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006430876149071588
+    },
+    "generatedAt": "2026-12-08T20:57:25.797Z"
+  },
+  "barn": {
+    "file": "barn.png",
+    "material": "barn",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small red wooden barn with a white X on its door and a dark pitched roof. It is tiny and centred, with empty space all around it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005656199057896932
+    },
+    "generatedAt": "2026-12-08T20:57:32.903Z"
+  },
+  "city": {
+    "file": "city.png",
+    "material": "city",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small cluster of four grey and blue skyscrapers of different heights. Yellow windows dot their faces, with empty sky around them. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.0063760157956017395
+    },
+    "generatedAt": "2026-12-08T20:58:00.795Z"
+  },
+  "ostrich": {
+    "file": "ostrich.png",
+    "material": "ostrich",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small ostrich standing upright with a fluffy black body and a long pink neck. Its thin legs fit fully inside the frame. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1561
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007201307058334351
+    },
+    "generatedAt": "2026-12-08T20:58:22.681Z"
+  },
+  "bayonet": {
+    "file": "bayonet.png",
+    "material": "bayonet",
+    "set": "catalogue-icons",
+    "ticket": 1561,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A short silver dagger blade with a small dark ring-shaped hilt, drawn diagonally and small. Its edge has a bright glint, with empty space around it. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 4
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005788445419735379
+    },
+    "generatedAt": "2026-12-08T20:59:40.635Z"
+  },
+  "algae": {
+    "file": "algae.png",
+    "material": "algae",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small floating clump of bright green slimy algae strands. Wet highlights glisten on its soft, stringy edges. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [-1, -2],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:23:02.972Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/algae.png",
+    "approvedFor": 1561
+  },
+  "ash": {
+    "file": "ash.png",
+    "material": "ash",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small heap of soft grey ash with darker charcoal flecks. A thin wisp of pale smoke curls up from the top. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, -3],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:23:13.112Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/ash.png",
+    "approvedFor": 1561
+  },
+  "coal": {
+    "file": "coal.png",
+    "material": "coal",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A chunky lump of black coal with sharp faceted edges. Its glossy faces catch dark blue-grey highlights. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:23:24.075Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/coal.png",
+    "approvedFor": 1561
+  },
+  "cotton": {
+    "file": "cotton.png",
+    "material": "cotton",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A fluffy white cotton boll bursting from a brown dried pod. Its soft round tufts have pale grey shadows. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [-1, 1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:23:36.806Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/cotton.png",
+    "approvedFor": 1561
+  },
+  "eruption": {
+    "file": "eruption.png",
+    "material": "eruption",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small brown volcano cone blasting a fountain of bright orange lava from its crater. Dark smoke and glowing sparks spray upward. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:23:44.176Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/eruption.png",
+    "approvedFor": 1561
+  },
+  "explosion": {
+    "file": "explosion.png",
+    "material": "explosion",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A jagged starburst explosion with a white-yellow core and orange and red spikes. Small dark debris specks fly outward. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:23:54.234Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/explosion.png",
+    "approvedFor": 1561
+  },
+  "fog": {
+    "file": "fog.png",
+    "material": "fog",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A low, wide bank of pale grey fog made of soft layered wisps. Its edges fade into faint translucent streaks. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:24:01.585Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/fog.png",
+    "approvedFor": 1561
+  },
+  "garden": {
+    "file": "garden.png",
+    "material": "garden",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small patch of dark soil holding a cluster of green leafy plants and two tiny flowers. One flower is red and one is yellow. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:24:20.624Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/garden.png",
+    "approvedFor": 1561
+  },
+  "grass": {
+    "file": "grass.png",
+    "material": "grass",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tuft of bright green grass blades growing from a small clump of brown earth. The blades are tall, pointed and slightly curved. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:24:31.738Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/grass.png",
+    "approvedFor": 1561
+  },
+  "hurricane": {
+    "file": "hurricane.png",
+    "material": "hurricane",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tight spiral of dark grey and blue storm clouds swirling around a clear central eye. Thin white streaks show its spinning winds. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:24:39.055Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/hurricane.png",
+    "approvedFor": 1561
+  },
+  "isle": {
+    "file": "isle.png",
+    "material": "isle",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small sandy island with one palm tree, ringed by blue water. The sand is pale yellow and the palm leaves are bright green. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:24:53.030Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/isle.png",
+    "approvedFor": 1561
+  },
+  "metal": {
+    "file": "metal.png",
+    "material": "metal",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A shiny silver-grey metal ingot with bevelled edges. Bright white highlights run along its top face. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:25:01.133Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/metal.png",
+    "approvedFor": 1561
+  },
+  "moss": {
+    "file": "moss.png",
+    "material": "moss",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A rounded grey stone covered on top by a soft cushion of green moss. The moss has lighter green speckles. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:25:08.861Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/moss.png",
+    "approvedFor": 1561
+  },
+  "mountain": {
+    "file": "mountain.png",
+    "material": "mountain",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A tall grey mountain peak with a white snowy cap. Darker rock shading marks its steep sides. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:25:16.304Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/mountain.png",
+    "approvedFor": 1561
+  },
+  "sand": {
+    "file": "sand.png",
+    "material": "sand",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A small heap of fine golden sand with tiny lighter grains on its slopes. Its smooth mound casts a soft tan shadow. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:25:26.439Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/sand.png",
+    "approvedFor": 1561
+  },
+  "seaweed": {
+    "file": "seaweed.png",
+    "material": "seaweed",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A few wavy strands of dark green and olive seaweed rising from a small rock. The fronds have ruffled edges and wet highlights. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:25:38.644Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/seaweed.png",
+    "approvedFor": 1561
+  },
+  "sky": {
+    "file": "sky.png",
+    "material": "sky",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A rounded square patch of bright blue sky with one small white cloud. The blue gets lighter toward the bottom. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:25:53.354Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/sky.png",
+    "approvedFor": 1561
+  },
+  "storm": {
+    "file": "storm.png",
+    "material": "storm",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A dark grey storm cloud with a small yellow lightning bolt striking down from it. Short blue rain streaks fall beside the bolt. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "generations",
+      "generations": 1
+    },
+    "generatedAt": "2026-12-08T00:26:08.029Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/storm.png",
+    "approvedFor": 1561
+  },
+  "swamp": {
+    "file": "swamp.png",
+    "material": "swamp",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A murky green-brown pool with reeds and a lily pad poking out of it. Small bubbles float on its dark surface. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 3
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.007442666636572944
+    },
+    "generatedAt": "2026-12-08T00:27:56.788Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/swamp.png",
+    "approvedFor": 1561
+  },
+  "tobacco": {
+    "file": "tobacco.png",
+    "material": "tobacco",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A bundle of dried brown tobacco leaves tied together at the stem. The leaves are wrinkled, with lighter golden veins. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [-1, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006726581043667264
+    },
+    "generatedAt": "2026-12-08T00:26:40.515Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/tobacco.png",
+    "approvedFor": 1561
+  },
+  "tsunami": {
+    "file": "tsunami.png",
+    "material": "tsunami",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A towering curling blue wave with a white foamy crest about to crash down. Darker blue fills its hollow underside. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.005953499423133003
+    },
+    "generatedAt": "2026-12-08T00:26:51.800Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/tsunami.png",
+    "approvedFor": 1561
+  },
+  "wall": {
+    "file": "wall.png",
+    "material": "wall",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A short section of wall built from red-brown bricks in staggered rows. Pale grey mortar lines separate the bricks. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, -1],
+    "usage": {
+      "type": "usd",
+      "usd": 0.00575276713901096
+    },
+    "generatedAt": "2026-12-08T00:27:00.290Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/wall.png",
+    "approvedFor": 1561
+  },
+  "wave": {
+    "file": "wave.png",
+    "material": "wave",
+    "set": "generation-3-audition",
+    "ticket": 1523,
+    "source": "generated",
+    "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+    "request": {
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "outline": "single color black outline",
+      "shading": "medium shading",
+      "detail": "medium detail",
+      "text_guidance_scale": 8,
+      "description": "A single curling ocean wave in rich blue with a white foamy tip. Lighter turquoise highlights run along its curve. Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+      "seed": 1523
+    },
+    "centringShift": [0, 0],
+    "usage": {
+      "type": "usd",
+      "usd": 0.006073659234576755
+    },
+    "generatedAt": "2026-12-08T00:27:11.107Z",
+    "copiedFrom": "doc/research/alchemy/audition-gen3/wave.png",
+    "approvedFor": 1561
   }
 }

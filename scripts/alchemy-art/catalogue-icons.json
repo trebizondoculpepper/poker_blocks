@@ -1,0 +1,704 @@
+{
+  "ticket": 1561,
+  "catalogue": "normalized",
+  "purpose": "Icons for every remaining material through generation six, in the style of the approved first set (#1522) and generation-three audition (#1523). Runtime assets: written to src/assets/alchemy/ and mapped in the normalized source configuration.",
+  "endpoint": "https://api.pixellab.ai/v1/generate-image-pixflux",
+  "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+  "style": {
+    "suffix": "Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+    "image_size": {
+      "width": 32,
+      "height": 32
+    },
+    "no_background": true,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "text_guidance_scale": 8
+  },
+  "requirements": {
+    "size": 32,
+    "padding": 1,
+    "corner": 3
+  },
+  "output": "src/assets/alchemy",
+  "review": "doc/research/alchemy/catalogue-icons",
+  "materials": {
+    "pressure": {
+      "seed": 1561,
+      "prompt": "A pale grey sphere squeezed between two curved white arrows pressing inward. Faint blue swirls compress at its centre."
+    },
+    "rain": {
+      "seed": 1561,
+      "prompt": "A small blue-grey cloud with three slanted blue raindrops falling beneath it. The drops have tiny white highlights."
+    },
+    "sea": {
+      "seed": 1561,
+      "prompt": "A single rolling blue wave with a white foam crest curling over. A few small droplets splash from its tip."
+    },
+    "steam": {
+      "seed": 1561,
+      "prompt": "Three soft white wisps curling upward from a small puff of vapour. The wisps fade to pale grey at their tips."
+    },
+    "atmosphere": {
+      "seed": 1561,
+      "prompt": "A small blue planet wrapped in a thin glowing pale blue halo. A few white cloud streaks circle the globe."
+    },
+    "brick": {
+      "seed": 1561,
+      "prompt": "A single rectangular red-orange clay brick with rough edges. Darker speckles and a pale mortar line cross its face."
+    },
+    "cloud": {
+      "seed": 1561,
+      "prompt": "A fluffy white cumulus cloud with three rounded puffs. Light blue shading sits along its flat underside."
+    },
+    "earthquake": {
+      "seed": 1561,
+      "prompt": "A brown ground slab split by a jagged dark crack. Small rock chunks jump up from the broken edges."
+    },
+    "flood": {
+      "seed": 1561,
+      "prompt": "A small wooden house half sunk in rising blue water. Ripples spread around its walls and roof."
+    },
+    "geyser": {
+      "seed": 1561,
+      "prompt": "A tall white jet of water and steam bursting from a small rocky mound. Droplets spray out at the top."
+    },
+    "granite": {
+      "seed": 1561,
+      "prompt": "A chunky grey stone block speckled with black, white and pink grains. Its faces are flat and slightly polished."
+    },
+    "gunpowder": {
+      "seed": 1561,
+      "prompt": "A small pile of coarse dark grey powder with black grains. A few loose specks scatter around its base."
+    },
+    "obsidian": {
+      "seed": 1561,
+      "prompt": "A sharp glossy black volcanic glass shard. Purple and violet glints run along its fractured edges."
+    },
+    "ocean": {
+      "seed": 1561,
+      "prompt": "A wide deep navy wave curling over with a white foam crest. Darker blue water swirls beneath it."
+    },
+    "plant": {
+      "seed": 1561,
+      "prompt": "A small green seedling with two round leaves on a short stem. It sprouts from a little mound of brown soil."
+    },
+    "salt": {
+      "seed": 1561,
+      "prompt": "A small white pile of sparkling salt crystals. A few cube-shaped grains sit beside it."
+    },
+    "stone": {
+      "seed": 1561,
+      "prompt": "A smooth rounded grey stone with a flat bottom. Lighter highlights and a few small cracks mark its surface."
+    },
+    "volcano": {
+      "seed": 1561,
+      "prompt": "A brown cone-shaped mountain with bright orange lava spilling from its crater. A dark grey smoke puff rises above it."
+    },
+    "wind": {
+      "seed": 1561,
+      "prompt": "Three curling pale blue gust lines sweeping from left to right. Their tips spiral into small loops."
+    },
+    "archipelago": {
+      "seed": 1561,
+      "prompt": "A chain of four small green islands in a patch of blue water. Each has a sandy rim."
+    },
+    "atomic-bomb": {
+      "seed": 1561,
+      "prompt": "A tall mushroom cloud of orange fire and grey smoke. Its round cap glows bright yellow at the core."
+    },
+    "beach": {
+      "seed": 1561,
+      "prompt": "A small round island of golden sand with a red and white striped umbrella planted in it. A thin ring of blue water with white foam laps at its edge."
+    },
+    "blade": {
+      "seed": 1561,
+      "prompt": "A single silver knife blade without a handle. Its sharp edge has a bright white glint."
+    },
+    "boiler": {
+      "seed": 1561,
+      "prompt": "A round copper tank with rivets and a pressure gauge on top. A small puff of white steam escapes from a valve."
+    },
+    "bullet": {
+      "seed": 1561,
+      "prompt": "A single brass bullet with a pointed copper tip. Shiny highlights run along its side."
+    },
+    "cactus": {
+      "seed": 1561,
+      "prompt": "A green saguaro cactus with two upturned arms. Tiny white spines dot its ribbed body."
+    },
+    "clay": {
+      "seed": 1561,
+      "prompt": "A lump of smooth reddish-brown clay with a thumbprint pressed into it. Its surface looks soft and slightly wet."
+    },
+    "desert": {
+      "seed": 1561,
+      "prompt": "A small round mound of golden sand dunes with a tiny green cactus on top. A pale yellow sun glints beside it."
+    },
+    "dew": {
+      "seed": 1561,
+      "prompt": "A single round water droplet resting on a bright green blade of grass. The drop has a white sparkle."
+    },
+    "diamond": {
+      "seed": 1561,
+      "prompt": "A brilliant cut pale blue diamond with sharp facets. White sparkles flash from its top edges."
+    },
+    "dune": {
+      "seed": 1561,
+      "prompt": "A single smooth curved sand dune with a sharp ridge. Light wind ripples line its sunlit side."
+    },
+    "electricity": {
+      "seed": 1561,
+      "prompt": "A bright yellow zigzag lightning bolt. Small white sparks crackle around its edges."
+    },
+    "fireworks": {
+      "seed": 1561,
+      "prompt": "A bursting starburst of red, gold and blue sparks. Bright trails radiate out from its centre."
+    },
+    "flower": {
+      "seed": 1561,
+      "prompt": "A red flower with five round petals and a yellow centre. It has a short green stem with one leaf."
+    },
+    "glass": {
+      "seed": 1561,
+      "prompt": "A clear pane of pale blue glass with a diagonal white shine. Its edges are thin and slightly darker."
+    },
+    "grenade": {
+      "seed": 1561,
+      "prompt": "A round olive-green grenade with a ridged body. A silver pin ring and lever sit on top."
+    },
+    "horizon": {
+      "seed": 1561,
+      "prompt": "A flat green line of land meeting a pale blue sky. A half sun peeks above the line."
+    },
+    "house": {
+      "seed": 1561,
+      "prompt": "A small cottage with cream walls and a red pitched roof. It has a wooden door and one square window."
+    },
+    "ivy": {
+      "seed": 1561,
+      "prompt": "A climbing green vine with heart-shaped leaves winding up a grey stone. Small tendrils curl at its ends."
+    },
+    "life": {
+      "seed": 1561,
+      "prompt": "A glowing green heart shape with a small sprout on top. Soft sparkles surround it."
+    },
+    "moon": {
+      "seed": 1561,
+      "prompt": "A pale cream crescent moon with a few grey craters. A faint glow outlines its curve."
+    },
+    "mountain-range": {
+      "seed": 1561,
+      "prompt": "Three jagged grey mountain peaks side by side with snowy white tops. The middle peak is the tallest."
+    },
+    "pond": {
+      "seed": 1561,
+      "prompt": "A small oval pond of blue water ringed by green grass. A lily pad floats on its surface."
+    },
+    "pop-rocks": {
+      "seed": 1561,
+      "prompt": "A small torn pink candy packet spilling colourful crackling crystals. Tiny star-shaped pops burst from the crystals."
+    },
+    "quicksand": {
+      "seed": 1561,
+      "prompt": "A pit of wet tan sand swirling inward in a spiral. A few bubbles rise at its centre."
+    },
+    "river": {
+      "seed": 1561,
+      "prompt": "A short winding ribbon of blue water curving in an S shape. White ripples and two small green reeds line its banks."
+    },
+    "rust": {
+      "seed": 1561,
+      "prompt": "A flaking orange-brown iron plate with patchy rust spots. Bits of corrosion crumble at its edges."
+    },
+    "sandstone": {
+      "seed": 1561,
+      "prompt": "A layered block of tan and orange stone. Horizontal stripes of different shades run across it."
+    },
+    "sandstorm": {
+      "seed": 1561,
+      "prompt": "A swirling brown whirlwind of sand and dust. Grains streak outward from its spinning funnel."
+    },
+    "sound": {
+      "seed": 1561,
+      "prompt": "Three curved concentric sound waves spreading from a small dot. The arcs fade from purple to pale blue."
+    },
+    "steel": {
+      "seed": 1561,
+      "prompt": "A polished silver-grey steel ingot with bevelled edges. A bright reflection streaks across its top."
+    },
+    "sun": {
+      "seed": 1561,
+      "prompt": "A bright yellow sun disc with short orange rays all around it. Its centre glows white."
+    },
+    "aquarium": {
+      "seed": 1561,
+      "prompt": "A small glass fish tank filled with blue water. A tiny orange fish swims among green weeds."
+    },
+    "bacteria": {
+      "seed": 1561,
+      "prompt": "A green rod-shaped microbe with wiggling hair-like tails. Small dots fill its translucent body."
+    },
+    "bird": {
+      "seed": 1561,
+      "prompt": "A small blue songbird perched with folded wings. It has a short orange beak and a black eye."
+    },
+    "blender": {
+      "seed": 1561,
+      "prompt": "A kitchen blender with a clear jar and a silver blade inside. Its base is red with one round button."
+    },
+    "bridge": {
+      "seed": 1561,
+      "prompt": "A brown arched stone bridge spanning a strip of blue water. Small railings line its top."
+    },
+    "dam": {
+      "seed": 1561,
+      "prompt": "A tall grey concrete wall holding back blue water. A white spray gushes from a gap at its base."
+    },
+    "day": {
+      "seed": 1561,
+      "prompt": "A round bright yellow sun beside one small fluffy white cloud. Short golden rays shine around the sun."
+    },
+    "eclipse": {
+      "seed": 1561,
+      "prompt": "A black disc covering a bright sun, leaving a glowing white and orange ring. Faint rays fan out behind it."
+    },
+    "egg": {
+      "seed": 1561,
+      "prompt": "A single smooth white egg standing upright. A soft highlight curves along its side."
+    },
+    "glasses": {
+      "seed": 1561,
+      "prompt": "A pair of round black-framed eyeglasses. Their lenses have small white reflections."
+    },
+    "gold": {
+      "seed": 1561,
+      "prompt": "A shiny gold bar with bevelled edges. Bright yellow highlights gleam across its top."
+    },
+    "golem": {
+      "seed": 1561,
+      "prompt": "A hulking figure made of red-brown clay with glowing yellow eyes. Cracks run across its blocky arms."
+    },
+    "greenhouse": {
+      "seed": 1561,
+      "prompt": "A small glass house with a peaked roof and white frames. Green plants fill its interior."
+    },
+    "gun": {
+      "seed": 1561,
+      "prompt": "A grey old-fashioned flintlock pistol with a brown wooden grip. Its barrel points to the right."
+    },
+    "hay": {
+      "seed": 1561,
+      "prompt": "A loose pile of dry golden straw. Stray stalks poke out from its edges."
+    },
+    "hourglass": {
+      "seed": 1561,
+      "prompt": "A wooden hourglass with two glass bulbs. Golden sand trickles from the top bulb to the bottom."
+    },
+    "human": {
+      "seed": 1561,
+      "prompt": "A simple standing person with brown hair, a blue shirt and dark trousers. Its arms rest at its sides."
+    },
+    "lake": {
+      "seed": 1561,
+      "prompt": "A wide oval of calm blue water with reeds at its edge. Small white ripples dot the surface."
+    },
+    "light-bulb": {
+      "seed": 1561,
+      "prompt": "A round glowing yellow light bulb with a grey screw base. A bright filament shines inside."
+    },
+    "mirror": {
+      "seed": 1561,
+      "prompt": "A hand mirror with an oval silver glass and a gold frame and handle. A white shine slants across the glass."
+    },
+    "night": {
+      "seed": 1561,
+      "prompt": "A dark navy sky square with a crescent moon and small twinkling stars. A faint purple glow lines its bottom."
+    },
+    "oasis": {
+      "seed": 1561,
+      "prompt": "A small blue pool surrounded by sand with a green palm tree leaning over it. The palm fronds droop gracefully."
+    },
+    "oxygen": {
+      "seed": 1561,
+      "prompt": "A cluster of three light blue bubbles rising upward. White highlights shine on each bubble."
+    },
+    "perfume": {
+      "seed": 1561,
+      "prompt": "A small faceted glass perfume bottle with a pink liquid. A round purple atomiser bulb sits on top."
+    },
+    "plankton": {
+      "seed": 1561,
+      "prompt": "A tiny translucent green and blue sea creature with feathery antennae. Little dots glow inside its body."
+    },
+    "pottery": {
+      "seed": 1561,
+      "prompt": "A round terracotta pot with a wide mouth. A simple white band pattern circles its belly."
+    },
+    "pyramid": {
+      "seed": 1561,
+      "prompt": "A sandy yellow stone pyramid with stepped edges. One face is in shadow."
+    },
+    "rainbow": {
+      "seed": 1561,
+      "prompt": "An arching rainbow of red, orange, yellow, green, blue and purple bands. Small white clouds sit at each end."
+    },
+    "ring": {
+      "seed": 1561,
+      "prompt": "A gold ring set with a sparkling clear gemstone. A bright glint shines from the stone."
+    },
+    "robot": {
+      "seed": 1561,
+      "prompt": "A boxy grey robot with a square head and round blue eyes. A small antenna sticks up from its head."
+    },
+    "scissors": {
+      "seed": 1561,
+      "prompt": "A pair of open silver scissors with red handles. Their blades cross in the middle."
+    },
+    "scythe": {
+      "seed": 1561,
+      "prompt": "A long curved steel blade on a wooden pole handle. Its sharp edge catches a white highlight."
+    },
+    "skyscraper": {
+      "seed": 1561,
+      "prompt": "A tall slim glass tower with rows of lit yellow windows. A thin spire rises from its roof."
+    },
+    "sunflower": {
+      "seed": 1561,
+      "prompt": "A tall sunflower with bright yellow petals and a large brown seed centre. Two green leaves grow from its stem."
+    },
+    "sword": {
+      "seed": 1561,
+      "prompt": "A straight silver sword pointing up with a gold crossguard. Its grip is wrapped in brown leather."
+    },
+    "telescope": {
+      "seed": 1561,
+      "prompt": "A brass telescope on a small tripod angled toward the sky. Its lens glints at the end."
+    },
+    "tide": {
+      "seed": 1561,
+      "prompt": "A blue wave sliding up a sandy shore with white foam. A faint moon hangs above the water."
+    },
+    "time": {
+      "seed": 1561,
+      "prompt": "A round clock face with black hands and a gold rim. Small tick marks circle its edge."
+    },
+    "village": {
+      "seed": 1561,
+      "prompt": "A cluster of three small cottages with red and brown roofs. Tiny trees stand between them."
+    },
+    "water-lily": {
+      "seed": 1561,
+      "prompt": "A pink water lily blossom resting on a round green lily pad. Its pointed petals open wide."
+    },
+    "waterfall": {
+      "seed": 1561,
+      "prompt": "White water pouring over a grey rocky cliff. Mist and splashes rise at the bottom."
+    },
+    "windmill": {
+      "seed": 1561,
+      "prompt": "A small brick windmill with four large white sails. A wooden door sits at its base."
+    },
+    "wire": {
+      "seed": 1561,
+      "prompt": "A coiled copper wire with bare shiny ends. Its loops spiral neatly."
+    },
+    "airplane": {
+      "seed": 1561,
+      "prompt": "A white passenger airplane with swept wings and a blue stripe. It flies to the right."
+    },
+    "allergy": {
+      "seed": 1561,
+      "prompt": "A red sneezing face with watery eyes and a small tissue. Tiny specks of pollen float around it."
+    },
+    "angel": {
+      "seed": 1561,
+      "prompt": "A small figure in a white robe with feathered wings and a golden halo. Soft light glows around it."
+    },
+    "astronaut": {
+      "seed": 1561,
+      "prompt": "A person in a bulky white spacesuit with a gold reflective visor. A small flag patch is on its arm."
+    },
+    "bank": {
+      "seed": 1561,
+      "prompt": "A small stone bank building with three white columns and a triangular roof. A gold coin sign hangs above its door, with empty space all around it."
+    },
+    "barn": {
+      "seed": 1561,
+      "prompt": "A small red wooden barn with a white X on its door and a dark pitched roof. It is tiny and centred, with empty space all around it."
+    },
+    "bayonet": {
+      "seed": 4,
+      "prompt": "A short silver dagger blade with a small dark ring-shaped hilt, drawn diagonally and small. Its edge has a bright glint, with empty space around it."
+    },
+    "birdhouse": {
+      "seed": 1561,
+      "prompt": "A small wooden birdhouse with a round entrance hole and a pointed roof. It is mounted on a short post."
+    },
+    "blood": {
+      "seed": 1561,
+      "prompt": "A single large dark red drop. A small white highlight shines near its top."
+    },
+    "carbon-dioxide": {
+      "seed": 1561,
+      "prompt": "A grey cloud bubble with a dark carbon atom between two lighter oxygen atoms. Thin lines join the spheres."
+    },
+    "city": {
+      "seed": 1561,
+      "prompt": "A small cluster of four grey and blue skyscrapers of different heights. Yellow windows dot their faces, with empty sky around them."
+    },
+    "clock": {
+      "seed": 1561,
+      "prompt": "A round red alarm clock with two silver bells on top. Black hands point to the numbers."
+    },
+    "cold": {
+      "seed": 1561,
+      "prompt": "A pale blue shivering face wrapped in a striped scarf. A small icicle hangs from its nose."
+    },
+    "corpse": {
+      "seed": 1561,
+      "prompt": "A pale cartoon figure lying flat on its back with crossed-out eyes. It rests on a small patch of grey ground."
+    },
+    "cyborg": {
+      "seed": 1561,
+      "prompt": "A human head with half its face covered by silver metal plating. One eye glows red."
+    },
+    "double-rainbow": {
+      "seed": 1561,
+      "prompt": "Two arching rainbows, one nested above the other. The outer arc is fainter with reversed colours."
+    },
+    "duck": {
+      "seed": 1561,
+      "prompt": "A yellow duck floating on a patch of blue water. It has an orange bill and a small wing."
+    },
+    "dynamite": {
+      "seed": 1561,
+      "prompt": "A bundle of three red dynamite sticks tied with a band. A lit fuse sparks on top."
+    },
+    "eagle": {
+      "seed": 1561,
+      "prompt": "A brown eagle with spread wings and a white head. Its hooked yellow beak points sideways."
+    },
+    "electrician": {
+      "seed": 1561,
+      "prompt": "A person in a yellow hard hat holding a red screwdriver. A small lightning bolt badge is on the shirt."
+    },
+    "excalibur": {
+      "seed": 1561,
+      "prompt": "A gleaming silver sword thrust point-down into a grey stone. Its gold hilt shines with a blue gem."
+    },
+    "family": {
+      "seed": 1561,
+      "prompt": "Three simple figures standing together: two adults and a small child. They hold hands."
+    },
+    "farmer": {
+      "seed": 1561,
+      "prompt": "A person in a straw hat and blue overalls. A pitchfork rests over the shoulder."
+    },
+    "fireman": {
+      "seed": 1561,
+      "prompt": "A person in a red helmet and tan protective coat with reflective stripes. A coiled hose hangs at the side."
+    },
+    "flamethrower": {
+      "seed": 1561,
+      "prompt": "A grey metal nozzle shooting a stream of orange and yellow flame. A tank strap hangs below."
+    },
+    "gardener": {
+      "seed": 1561,
+      "prompt": "A person in a green apron holding a small watering can. A flower grows at their feet."
+    },
+    "grim-reaper": {
+      "seed": 2,
+      "prompt": "A tall figure in a hooded black cloak holding a long scythe. Its face is hidden in shadow."
+    },
+    "hard-roe": {
+      "seed": 1561,
+      "prompt": "A cluster of small round orange fish eggs. Each egg is glossy with a tiny highlight."
+    },
+    "hay-bale": {
+      "seed": 1561,
+      "prompt": "A rectangular golden bale of straw tied with two strings. Loose stalks poke out of its sides."
+    },
+    "hummingbird": {
+      "seed": 1561,
+      "prompt": "A tiny green hummingbird hovering with blurred wings. Its long thin beak points forward."
+    },
+    "idea": {
+      "seed": 1561,
+      "prompt": "A glowing yellow light bulb above a small thought bubble. Short rays of light shine from it."
+    },
+    "lamp": {
+      "seed": 1561,
+      "prompt": "A small desk lamp with a bent metal arm and a round shade. Warm yellow light spills from it."
+    },
+    "lawn-mower": {
+      "seed": 1561,
+      "prompt": "A red push lawn mower with black wheels and a long handle. A few grass clippings scatter behind it."
+    },
+    "light": {
+      "seed": 1561,
+      "prompt": "A bright white glowing orb with soft yellow rays. Its glow fades outward in rings."
+    },
+    "lightsaber": {
+      "seed": 1561,
+      "prompt": "A glowing blue energy blade rising from a silver metal hilt. The blade has a bright white core."
+    },
+    "lizard": {
+      "seed": 1561,
+      "prompt": "A small green lizard with a long curled tail. Its tiny legs are spread as it crawls."
+    },
+    "love": {
+      "seed": 1561,
+      "prompt": "A bright red heart with a pink highlight. Small sparkles float around it."
+    },
+    "microscope": {
+      "seed": 1561,
+      "prompt": "A grey and black microscope with an eyepiece and a small stage. A glass slide rests under its lens."
+    },
+    "music": {
+      "seed": 1561,
+      "prompt": "Two black eighth notes joined by a beam. Small colourful sparkles float around them."
+    },
+    "needle": {
+      "seed": 1561,
+      "prompt": "A thin silver sewing needle with a red thread through its eye. The thread trails in a loose curl."
+    },
+    "nerd": {
+      "seed": 1561,
+      "prompt": "A smiling person with thick round glasses and a pocket protector full of pens. Their hair is neatly parted."
+    },
+    "nest": {
+      "seed": 1561,
+      "prompt": "A round woven nest of brown twigs. Three small blue eggs sit inside."
+    },
+    "oil": {
+      "seed": 1561,
+      "prompt": "A glossy black oil drop with a rainbow sheen. A small puddle spreads beneath it."
+    },
+    "omelette": {
+      "seed": 1561,
+      "prompt": "A folded golden omelette on a white plate. Bits of green herbs dot its top."
+    },
+    "ostrich": {
+      "seed": 1561,
+      "prompt": "A small ostrich standing upright with a fluffy black body and a long pink neck. Its thin legs fit fully inside the frame."
+    },
+    "owl": {
+      "seed": 1561,
+      "prompt": "A round brown owl with large yellow eyes and ear tufts. It perches on a short branch."
+    },
+    "ozone": {
+      "seed": 1561,
+      "prompt": "A pale blue triangle of three joined spheres. A faint glow surrounds the molecule."
+    },
+    "paint": {
+      "seed": 1561,
+      "prompt": "A tipped paint can spilling a bright splash of colour. A brush rests across its rim."
+    },
+    "peacock": {
+      "seed": 1561,
+      "prompt": "A peacock with a fanned tail of green and blue eye feathers. Its body is a bright royal blue."
+    },
+    "phoenix": {
+      "seed": 1561,
+      "prompt": "A bird made of orange and red flames with spread wings. Sparks trail from its tail feathers."
+    },
+    "prism": {
+      "seed": 1561,
+      "prompt": "A clear triangular glass prism. A white beam enters one side and leaves as a fan of colours."
+    },
+    "ruins": {
+      "seed": 1561,
+      "prompt": "Broken grey stone columns and a crumbling wall. Green moss grows in the cracks."
+    },
+    "safe": {
+      "seed": 1561,
+      "prompt": "A heavy dark grey metal safe with a round combination dial. A silver handle sits beside the dial."
+    },
+    "safety-glasses": {
+      "seed": 1561,
+      "prompt": "A pair of clear wraparound protective goggles with yellow side shields. A strap loops behind them."
+    },
+    "scarecrow": {
+      "seed": 1561,
+      "prompt": "A straw-stuffed figure on a wooden pole wearing a patched shirt and a floppy hat. Straw pokes from its sleeves."
+    },
+    "seagull": {
+      "seed": 1561,
+      "prompt": "A white seagull with grey wings spread in flight. It has a yellow beak."
+    },
+    "sickness": {
+      "seed": 1561,
+      "prompt": "A pale green face with a thermometer in its mouth. Small sweat drops sit on its forehead."
+    },
+    "star": {
+      "seed": 1561,
+      "prompt": "A bright yellow five-pointed star. A white sparkle glints at its top point."
+    },
+    "sunglasses": {
+      "seed": 1561,
+      "prompt": "A pair of dark sunglasses with black frames. A white glare slants across the lenses."
+    },
+    "surfer": {
+      "seed": 1561,
+      "prompt": "A person riding a red surfboard on a curling blue wave. Their arms are spread for balance."
+    },
+    "swim-goggles": {
+      "seed": 1561,
+      "prompt": "A pair of blue swim goggles with clear lenses and a rubber strap. Water droplets cling to the lenses."
+    },
+    "taser": {
+      "seed": 1561,
+      "prompt": "A yellow and black handheld stun device with two prongs. A small blue spark arcs between them."
+    },
+    "the-one-ring": {
+      "seed": 1561,
+      "prompt": "A plain gold band ring resting on dark volcanic rock. A faint orange glow shines around it."
+    },
+    "tool": {
+      "seed": 1561,
+      "prompt": "A silver wrench crossed over a wooden-handled hammer. Both have bright metal highlights."
+    },
+    "toucan": {
+      "seed": 1561,
+      "prompt": "A black toucan with a huge orange and yellow beak. It perches on a short branch."
+    },
+    "tree": {
+      "seed": 1561,
+      "prompt": "A leafy green oak tree with a round crown and a brown trunk. A few roots spread at its base."
+    },
+    "turtle": {
+      "seed": 1561,
+      "prompt": "A small green turtle with a brown patterned shell. Its head pokes out to the side."
+    },
+    "twilight": {
+      "seed": 1561,
+      "prompt": "A round orb fading from deep purple at the top to warm orange at the bottom. A thin crescent moon and a tiny star sit inside it."
+    },
+    "unicorn": {
+      "seed": 2,
+      "prompt": "A white horse with a golden spiral horn and a rainbow mane. It stands with one hoof raised."
+    },
+    "vase": {
+      "seed": 1561,
+      "prompt": "A tall blue ceramic vase holding two pink flowers. A white pattern wraps its neck."
+    },
+    "warrior": {
+      "seed": 1561,
+      "prompt": "A figure in a steel helmet and brown armour holding a sword and a round shield. It stands ready."
+    },
+    "water-gun": {
+      "seed": 1561,
+      "prompt": "A bright green and orange plastic water pistol. A stream of blue water squirts from its nozzle."
+    },
+    "wind-turbine": {
+      "seed": 1561,
+      "prompt": "A tall white wind turbine with three slim blades. It stands on a small green hill."
+    },
+    "wizard": {
+      "seed": 1561,
+      "prompt": "An old figure in a tall pointed blue hat and robe with a long white beard. It holds a glowing staff."
+    }
+  }
+}

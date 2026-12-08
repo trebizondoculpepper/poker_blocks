@@ -244,7 +244,7 @@ The provider that describes the object sets it. The material provider (#1525, wi
 - So the committed `fixture` source carries a small configuration of its own (test assets mapped to fixture ids, or none) and stays valid without the real catalogue. The `normalized` source carries the configuration for real-catalogue ids, which is committed even though the catalogue itself is Git-ignored. That configuration is checked only when that catalogue is loaded.
 - Configuration is data on the source's registration, keyed by material id inside it. Nothing looks it up by source name to choose behaviour.
 
-**Assets from the audition.** The generation-three audition (#1523) produces samples for review, not game assets. Approved files are committed under `src/assets/alchemy/` and mapped in the `normalized` configuration by a later ticket, separately from the audition. Until then, consumers are verified with fixture or test assets.
+**Assets from the audition.** The generation-three audition (#1523) produces samples for review, not game assets. Approved files are committed under `src/assets/alchemy/` and mapped in the `normalized` configuration by a later ticket, separately from the audition. #1561 did so for all 23 audition icons, alongside newly generated icons for every other material through generation six (the `catalogue-icons` set); the configuration lives in `src/alchemy/normalized-artwork.ts`. Consumer tests still use fixture or test assets, because the normalized catalogue is not in CI.
 
 **Ownership.**
 
@@ -317,7 +317,7 @@ The traversal reads providers only, so it is tested with fixture providers and n
 
 **Evidence (source audit of `main` after #1558).**
 
-- Prompts are stored once, in project-side artwork sets: `scripts/alchemy-art/<set>.json`, each with `materials: { <material id>: { prompt, seed } }` (`first-set` for the committed icons, `generation-3-audition` for the audition). `scripts/generate-alchemy-art.ts` sends `prompt` plus the set's shared style suffix, and records the full request beside the files in `provenance.json`.
+- Prompts are stored once, in project-side artwork sets: `scripts/alchemy-art/<set>.json`, each with `materials: { <material id>: { prompt, seed } }` (`first-set` and `catalogue-icons` for icons generated into `src/assets/alchemy/`, `generation-3-audition` for the audition, whose approved files were copied there by #1561). `scripts/generate-alchemy-art.ts` sends `prompt` plus the set's shared style suffix, and records the full request beside the files in `provenance.json`.
 - The material provider (`src/tools/alchemy-explorer/material-explorable.ts`) builds a page's `fields` as label and value pairs, and the generic renderer draws whatever fields it gets without knowing the provider.
 - `src/tools/` is dev-only: production never imports `src/tools/alchemy-explorer/` ([Scene trait, lifecycle and mode](#scene-trait-lifecycle-and-mode)), and dev-only wiring elsewhere sits under `import.meta.env.DEV` (`src/game-modes.ts`).
 - Root-relative `import.meta.glob` paths already load files outside `src/` (the normalized catalogue, `src/alchemy/catalogue-sources.ts`).
