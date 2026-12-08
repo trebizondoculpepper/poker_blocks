@@ -1839,7 +1839,12 @@ const gameModes: GameMode[] = [
           traits: {
             onLoad: "resume",
             save: { key: "poker-blocks.dev24-run" },
-            console: { name: "dev24" },
+            console: {
+              name: "dev24",
+              room: 24,
+              description:
+                "Alchemy Poker prototype: a playable run with the normalized catalogue's materials through generation six.",
+            },
             restartable: { param: "restart" },
             music: { style: "ordinary" },
             alchemyMaterials: {
