@@ -1,3 +1,4 @@
+import type { StageGrant } from "./stage-rewards";
 import type { PlayfieldRockingConfig } from "./playfield-rocking";
 import type { ShopOfferPresentationConfig } from "./shop-offer-presentation";
 import type { DropTargetGuideConfig } from "./visual/drop-target-guide";
@@ -30,6 +31,8 @@ import type { Scene } from "./scenes";
 import type { DestroyCause } from "./traits/destructible";
 import { standardGameFlow } from "./standard-game-flow";
 import { defaultGenerationCutoff } from "./alchemy/generation";
+import type { AlchemyMaterialsTrait } from "./alchemy/mode-materials";
+import { alchemyPlayfieldId } from "./alchemy/playfield-materials";
 import type { DestructionExitsConfig } from "./scene-traits/destruction-exits";
 import type { StageScoreGraphConfig } from "./stage-score-graph";
 import type { MaterialTransitionsConfig } from "./scene-traits/material-transitions";
@@ -920,6 +923,18 @@ export type ModeTraits = {
   /** A fresh run is started on load when this URL parameter is "true"; it is then removed. */
   restartable?: { param: string };
   /**
+   * Alchemy Poker's materials (#1534; doc/alchemy-poker.md, "Prototype playfield materials and
+   * card faces"): installed from this catalogue before the mode opens (src/mode-preparations.ts),
+   * and their recipes applied after scoring by the recipe controller (src/mode-trait-rules.ts).
+   */
+  alchemyMaterials?: AlchemyMaterialsTrait;
+  /**
+   * The grants a won stage pays, replacing the demo rules' Present (#651) for this mode's runs
+   * (src/mode-trait-rules.ts). An empty list pays none: the Alchemy prototype keeps Present rules
+   * out of its first slice (#1534; doc/alchemy-poker.md, "Shop, money and Presents").
+   */
+  stageWonGrants?: readonly StageGrant[];
+  /**
    * What a fresh page load does: show the `title` screen, deal a `newRun`, or `resume` the
    * mode's saved run when it has one. Configuration, not a flag: `onLoadHandlers` in
    * src/game-run-controller.ts dispatches it through a table, so no code asks which mode it is.
@@ -1799,6 +1814,60 @@ const gameModes: GameMode[] = [
                 "The Alchemy Explorer: the recipe graph of the local normalized catalogue.",
             },
             music: { style: "quiet" },
+          },
+        } satisfies GameMode,
+        {
+          // The first playable Alchemy Poker prototype (#1534; doc/alchemy-poker.md): the local
+          // normalized catalogue through the initial generation limit, every card dealt one of
+          // the four starters at random from the run's seed, recipes applied after scoring and
+          // carried through level transitions and saves. No rack, modifiers or shop rules yet.
+          id: "dev24",
+          scenes: composeScenes("dev24"),
+          startScene: "stage-1",
+          flow: standardGameFlow,
+          navigation: standardNavigation,
+          runSetup: [
+            {
+              step: "deckBuilder",
+              operations: [
+                { operation: "standardTemplates" },
+                {
+                  operation: "assignWeighted",
+                  config: {
+                    weights: ["air", "earth", "fire", "water"].map((id) => ({
+                      material: alchemyPlayfieldId("normalized", id),
+                      weight: 1,
+                    })),
+                  },
+                },
+              ],
+            },
+          ],
+          traits: {
+            onLoad: "resume",
+            save: { key: "poker-blocks.dev24-run" },
+            console: {
+              name: "dev24",
+              room: 24,
+              description:
+                "Alchemy Poker prototype: a playable run with the normalized catalogue's materials through generation six.",
+            },
+            restartable: { param: "restart" },
+            music: { style: "ordinary" },
+            stageWonGrants: [],
+            alchemyMaterials: {
+              catalogue: "normalized",
+              cutoff: defaultGenerationCutoff,
+              playfield: {
+                mass: {
+                  effective: 1,
+                  rationale: "Neutral prototype mass shared by every Alchemy material (#1565).",
+                },
+                acoustics: { character: "plain card", hardness: 3, attach: "material.attach.wood" },
+                transitionSound: "material.attach.wood",
+                appearanceOf: "paper",
+              },
+            },
           },
         } satisfies GameMode,
       ]

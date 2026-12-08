@@ -53,17 +53,26 @@ describe("console host", () => {
 
   it("restarts the current mode in place", () => {
     const { host, calls } = setup("dev2");
-    host.resetMode("dev2");
-    host.resetMode(null);
+    void host.resetMode("dev2");
+    void host.resetMode(null);
     expect(calls).toEqual(["newRun", "newRun"]);
   });
 
-  it("opens another dev mode in place and records it in the URL, dropping restart", () => {
+  it("opens another dev mode in place and records it in the URL, dropping restart", async () => {
     const { host, calls, address } = setup("dev2", "http://localhost/?mode=dev2&restart=true&x=1");
-    host.resetMode("dev3");
+    // The mode's traits prepare first (#1534), then it opens.
+    await host.resetMode("dev3");
     expect(calls).toEqual(["url ?x=1&mode=dev3", "open dev3"]);
     expect(address()).toBe("http://localhost/?x=1&mode=dev3");
     expect(host.mode()).toBe("dev3");
+  });
+
+  it("opens only the latest of overlapping resets (#1570 review)", async () => {
+    const { host, calls } = setup("dev2");
+    const first = host.resetMode("dev3");
+    const second = host.resetMode("dev1");
+    await Promise.all([first, second]);
+    expect(calls.filter((call) => call.startsWith("open "))).toEqual(["open dev1"]);
   });
 
   it("unlocks audio before playing a track for the music command", () => {
