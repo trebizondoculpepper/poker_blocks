@@ -134,6 +134,11 @@ export type SceneTraits = {
    * graph of a registered catalogue source, cut at `cutoff` generations when one is configured.
    */
   devAlchemyExplorer: { catalogue: string; cutoff?: number; backTo: string };
+  /**
+   * Developer tool: Dev Zero's single-block material audition (#1562; doc/alchemy-poker.md):
+   * material, rank and suit dropdowns over the catalogue the mode's `alchemyMaterials` installs.
+   */
+  devMaterialAudition: { catalogue: string; cutoff: number; backTo: string };
   /** Developer tool: the block design room, auditioning letter-block materials and fonts (dev12). */
   devBlockDesigner: { backTo: string };
   /** Developer tool: the smoke and dust audition room's note (dev19, #466). */
@@ -699,6 +704,7 @@ export const sceneDefinitions = [
         { name: "balance-editor", traits: {} },
         { name: "object-browser", traits: {} },
         { name: "alchemy-explorer", traits: {} },
+        { name: "material-audition", traits: {} },
         { name: "block-designer", traits: {} },
         { name: "contained-proof", traits: {} },
         { name: "profiler", traits: {} },
@@ -1079,6 +1085,26 @@ const trialBenchScenarios: readonly BenchScenario[] = [
   trialScenario("Could It Be Magic Now?", ["trial-could-it-be-magic-now"]),
 ];
 
+/**
+ * The Alchemy prototype's materials (#1534; doc/alchemy-poker.md, "Prototype playfield materials
+ * and card faces"): the local normalized catalogue through the initial generation limit, every
+ * material composed from one neutral playfield configuration. Shared by the playable prototype
+ * and Dev Zero's audition, so both show the same materials.
+ */
+const alchemyPrototypeMaterials: AlchemyMaterialsTrait = {
+  catalogue: "normalized",
+  cutoff: defaultGenerationCutoff,
+  playfield: {
+    mass: {
+      effective: 1,
+      rationale: "Neutral prototype mass shared by every Alchemy material (#1565).",
+    },
+    acoustics: { character: "plain card", hardness: 3, attach: "material.attach.wood" },
+    transitionSound: "material.attach.wood",
+    appearanceOf: "paper",
+  },
+};
+
 const gameModes: GameMode[] = [
   {
     id: "game",
@@ -1096,29 +1122,44 @@ const gameModes: GameMode[] = [
       music: { style: "ordinary" },
     },
   },
-  {
-    id: "dev0",
-    scenes: composeScenes("dev0"),
-    startScene: "title",
-    flow: standardGameFlow,
-    navigation: standardNavigation,
-    aliases: ["dev"],
-    // Every registered material on a random card, visual experiments included: dev0 is for
-    // seeing how all the materials look and meet.
-    runSetup: [{ step: "materialDeck", pool: "registered" }],
-    traits: {
-      onLoad: "title",
-      save: { key: "poker-blocks.dev-run" },
-      console: {
-        name: "dev0",
-        room: 0,
-        description:
-          "Title and normal play with every registered material on random cards, visual experiments included.",
-      },
-      restartable: { param: "restart" },
-      music: { style: "ordinary" },
-    },
-  },
+  // Dev Zero (#1562; doc/alchemy-poker.md, "Dev Zero: single-block material audition"): one
+  // turning block of a chosen Alchemy material, rank and suit. Development only, like its room.
+  ...(import.meta.env.DEV
+    ? [
+        {
+          id: "dev0",
+          scenes: composeScenes("dev0", [
+            {
+              scenes: ["material-audition"],
+              traits: {
+                devMaterialAudition: {
+                  catalogue: alchemyPrototypeMaterials.catalogue,
+                  cutoff: alchemyPrototypeMaterials.cutoff,
+                  backTo: "game",
+                },
+              },
+            },
+          ]),
+          startScene: "material-audition",
+          flow: standardGameFlow,
+          navigation: standardNavigation,
+          aliases: ["dev"],
+          runSetup: [],
+          traits: {
+            onLoad: "scene",
+            save: { key: "poker-blocks.dev-run" },
+            console: {
+              name: "dev0",
+              room: 0,
+              description:
+                "Material audition: one turning block of a chosen Alchemy material, rank and suit.",
+            },
+            music: { style: "quiet" },
+            alchemyMaterials: alchemyPrototypeMaterials,
+          },
+        } satisfies GameMode,
+      ]
+    : []),
   {
     id: "dev1",
     scenes: composeScenes("dev1"),
@@ -1855,19 +1896,7 @@ const gameModes: GameMode[] = [
             restartable: { param: "restart" },
             music: { style: "ordinary" },
             stageWonGrants: [],
-            alchemyMaterials: {
-              catalogue: "normalized",
-              cutoff: defaultGenerationCutoff,
-              playfield: {
-                mass: {
-                  effective: 1,
-                  rationale: "Neutral prototype mass shared by every Alchemy material (#1565).",
-                },
-                acoustics: { character: "plain card", hardness: 3, attach: "material.attach.wood" },
-                transitionSound: "material.attach.wood",
-                appearanceOf: "paper",
-              },
-            },
+            alchemyMaterials: alchemyPrototypeMaterials,
           },
         } satisfies GameMode,
       ]

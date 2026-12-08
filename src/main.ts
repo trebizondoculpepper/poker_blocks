@@ -80,6 +80,7 @@ import { bindScreenshotShortcut } from "./screenshot";
 import { createShopView, type ShopView } from "./shop-view";
 import type { ShopBalanceEditor } from "./tools/shop-balance-editor";
 import type { AlchemyExplorer } from "./tools/alchemy-explorer/room";
+import type { MaterialAudition } from "./tools/material-audition/room";
 import type { ProfilerRoom } from "./tools/profiler/room";
 import { createRenderGate } from "./render-gate";
 import type { CrystalComparisonRoom } from "./tools/crystal-comparison/room";
@@ -221,6 +222,7 @@ type TraitContext = {
     devShopBalanceEditor: ShopBalanceEditor;
     devObjectBrowser: ShopBalanceEditor;
     devAlchemyExplorer: AlchemyExplorer;
+    devMaterialAudition: MaterialAudition;
     devBlockDesigner: ShopBalanceEditor;
     devContainedProof: ShopBalanceEditor;
     devProfiler: ProfilerRoom;
@@ -308,6 +310,12 @@ const devObjectBrowser: ShopBalanceEditor = import.meta.env.DEV
 const devAlchemyExplorer: AlchemyExplorer = import.meta.env.DEV
   ? await import("./tools/alchemy-explorer/room").then(({ createAlchemyExplorer }) =>
       lazy!(() => createAlchemyExplorer(host)),
+    )
+  : { show() {}, hide() {}, dispose() {} };
+// Dev Zero's material audition (#1562): built on show and disposed on hide, like the Explorer.
+const devMaterialAudition: MaterialAudition = import.meta.env.DEV
+  ? await import("./tools/material-audition/room").then(({ createMaterialAudition }) =>
+      lazy!(() => createMaterialAudition(host)),
     )
   : { show() {}, hide() {}, dispose() {} };
 const presentationClock = createPresentationClock();
@@ -435,6 +443,7 @@ const traitContext: TraitContext = {
     devShopBalanceEditor,
     devObjectBrowser,
     devAlchemyExplorer,
+    devMaterialAudition,
     devBlockDesigner,
     devContainedProof,
     devProfiler,
@@ -837,6 +846,7 @@ if (import.meta.hot) {
     devShopBalanceEditor.dispose();
     devObjectBrowser.dispose();
     devAlchemyExplorer.dispose();
+    devMaterialAudition.dispose();
     devBlockDesigner.dispose();
     devContainedProof.dispose();
     devProfiler.dispose();
