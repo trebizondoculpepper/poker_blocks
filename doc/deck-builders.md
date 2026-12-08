@@ -20,7 +20,7 @@ For the pivot experiment #823/#825, suggested initial weights are Paper 70, Wood
 
 A distinct balanced-assignment operation preserves the current materialDeck semantics: distribute candidate definitions cyclically across templates, then shuffle assignments using the seed. Uniform assignment is configured through its own registered operation or a degenerate single-candidate distribution where results/RNG semantics are explicitly preserved. Do not silently replace balanced assignment with weighted independent draws during migration: they yield different distributions and RNG consumption.
 
-Operation order is observable and exported. Adding a card before shuffle differs from adding it after shuffle. A configured exact composition (for example exactly 36 Paper cards) needs an explicit count/template operation; do not promise exact counts from weights. No generic builder infers a special mode's deck from the name of the mode.
+Operation order is observable and exported. Adding a card before shuffle differs from adding it after shuffle. A configured exact composition (for example exactly 36 Paper cards) needs an explicit count/template operation; do not promise exact counts from weights. `onePerMaterial { pool }` (#1563, [Dev One](alchemy-poker.md#dev-one-shuffled-material-playfield-preview-1563)) is one: it appends one fresh card per material in a named `materialPools` entry, in pool order, taking the standard rank and suit templates cyclically with numbered ids for later copies. No generic builder infers a special mode's deck from the name of the mode.
 
 ## Determinism and restoration
 

@@ -167,7 +167,7 @@ An acquired-bonus label still takes the bottom-right, clear of the box.
 
 ## Developer previews
 
-Two developer modes show Alchemy materials on real blocks before the playable mode is tuned. Both compose the `alchemyMaterials` mode trait (#1534, [Prototype playfield materials and card faces](#prototype-playfield-materials-and-card-faces-1565)), so the materials they show are the installed, neutral playfield materials with the `rankSuitAndArtwork` face. Neither adds a renderer contract.
+Two developer modes, Dev Zero and Dev One, show Alchemy materials on real blocks before the playable mode is tuned. Both compose the `alchemyMaterials` mode trait (#1534, [Prototype playfield materials and card faces](#prototype-playfield-materials-and-card-faces-1565)), so the materials they show are the installed, neutral playfield materials with the `rankSuitAndArtwork` face. Neither adds a renderer contract.
 
 ### Dev Zero: single-block material audition (#1562)
 
@@ -197,6 +197,68 @@ Two developer modes show Alchemy materials on real blocks before the playable mo
 **Verification.** A unit test drives the room's selection model: one dropdown change keeps the other two, and every material, rank and suit combination is offered. The test uses the committed `fixture` source, where `water` has a test asset and the other materials have none. A manual check in the browser, through the normal `?mode=dev0` entry, covers materials with icons, rank and suit changes, and leaving and re-entering the mode. Every normalized material through generation six now has an icon (#1561), so the name fallback is verified on the fixture source: the room's test paints a fixture material without artwork through `rankSuitAndArtwork` and checks that its caption is drawn.
 
 **Out of scope.** The playable demo, scoring, and changes to the object browser.
+
+### Dev One: shuffled-material playfield preview (#1563)
+
+**Evidence (source audit of `main` at 960a12a, after #1570 and #1571).**
+
+- Play resolves in `GameRun.resolvePlay` (`src/game-run.ts`). Its scoring phase always calls `scoreFieldWithPassives` (`src/passive-effects.ts`), and nothing in `RunRules` (`src/run-rules.ts`) can replace that scorer.
+- `roundOutcome` (`src/dealer.ts`) decides a stage only from score against target and plays left. `sandboxRunRules` makes both unlimited, so a sandbox stage is never won or lost. An empty hand and deck decide nothing: no code ends a stage for running out of cards.
+- Deck-builder operations (`src/deck-builder.ts`, [doc/deck-builders.md](deck-builders.md)) are registered by name and run on a stream seeded from the run's recorded seed. `standardTemplates` appends the 52 rank and suit templates and numbers later copies, and `shuffle` permutes the list. No operation makes one card per material. `assignBalanced` cycles a pool across existing cards, so it cannot give a deck exactly one card per material.
+- `materialPools` (`src/materials.ts`) is a registry of named material lists. The `alchemyMaterials` preparation (`prepareAlchemyMaterials`, `src/alchemy/mode-materials.ts`) installs materials but registers no pool.
+- `modeTraitRules.alchemyMaterials` (`src/mode-trait-rules.ts`, merged with #1534 in #1570) composes `alchemyRecipeController` onto the playfield, so a mode cannot install Alchemy materials without also resolving their recipes.
+- `onLoad: "newRun"` starts a new run on every page load, with a fresh seed from the injected seed service.
+
+**Composition.** Dev One (`dev1`) is replaced. Its old composition (sandbox play with every registered Poker Blocks material and a material sample on the field) is dropped.
+
+- **Mode traits.** It composes `alchemyMaterials` with the same configuration as the playable prototype (dev24), and `onLoad: "newRun"`, so a reload deals a fresh deck.
+- **No recipes.** It does not compose `alchemyRecipes`, so no recipe resolves.
+- **No picker.** It has no material picker.
+- **Run setup.** In order:
+  1. `sandbox`: unlimited target, plays and discards, so no stage is won, lost or completed.
+  2. `devUnscored`: plays score nothing.
+  3. `deckBuilder` with two operations, `onePerMaterial` over the pool the preparation registers (below), then `shuffle`.
+
+**Recipes are their own mode trait.** The recipe controller is no longer composed by `alchemyMaterials`. A new mode trait, `alchemyRecipes: { catalogue }`, has a mode-trait rule that puts `alchemyRecipeController` first on the playfield, naming that catalogue's registered recipe source. The playable prototype (dev24) composes both traits. A mode that composes only `alchemyMaterials` installs the materials and resolves no recipes. The preparation still registers the recipe source, so composing `alchemyRecipes` needs no other step. No trait is read as a flag: each brings its own rule.
+
+**The material pool.** The `alchemyMaterials` preparation also registers a material pool, named by one pure function `alchemyMaterialPool(source)` (`alchemy:<source>`). The pool lists the installed playfield definitions in catalogue order. Like the recipe source, it is registered once per source.
+
+**One card per material: `onePerMaterial { pool }`.** A new deck-builder operation:
+
+- It appends one fresh card for each material in the named pool, in pool order.
+- Each card takes the next standard rank and suit template, cycling through the 52 in their usual order. The first copy of a template keeps its standard id, and later copies are numbered as `standardTemplates` numbers them.
+- Its material is set with `rematerial`.
+- An empty or unknown pool is a `DeckBuilderError`.
+
+The following `shuffle` permutes the cards with the builder's stream, so every eligible material appears exactly once, in an order drawn from the run's seed. The stage start's own shuffle (#551) then deals through that deck once. Which rank and suit a material gets is an assumption of this preview, not a game rule.
+
+**Unscored play: `devUnscored`.** A new testing-only run setup step:
+
+- **Policy.** Its `policy` pass sets a new `RunRules` field, `scoreLines`. That field is the line scorer the play's scoring phase calls, and when it is left out the scorer is `scoreFieldWithPassives`.
+- **What it scores.** The `devUnscored` scorer finds no lines. Placement and every other play phase run as usual, the scoring phase emits its events with no lines and a total of 0, and the score stays 0.
+- **Resumed runs.** Like `sandbox`, it is a policy, so it also applies to a resumed run.
+- **Scope.** The scorer is configuration read uniformly by `resolvePlay`, not a branch. Dev One is the only mode that composes it.
+
+**Play.**
+
+- **Controls.** The normal hand and drag-to-place controls place cards. Discards work as in a sandbox.
+- **Faces.** Cards are drawn through the ordinary card and block path, with the `rankSuitAndArtwork` face, so each shows rank, suit and the material's icon, or its name when it has none.
+- **When the deck runs out.** The hand empties and nothing more happens. No result screen opens, the stage does not complete, and the board stays open for inspection.
+- **Sounds.** Existing sounds play: placement, discard and the empty score. No new sound id is needed.
+
+**Experimental Poker Blocks materials.** After #1562 and this change, no developer mode deals the `registered` pool. Experiments stay visible in the object browser (`?mode=dev9#materials/<id>`) and through `uniformMaterialDeck`. The `registered` pool and its test that experiments stay out of the `gameplay` pool are unchanged.
+
+**Verification.**
+
+- **Unit tests.**
+  - `onePerMaterial` gives one card per pool material, cycles templates without duplicate ids, and rejects an empty or unknown pool.
+  - The fixture source's pool is registered once.
+  - A run built from Dev One's setup on the `fixture` source deals every fixture material exactly once in a seed-dependent order, and two seeds give different orders.
+  - With `devUnscored`, a play that would make a pair scores 0, and the stage is still playing once the deck and hand are empty.
+  - A mode with `alchemyMaterials` and no `alchemyRecipes` has no recipe controller.
+- **Manual check.** In the browser, through `?mode=dev1`: manual placement of several cards, exhaustion without a result screen, and a different deck after a reload.
+
+**Out of scope.** Full scoring, recipe resolution, the playable demo and a material picker.
 
 ## Open decisions
 
