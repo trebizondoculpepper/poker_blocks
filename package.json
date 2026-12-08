@@ -17,6 +17,7 @@
     "alchemy:normalize": "node scripts/normalize-alchemy-catalogue.ts",
     "alchemy:generations": "node scripts/alchemy-generations.ts",
     "alchemy:art": "node --env-file-if-exists=.env scripts/generate-alchemy-art.ts",
+    "alchemy:art:candidates": "node scripts/alchemy-art-candidates.ts",
     "profile": "node scripts/profile.ts",
     "release": "node scripts/release.ts",
     "version-guard": "node scripts/version-guard.ts",
