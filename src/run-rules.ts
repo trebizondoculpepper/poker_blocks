@@ -33,6 +33,11 @@ export type RunRules = {
   playfield?: readonly import("./lifecycle/play-phases").PlayfieldController[];
   /** How much one action may resolve before it is rolled back (#657); the documented defaults. */
   resolutionLimits?: { events: number; operations: number };
+  /**
+   * The line scorer a play's scoring phase calls (#1563; doc/alchemy-poker.md, "Dev One"):
+   * `scoreFieldWithPassives` when left out. `devUnscored` sets one that finds no lines.
+   */
+  scoreLines?: typeof import("./passive-effects").scoreFieldWithPassives;
   /** Whether the discard pile returns to the deck after the boss-stage shop. */
   discardPileAfterShop: "keep-out" | "return-to-deck";
   /** Coins for completing a stage; the stage rewards' default (4) when left out. */

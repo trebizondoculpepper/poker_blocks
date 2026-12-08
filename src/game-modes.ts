@@ -1,4 +1,5 @@
 import type { StageGrant } from "./stage-rewards";
+import { alchemyMaterialPool } from "./alchemy/recipe-source";
 import type { PlayfieldRockingConfig } from "./playfield-rocking";
 import type { ShopOfferPresentationConfig } from "./shop-offer-presentation";
 import type { DropTargetGuideConfig } from "./visual/drop-target-guide";
@@ -931,9 +932,16 @@ export type ModeTraits = {
   /**
    * Alchemy Poker's materials (#1534; doc/alchemy-poker.md, "Prototype playfield materials and
    * card faces"): installed from this catalogue before the mode opens (src/mode-preparations.ts),
-   * and their recipes applied after scoring by the recipe controller (src/mode-trait-rules.ts).
+   * with their recipes registered for `alchemyRecipes` and their materials as a material pool.
    */
   alchemyMaterials?: AlchemyMaterialsTrait;
+  /**
+   * Alchemy recipes (#1563; doc/alchemy-poker.md, "Recipes are their own mode trait"): the
+   * recipe controller first on the playfield, naming the recipes the `alchemyMaterials`
+   * preparation registered for this catalogue. A mode that installs materials without it
+   * resolves no recipes.
+   */
+  alchemyRecipes?: { catalogue: string };
   /**
    * The grants a won stage pays, replacing the demo rules' Present (#651) for this mode's runs
    * (src/mode-trait-rules.ts). An empty list pays none: the Alchemy prototype keeps Present rules
@@ -1160,31 +1168,46 @@ const gameModes: GameMode[] = [
         } satisfies GameMode,
       ]
     : []),
-  {
-    id: "dev1",
-    scenes: composeScenes("dev1"),
-    startScene: "stage-1",
-    flow: standardGameFlow,
-    navigation: standardNavigation,
-    // Every registered material, visual experiments included, like dev0.
-    runSetup: [
-      { step: "sandbox" },
-      { step: "materialDeck", pool: "registered" },
-      { step: "materialSample" },
-    ],
-    traits: {
-      onLoad: "newRun",
-      save: { key: "poker-blocks.dev1-run" },
-      console: {
-        name: "dev1",
-        room: 1,
-        description:
-          "Sandbox play that opens with a block of every registered material on the field.",
-      },
-      restartable: { param: "restart" },
-      music: { style: "quiet" },
-    },
-  },
+  // Dev One (#1563; doc/alchemy-poker.md, "Dev One: shuffled-material playfield preview"): one
+  // card per installed Alchemy material, shuffled from the run's seed and dealt once onto the
+  // real playfield, unscored and never won or lost. Development only, like its materials.
+  ...(import.meta.env.DEV
+    ? [
+        {
+          id: "dev1",
+          scenes: composeScenes("dev1"),
+          startScene: "stage-1",
+          flow: standardGameFlow,
+          navigation: standardNavigation,
+          runSetup: [
+            { step: "sandbox" },
+            { step: "devUnscored" },
+            {
+              step: "deckBuilder",
+              operations: [
+                {
+                  operation: "onePerMaterial",
+                  config: { pool: alchemyMaterialPool(alchemyPrototypeMaterials.catalogue) },
+                },
+                { operation: "shuffle" },
+              ],
+            },
+          ],
+          traits: {
+            onLoad: "newRun",
+            save: { key: "poker-blocks.dev1-run" },
+            console: {
+              name: "dev1",
+              room: 1,
+              description:
+                "Alchemy playfield preview: one card per material, shuffled and dealt once, unscored.",
+            },
+            music: { style: "quiet" },
+            alchemyMaterials: alchemyPrototypeMaterials,
+          },
+        } satisfies GameMode,
+      ]
+    : []),
   {
     id: "dev2",
     scenes: composeScenes("dev2", [rackScenes]),
@@ -1897,6 +1920,7 @@ const gameModes: GameMode[] = [
             music: { style: "ordinary" },
             stageWonGrants: [],
             alchemyMaterials: alchemyPrototypeMaterials,
+            alchemyRecipes: { catalogue: alchemyPrototypeMaterials.catalogue },
           },
         } satisfies GameMode,
       ]

@@ -79,17 +79,39 @@ const definitionOf = (material: unknown): MaterialDefinition => {
   return getMaterialDefinition(material as BlockMaterial);
 };
 
+/** A fresh card from a standard template: its own ID, or the first free numbered copy of it. */
+const freshTemplate = ({ id, traits }: CardBlock, taken: Set<string>): CardBlock => {
+  let next = id;
+  for (let copy = 2; taken.has(next); copy++) next = `${id}#${copy}`;
+  taken.add(next);
+  return createCard(pokerIdentity({ id: next, traits }, "a standard template"), next);
+};
+
 // The 52 standard rank/suit templates, appended in their usual order as fresh instances. The
 // first copy of each keeps its standard ID (saved runs resolve cards by it); a later copy of the
 // same template gets a numbered one, so duplicate content never means a duplicate ID.
 deckBuilderOperations.register("standardTemplates", (context) => {
   const taken = new Set(context.cards.map(({ id }) => id));
-  const fresh = standardDeck.map(({ id, traits }) => {
-    let next = id;
-    for (let copy = 2; taken.has(next); copy++) next = `${id}#${copy}`;
-    taken.add(next);
-    return createCard(pokerIdentity({ id: next, traits }, "a standard template"), next);
-  });
+  const fresh = standardDeck.map((template) => freshTemplate(template, taken));
+  return { ...context, cards: [...context.cards, ...fresh] };
+});
+
+// One fresh card for each material of a named pool, in pool order (#1563; doc/deck-builders.md):
+// each takes the next standard rank and suit template, cycling through the 52, with a numbered ID
+// for a later copy as `standardTemplates` numbers one. Which rank and suit a material gets is an
+// assumption of the preview that uses it, not a game rule.
+deckBuilderOperations.register("onePerMaterial", (context, raw) => {
+  const { pool } = (raw ?? {}) as { pool?: unknown };
+  if (typeof pool !== "string" || !materialPools.has(pool))
+    throw new DeckBuilderError(
+      `onePerMaterial needs a registered material pool, not ${String(pool)}`,
+    );
+  const materials = materialPools.get(pool)();
+  if (!materials.length) throw new DeckBuilderError(`material pool "${pool}" is empty`);
+  const taken = new Set(context.cards.map(({ id }) => id));
+  const fresh = materials.map((definition, index) =>
+    assign(freshTemplate(standardDeck[index % standardDeck.length], taken), definition),
+  );
   return { ...context, cards: [...context.cards, ...fresh] };
 });
 

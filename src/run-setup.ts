@@ -25,6 +25,8 @@ import type { DevDestructibleMix } from "./traits/destructible";
 export type RunSetupStepConfigs = {
   /** Endless play: unlimited plays and discards, a stage cannot be won or lost by itself. */
   sandbox: Record<never, never>;
+  /** Testing only (#1563): plays score nothing, through a line scorer that finds no lines. */
+  devUnscored: Record<never, never>;
   /**
    * Every card gets a random material, dealt from a fresh seed that the run records, so
    * Continue rebuilds the same mix and a new run gets a new one.

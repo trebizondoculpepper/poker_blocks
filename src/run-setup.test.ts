@@ -137,9 +137,9 @@ describe("run setup steps", () => {
   });
 
   it("materialSample starts the run on a structure holding a block of each material", () => {
-    const run = freshRun("dev1");
+    const run = freshRun("dev4");
     expect(run.state.field.length).toBeGreaterThan(0);
-    // Every registered material is sampled (experiments included), and cards remain to play.
+    // One block of each sampled material, and cards remain to play.
     const sampled = new Set(run.state.field.map(({ block }) => block.traits.material?.kind));
     expect(sampled.size).toBe(run.state.field.length);
     expect(run.state.deck.length).toBeGreaterThan(0);
@@ -193,7 +193,7 @@ describe("run setup steps", () => {
 describe("Continue never re-applies run setup", () => {
   it("keeps a sandbox in force after a reload, in every later stage of the resumed run", () => {
     // A sandbox is a rule policy the mode always plays under, not only while a run is dealt.
-    const rules = policy(gameModeFor("dev1").runSetup);
+    const rules = policy(gameModeFor("dev4").runSetup);
     expect(rules.stage(2, "stage-1")).toMatchObject({
       targetScore: 1_000_000,
       plays: 1_000_000,
@@ -202,7 +202,7 @@ describe("Continue never re-applies run setup", () => {
     // A mode that does not sandbox is unaffected.
     expect(policy(gameModeFor("dev3").runSetup).stage(2, "stage-1").plays).toBe(6);
     // It still applies to a resumed run: the saved stage keeps its own counters.
-    const run = freshRun("dev1");
+    const run = freshRun("dev4");
     const saved = run.snapshot();
     const record = JSON.parse(JSON.stringify(toSaveRecord(saved)));
     const restored = fromSaveRecord(record, makeDevDeck(saved.seed!), dealerRegistry)!;

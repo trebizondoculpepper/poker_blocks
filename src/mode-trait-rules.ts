@@ -28,7 +28,7 @@ export const modeTraitRules: TraitRules = {
    * The Alchemy recipe step runs first after scoring (doc/alchemy-poker.md, "Post-scoring recipe
    * step"), with the recipes the trait's preparation registered for its catalogue.
    */
-  alchemyMaterials: (rules, { catalogue }) => ({
+  alchemyRecipes: (rules, { catalogue }) => ({
     ...rules,
     playfield: [
       { id: "alchemyRecipeController", config: { recipes: alchemyRecipeSource(catalogue) } },
