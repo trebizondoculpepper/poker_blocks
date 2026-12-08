@@ -200,18 +200,18 @@ Two developer modes, Dev Zero and Dev One, show Alchemy materials on real blocks
 
 ### Dev One: shuffled-material playfield preview (#1563)
 
-**Evidence (source audit of `main` after #1571).**
+**Evidence (source audit of `main` at 960a12a, after #1570 and #1571).**
 
 - Play resolves in `GameRun.resolvePlay` (`src/game-run.ts`). Its scoring phase always calls `scoreFieldWithPassives` (`src/passive-effects.ts`), and nothing in `RunRules` (`src/run-rules.ts`) can replace that scorer.
 - `roundOutcome` (`src/dealer.ts`) decides a stage only from score against target and plays left. `sandboxRunRules` makes both unlimited, so a sandbox stage is never won or lost. An empty hand and deck decide nothing: no code ends a stage for running out of cards.
 - Deck-builder operations (`src/deck-builder.ts`, [doc/deck-builders.md](deck-builders.md)) are registered by name and run on a stream seeded from the run's recorded seed. `standardTemplates` appends the 52 rank and suit templates and numbers later copies, and `shuffle` permutes the list. No operation makes one card per material. `assignBalanced` cycles a pool across existing cards, so it cannot give a deck exactly one card per material.
-- `materialPools` (`src/materials.ts`) is a registry of named material lists. The `alchemyMaterials` preparation (#1534) installs materials but registers no pool.
-- In the #1534 implementation, `modeTraitRules.alchemyMaterials` composes `alchemyRecipeController` onto the playfield, so a mode cannot install Alchemy materials without also resolving their recipes.
+- `materialPools` (`src/materials.ts`) is a registry of named material lists. The `alchemyMaterials` preparation (`prepareAlchemyMaterials`, `src/alchemy/mode-materials.ts`) installs materials but registers no pool.
+- `modeTraitRules.alchemyMaterials` (`src/mode-trait-rules.ts`, merged with #1534 in #1570) composes `alchemyRecipeController` onto the playfield, so a mode cannot install Alchemy materials without also resolving their recipes.
 - `onLoad: "newRun"` starts a new run on every page load, with a fresh seed from the injected seed service.
 
 **Composition.** Dev One (`dev1`) is replaced. Its old composition (sandbox play with every registered Poker Blocks material and a material sample on the field) is dropped.
 
-- **Mode traits.** It composes `alchemyMaterials` with the same configuration as the playable prototype (`alchemyPrototypeMaterials`), and `onLoad: "newRun"`, so a reload deals a fresh deck.
+- **Mode traits.** It composes `alchemyMaterials` with the same configuration as the playable prototype (dev24), and `onLoad: "newRun"`, so a reload deals a fresh deck.
 - **No recipes.** It does not compose `alchemyRecipes`, so no recipe resolves.
 - **No picker.** It has no material picker.
 - **Run setup.** In order:
