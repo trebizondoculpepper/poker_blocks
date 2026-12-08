@@ -1,0 +1,119 @@
+{
+  "ticket": 1523,
+  "purpose": "Generation-three style audition: samples for the owner's review, not game assets (doc/alchemy-explorer.md, \"Assets from the audition\").",
+  "endpoint": "https://api.pixellab.ai/v1/generate-image-pixflux",
+  "model": "PixelLab Pixflux (v1 generate-image-pixflux)",
+  "style": {
+    "suffix": "Simple centered game icon on a transparent background, with empty space around it and clear corners.",
+    "image_size": {
+      "width": 32,
+      "height": 32
+    },
+    "no_background": true,
+    "outline": "single color black outline",
+    "shading": "medium shading",
+    "detail": "medium detail",
+    "text_guidance_scale": 8
+  },
+  "requirements": {
+    "size": 32,
+    "padding": 1,
+    "corner": 3
+  },
+  "output": "doc/research/alchemy/audition-gen3",
+  "review": "doc/research/alchemy/audition-gen3",
+  "materials": {
+    "algae": {
+      "seed": 1523,
+      "prompt": "A small floating clump of bright green slimy algae strands. Wet highlights glisten on its soft, stringy edges."
+    },
+    "ash": {
+      "seed": 1523,
+      "prompt": "A small heap of soft grey ash with darker charcoal flecks. A thin wisp of pale smoke curls up from the top."
+    },
+    "coal": {
+      "seed": 1523,
+      "prompt": "A chunky lump of black coal with sharp faceted edges. Its glossy faces catch dark blue-grey highlights."
+    },
+    "cotton": {
+      "seed": 1523,
+      "prompt": "A fluffy white cotton boll bursting from a brown dried pod. Its soft round tufts have pale grey shadows."
+    },
+    "eruption": {
+      "seed": 1523,
+      "prompt": "A small brown volcano cone blasting a fountain of bright orange lava from its crater. Dark smoke and glowing sparks spray upward."
+    },
+    "explosion": {
+      "seed": 1523,
+      "prompt": "A jagged starburst explosion with a white-yellow core and orange and red spikes. Small dark debris specks fly outward."
+    },
+    "fog": {
+      "seed": 1523,
+      "prompt": "A low, wide bank of pale grey fog made of soft layered wisps. Its edges fade into faint translucent streaks."
+    },
+    "garden": {
+      "seed": 1523,
+      "prompt": "A small patch of dark soil holding a cluster of green leafy plants and two tiny flowers. One flower is red and one is yellow."
+    },
+    "grass": {
+      "seed": 1523,
+      "prompt": "A tuft of bright green grass blades growing from a small clump of brown earth. The blades are tall, pointed and slightly curved."
+    },
+    "hurricane": {
+      "seed": 1523,
+      "prompt": "A tight spiral of dark grey and blue storm clouds swirling around a clear central eye. Thin white streaks show its spinning winds."
+    },
+    "isle": {
+      "seed": 1523,
+      "prompt": "A small sandy island with one palm tree, ringed by blue water. The sand is pale yellow and the palm leaves are bright green."
+    },
+    "metal": {
+      "seed": 1523,
+      "prompt": "A shiny silver-grey metal ingot with bevelled edges. Bright white highlights run along its top face."
+    },
+    "moss": {
+      "seed": 1523,
+      "prompt": "A rounded grey stone covered on top by a soft cushion of green moss. The moss has lighter green speckles."
+    },
+    "mountain": {
+      "seed": 1523,
+      "prompt": "A tall grey mountain peak with a white snowy cap. Darker rock shading marks its steep sides."
+    },
+    "sand": {
+      "seed": 1523,
+      "prompt": "A small heap of fine golden sand with tiny lighter grains on its slopes. Its smooth mound casts a soft tan shadow."
+    },
+    "seaweed": {
+      "seed": 1523,
+      "prompt": "A few wavy strands of dark green and olive seaweed rising from a small rock. The fronds have ruffled edges and wet highlights."
+    },
+    "sky": {
+      "seed": 1523,
+      "prompt": "A rounded square patch of bright blue sky with one small white cloud. The blue gets lighter toward the bottom."
+    },
+    "storm": {
+      "seed": 1523,
+      "prompt": "A dark grey storm cloud with a small yellow lightning bolt striking down from it. Short blue rain streaks fall beside the bolt."
+    },
+    "swamp": {
+      "seed": 1523,
+      "prompt": "A murky green-brown pool with reeds and a lily pad poking out of it. Small bubbles float on its dark surface."
+    },
+    "tobacco": {
+      "seed": 1523,
+      "prompt": "A bundle of dried brown tobacco leaves tied together at the stem. The leaves are wrinkled, with lighter golden veins."
+    },
+    "tsunami": {
+      "seed": 1523,
+      "prompt": "A towering curling blue wave with a white foamy crest about to crash down. Darker blue fills its hollow underside."
+    },
+    "wall": {
+      "seed": 1523,
+      "prompt": "A short section of wall built from red-brown bricks in staggered rows. Pale grey mortar lines separate the bricks."
+    },
+    "wave": {
+      "seed": 1523,
+      "prompt": "A single curling ocean wave in rich blue with a white foamy tip. Lighter turquoise highlights run along its curve."
+    }
+  }
+}
