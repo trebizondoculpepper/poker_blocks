@@ -30,7 +30,7 @@ describe("the crystal comparison room (#524)", () => {
       "calmWater",
     ]);
     for (const name of config!.backends) expect(opticsBackends.has(name)).toBe(true);
-    expect(gameModeFor("dev17").traits.console).toEqual({ name: "dev17" });
+    expect(gameModeFor("dev17").traits.console).toMatchObject({ name: "dev17", room: 17 });
   });
 
   it("reports frame-time median and p95", () => {

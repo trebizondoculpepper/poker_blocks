@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Developer rooms</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 2rem;
+        background: #0b1020;
+        color: #e6e8ef;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      ol {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        margin: 0.4rem 0;
+      }
+      a {
+        color: #8ab4ff;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Developer rooms</h1>
+    <p>Every room the developer console lists. A development page: not part of any build.</p>
+    <ol id="rooms"></ol>
+    <script type="module" src="/src/tools/dev-index/main.ts"></script>
+  </body>
+</html>

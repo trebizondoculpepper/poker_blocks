@@ -26,7 +26,7 @@ describe("the Flame Bench (#1025)", () => {
       expect(() =>
         createEffectTuning(materialPreset(getMaterialDefinition(id as BlockMaterial))),
       ).not.toThrow();
-    expect(gameModeFor("dev21").traits.console).toEqual({ name: "dev21" });
+    expect(gameModeFor("dev21").traits.console).toMatchObject({ name: "dev21", room: 21 });
   });
 
   it("starts each preview from its own material's contents, named by the material", () => {
