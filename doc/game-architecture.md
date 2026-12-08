@@ -939,6 +939,25 @@ A scene is defined **once**, in `sceneDefinitions` (`src/game-modes.ts`): a name
 
 `src/game-modes.ts` defines each mode's scene catalogue, start scene, outcome-keyed flow, run setup and mode traits. `startScene` opens first on page load; a restored run then reports its position outcome so the mode flow can select its saved scene. The mode's `onLoad` handler chooses whether to show the title, start a new run, resume a saved run or show its configured start scene without creating a run (the developer balance editor). `?mode=` is canonical; `?room=` remains accepted as a legacy URL alias. Developer-console mode changes update the URL and switch in memory without reloading. `src/game-flow.ts` dispatches each transition's replace, push or pop stack operation without inspecting the outcome or scene name. `GameRun` still sequences stages and shops; moving that sequencing and the remaining screen transitions into flow is later work in #35.
 
+### Developer room index (#1564)
+
+`/dev.html` on the local dev server lists every developer room. Each entry shows the room's number, a short description and a link that opens it. Like `/sfx.html` and `/music.html`, it is a development page and is never part of the production build.
+
+**Evidence (source audit of `main` at 426c117).**
+
+- The developer console's room discovery is `developerModes()` (`src/game-modes.ts`): every registered mode that composes the `console` trait, in registry order. `console-host.ts` lists exactly that. The `console` trait (`ModeTraits.console`, `{ name }`) is the only marker of a developer room. There is no `dev` flag.
+- `modeLink(mode, href)` builds a mode's canonical `?mode=<console name>` link. In development the game is served at `/game/` (`vite.config.ts`, #1406).
+- Developer modes are registered only under `import.meta.env.DEV` (`src/game-modes.ts`).
+- The website build lists its entries explicitly in `build.rollupOptions.input` (`index.html`, `materials.html`, `modifiers.html`), and the game build's root is `game/`. A root HTML file listed in neither, such as `sfx.html`, is served by the dev server and never built.
+
+**Metadata lives on the `console` trait.** The trait gains two required fields beside `name`: `room`, the room's number, and `description`, one short sentence saying what the room is for, for example `console: { name: "dev3", room: 3, description: "…" }`. Both are the mode's own configuration. A newly registered room therefore appears in the index once it composes the trait. Nothing else lists rooms, and no side table keyed by mode holds descriptions. A test checks three things for every console-listed mode: it has a non-empty description, its room number is unique, and its console name is `dev<room>`.
+
+**The index.** `dev.html` at the repository root loads `src/tools/dev-index/main.ts`. The page reads the same discovery the console uses (`developerModes()` and the mode registry) and sorts by `room`, ascending. Each mode gets one entry: `Room <room>`, its description, and a link built by `modeLink(mode, <the /game/ URL>)`. A pure function, `devRoomEntries(modes)`, builds the list so tests need no DOM. Rendering reads only the trait's fields and never names or branches on a mode.
+
+**Out of the production build.** `dev.html` is not added to `build.rollupOptions.input` and sits outside `game/`, so neither build publishes it. A test asserts that it is absent from the website's input list. Its script lives under `src/tools/`, like the other development pages.
+
+**Out of scope.** Search, grouping, screenshots, and changes to the console's own listing.
+
 ### Run setup
 
 Run setup is what a game mode does to a **new** game run, and nothing else. It is ordered data on the mode (`runSetup: RunSetupStep[]`), not flags: a step is `{ step: "sandbox" }`, `{ step: "materialDeck" }` or `{ step: "shopPreview", coins: 5 }`. `src/run-setup.ts` holds the typed `RunSetupRegistry`, which pairs each step name with its own config type the same way `SceneTraitRegistry` pairs scene traits, and `src/run-setup-behaviours.ts` holds the behaviour. The steps compose in declared order in two passes:
