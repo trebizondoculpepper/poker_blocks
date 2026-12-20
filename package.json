@@ -25,7 +25,7 @@
     "prepare": "vp config --hooks --no-agent"
   },
   "dependencies": {
-    "@dnd-kit/abstract": "0.5.3",
+    "@dnd-kit/abstract": "0.5.4",
     "@dnd-kit/collision": "0.5.3",
     "@dnd-kit/dom": "0.5.3",
     "@dnd-kit/geometry": "0.5.3",
